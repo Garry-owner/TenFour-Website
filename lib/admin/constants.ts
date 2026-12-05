@@ -10,7 +10,7 @@ export const ROGER_LINE =
   'Roger is not launched. He never answers calls and never books appointments. He texts missed callers back, day or night, asks a few questions, and sends the lead to you. When a client has a booking link, he may text that link. The caller books themselves.'
 
 export const FOUNDING_LINE =
-  'Founding offer: setup waived for the first 10 clients. Monthly price is full from day one. Month to month.'
+  'Founding offer: setup waived for the first 5 clients. Monthly price is full from day one. Month to month.'
 
 export const FOUNDING_REVIEW =
   'The public offer also asks for an honest review and permission to share how many leads Roger saved.'
@@ -41,7 +41,7 @@ export const BLOCKED_SCENARIO_ID = 6998096
 export const ROGER_SAVED_LINE =
   'These are saved settings. Wiring them to the live text-back happens later. Roger still never answers calls and never books appointments.'
 
-export const FOUNDING_SEATS = 10
+export const FOUNDING_SEATS = 5
 
 // Make team TenFour Systems. These ids are the board's allowlist.
 // The backfill scenario stays inactive and has no resume control.
