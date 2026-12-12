@@ -43,6 +43,9 @@ const bigShouldersStencil = Big_Shoulders_Stencil({
   subsets: ['latin'],
   axes: ['opsz'],
   variable: '--ff-stencil',
+  // Next has no automatic fallback metrics for this family. Match globals.css.
+  adjustFontFallback: false,
+  fallback: ['Impact', 'Arial Narrow', 'sans-serif'],
   display: 'swap',
 })
 
@@ -50,6 +53,9 @@ const bigShoulders = Big_Shoulders({
   subsets: ['latin'],
   axes: ['opsz'],
   variable: '--ff-condensed',
+  // Next has no automatic fallback metrics for this family. Match globals.css.
+  adjustFontFallback: false,
+  fallback: ['Arial Narrow', 'Impact', 'sans-serif'],
   display: 'swap',
 })
 
