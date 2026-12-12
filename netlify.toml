@@ -1,0 +1,15 @@
+# Redirects and headers only. No [build] block, so the site's existing
+# Netlify build settings stay in charge. This file does not change the homepage.
+
+# Pretty URL for the standalone demo. Netlify normalizes trailing slashes
+# before redirects, so one rule covers /demo/wow-hero and /demo/wow-hero/.
+[[redirects]]
+  from = "/demo/wow-hero"
+  to = "/demo/wow-hero/index.html"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
