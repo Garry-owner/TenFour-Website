@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { localeFromPathname } from '@/lib/locale'
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
   const locale = localeFromPathname(pathname)
   const requestHeaders = new Headers(request.headers)
