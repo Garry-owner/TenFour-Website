@@ -50,7 +50,7 @@ export const es: typeof en = {
     primary: 'Únete a la lista de espera',
     secondary: 'Mira cómo funciona',
     stats: [
-      { k: 'Noches y fines de semana', v: 'Cubiertos' },
+      { k: 'Mediodía o medianoche', v: 'Cubierto' },
       { k: 'Rápido', v: 'Velocidad del texto' },
     ],
   },
@@ -302,14 +302,14 @@ export const es: typeof en = {
     eyebrow: 'Precios',
     title: 'Precio fijo. Sin cuentas raras por llamada perdida.',
     description:
-      'Con un solo trabajo agendado puede salir el mes. Cada plan incluye la instalación, el ajuste y el texto de regreso por llamada perdida, también de noche y en fin de semana.',
+      'Un solo trabajo que se te habría ido puede pagar el mes. Nosotros hacemos la instalación. Roger no duerme, así que cada llamada perdida recibe un texto, de día o de noche.',
     plans: [
       {
         name: 'Base',
         tag: 'Para empezar',
         price: '$299',
         cadence: '/mes',
-        setup: '$699 de instalación, una sola vez',
+        setup: '$299 de instalación, una sola vez',
         blurb:
           'Texto automático para llamadas perdidas y consultas en la web, con seguimiento completo en el CRM.',
         features: [
@@ -325,7 +325,7 @@ export const es: typeof en = {
         tag: 'El más pedido',
         price: '$499',
         cadence: '/mes',
-        setup: '$899 de instalación, una sola vez',
+        setup: '$499 de instalación, una sola vez',
         blurb:
           'Todo lo de Base, más un seguimiento después de la tormenta para los oficios que dependen del clima.',
         features: [
@@ -339,9 +339,9 @@ export const es: typeof en = {
       {
         name: 'Elite',
         tag: 'Cobertura completa',
-        price: '$799',
+        price: '$699',
         cadence: '/mes',
-        setup: '$1,199 de instalación, una sola vez',
+        setup: '$699 de instalación, una sola vez',
         blurb:
           'Todo lo de Pro, más un aviso por teléfono a tu equipo cuando el prospecto es urgente.',
         features: [
@@ -353,13 +353,15 @@ export const es: typeof en = {
         cta: 'Empezar con Elite',
       },
     ],
+    setupNote:
+      'La instalación equivale a un mes de tu plan. Incluye escribir tu mensaje de respuesta y tus preguntas, y probar todo en tu línea. Pro y Elite tienen más que armar y probar, como el seguimiento después de la tormenta y el aviso de prospectos urgentes.',
     overageTitle: 'Mensajes extra',
     overageBody:
       'Los mensajes que pasen de la cuota del mes se cobran a 5 centavos cada uno. Se registran solos y se cobran al cierre del mes. Sin sorpresas y sin que se corte el servicio.',
-    offerTitle: 'Oferta para clientes nuevos',
+    offerTitle: 'Oferta para los primeros clientes',
     offerBody:
-      'El primer mes va a la mitad de precio. Después de tres meses pagados completos, el cuarto mes es gratis. Es un regalo de bienvenida, de una sola vez, no un descuento de siempre.',
-    contracts: 'Sin contratos largos.',
+      'A nuestros primeros 10 clientes no les cobramos la instalación. A cambio, te pedimos una reseña honesta y permiso para compartir cuántos prospectos te salvó Roger. El plan mensual se paga completo desde el primer día.',
+    contracts: 'Mes a mes. Sin contratos.',
     questions: '¿Dudas? Háblanos',
     ctaTitle: '¿No sabes qué plan te queda?',
     ctaSubtitle:
