@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { getCopy } from '@/lib/copy'
 import { TRADE_SCRIPTS } from '@/lib/admin/templates'
 import styles from './preview.module.css'
+import { TexasServiceMap } from './texas-map'
 
 const copy = getCopy('en')
 
@@ -87,35 +88,56 @@ function useCountUp(target: number) {
   return shown
 }
 
-function LitStep({ index, title, body }: { index: number; title: string; body: string }) {
-  const ref = useRef<HTMLElement>(null)
+function StepTrack({ items }: { items: { title: string; body: string }[] }) {
+  const ref = useRef<HTMLOListElement>(null)
+  const [progress, setProgress] = useState(0)
+
   useEffect(() => {
     const node = ref.current
     if (!node) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      node.dataset.lit = 'true'
+      setProgress(1)
       return
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          node.dataset.lit = 'true'
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.55 },
-    )
-    observer.observe(node)
-    return () => observer.disconnect()
+    let frame = 0
+    const update = () => {
+      const rect = node.getBoundingClientRect()
+      const start = window.innerHeight * 0.62
+      const range = Math.max(rect.height * 0.78, 1)
+      setProgress(Math.min(1, Math.max(0, (start - rect.top) / range)))
+    }
+    const onScroll = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
+
   return (
-    <li>
-      <article ref={ref} className={styles.step}>
-        <span className={styles.stepNum}>{String(index + 1).padStart(2, '0')}</span>
-        <h3>{title}</h3>
-        <p>{body}</p>
-      </article>
-    </li>
+    <ol className={styles.track} ref={ref}>
+      <span className={styles.trackRail} aria-hidden="true" />
+      <span className={styles.trackFill} aria-hidden="true" style={{ transform: `scaleY(${progress})` }} />
+      {items.map((item, index) => {
+        const mark = items.length <= 1 ? 0 : index / (items.length - 1)
+        const on = progress + 0.02 >= mark
+        return (
+          <li key={item.title} className={on ? styles.trackOn : undefined}>
+            <span className={styles.trackDot}>{index + 1}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          </li>
+        )
+      })}
+    </ol>
   )
 }
 
@@ -230,28 +252,6 @@ function ComparePhones() {
 }
 
 export function PreviewHome() {
-  const tiltRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const node = tiltRef.current
-    if (!node) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let frame = 0
-    const update = () => {
-      const passed = Math.min(Math.max(-node.getBoundingClientRect().top / 520, 0), 1)
-      node.style.transform = `rotateX(${(8 - passed * 14).toFixed(2)}deg) rotateY(${(-8 + passed * 16).toFixed(2)}deg)`
-    }
-    const onScroll = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
-    }
-  }, [])
-
   return (
     <div className={styles.page}>
       <a className={styles.skip} href="#content">
@@ -313,7 +313,7 @@ export function PreviewHome() {
             </div>
 
             <div className={styles.phoneCol}>
-              <div id="hero-phone" ref={tiltRef} className={styles.phoneTilt}>
+              <div id="hero-phone">
               <div className={styles.deviceFloat}>
                 <div className={styles.device}>
                   <div
@@ -372,11 +372,7 @@ export function PreviewHome() {
               <p className={styles.sectionLede}>{copy.steps.description}</p>
             </Reveal>
 
-            <ol className={styles.steps}>
-              {copy.steps.items.map((item, index) => (
-                <LitStep key={item.title} index={index} title={item.title} body={item.body} />
-              ))}
-            </ol>
+            <StepTrack items={copy.steps.items} />
 
             <Reveal>
               <aside id="roger" className={styles.roger}>
@@ -403,6 +399,17 @@ export function PreviewHome() {
         </section>
 
         <ComparePhones />
+
+        <section id="area" className={styles.section} aria-labelledby="area-title">
+          <div className={styles.sectionInner}>
+            <p className={styles.eyebrow}>Where we work</p>
+            <h2 id="area-title">Eight counties around Terrell</h2>
+            <p className={styles.sectionLede}>
+              Kaufman, Rockwall, Dallas, Tarrant, Collin, Denton, Ellis, and Johnson.
+            </p>
+            <TexasServiceMap />
+          </div>
+        </section>
 
         <section id="why" className={styles.section} aria-labelledby="why-title">
           <div className={styles.sectionInner}>
