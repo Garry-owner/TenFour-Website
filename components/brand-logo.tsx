@@ -102,14 +102,14 @@ export function BrandLogo({
   return (
     <Link
       href={lp(locale, '/')}
-      className={cn('flex shrink-0 items-center gap-2.5', className)}
+      className={cn('flex min-w-0 shrink items-center gap-1.5 sm:gap-2.5', className)}
       aria-label={t.homeLabel}
     >
       <svg
         viewBox="677 441 1647 1252"
         width={47}
         height={36}
-        className="h-9 w-[47px] shrink-0"
+        className="h-8 w-8 shrink-0 sm:h-9 sm:w-[47px]"
         aria-hidden="true"
         focusable="false"
       >
@@ -120,7 +120,7 @@ export function BrandLogo({
           viewBox="526 1828 1937 685"
           width={90}
           height={32}
-          className="hidden h-8 w-[90px] shrink-0 min-[520px]:block"
+          className="block h-[22px] w-[62px] shrink-0 min-[390px]:h-6 min-[390px]:w-[72px] sm:h-8 sm:w-[90px]"
           aria-hidden="true"
           focusable="false"
         >

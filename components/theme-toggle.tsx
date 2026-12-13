@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react'
 import { Sun, Moon } from 'lucide-react'
 import { useLocale } from '@/components/use-locale'
 import { getCopy } from '@/lib/copy'
+import { cn } from '@/lib/utils'
 
-export function ThemeToggle() {
+export function ThemeToggle({ className }: { className?: string }) {
   const locale = useLocale()
   const label = getCopy(locale).chrome.theme
   const [isDark, setIsDark] = useState(true)
@@ -24,14 +25,17 @@ export function ThemeToggle() {
   }
 
   if (!mounted) {
-    return <div className="h-9 w-9" />
+    return <div className={cn('h-9 w-9', className)} />
   }
 
   return (
     <button
       type="button"
       onClick={toggle}
-      className="flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:text-foreground"
+      className={cn(
+        'flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:text-foreground',
+        className,
+      )}
       aria-label={label}
     >
       {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
