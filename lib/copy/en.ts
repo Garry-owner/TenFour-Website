@@ -439,7 +439,7 @@ export const en = {
       { value: 'Other', label: 'Other' },
     ],
     otherTrade: 'Which trade?',
-    otherTradePlaceholder: 'Your trade',
+    otherTradePlaceholder: 'Examples: pool builder, med spa',
     city: 'City or service area',
     cityPlaceholder: 'Terrell or Rockwall',
     missed: 'About how many calls do you miss a week? (optional)',

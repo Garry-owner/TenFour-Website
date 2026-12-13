@@ -460,7 +460,7 @@ export const es: typeof en = {
       { value: 'Other', label: 'Otro' },
     ],
     otherTrade: '¿Cuál oficio?',
-    otherTradePlaceholder: 'Tu oficio',
+    otherTradePlaceholder: 'Ejemplos: constructor de albercas, spa médico',
     city: 'Ciudad o zona de servicio',
     cityPlaceholder: 'Terrell o Rockwall',
     missed: '¿Cuántas llamadas se te van en una semana? (opcional)',
