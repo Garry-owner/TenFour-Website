@@ -320,9 +320,10 @@
 .device {
   position: relative;
   display: flex;
-  width: min(250px, 100%);
+  width: min(230px, 70vw);
   max-width: 100%;
   min-width: 0;
+  aspect-ratio: 9 / 18;
   height: auto;
   padding: 3px;
   border-radius: 18px;
@@ -346,12 +347,13 @@
 .screen {
   position: relative;
   display: flex;
-  height: auto;
+  height: 100%;
   min-height: 0;
+  flex: 1;
   flex-direction: column;
   gap: 10px;
   overflow: hidden;
-  padding: 22px 10px 12px;
+  padding: 22px 10px 18px;
   border-radius: 15px;
   background:
     radial-gradient(120% 70% at 50% -10%, rgba(255, 107, 26, 0.22), transparent 46%),
@@ -558,8 +560,21 @@
   min-height: 0;
 }
 
+.screen::after,
+.miniScreen::after {
+  content: '';
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  width: 64px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(245, 245, 245, 0.35);
+}
+
 .exampleTag {
-  margin: 8px 0 0;
+  margin-top: auto;
   text-align: center;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -772,16 +787,17 @@
   background: var(--card);
 }
 
-.stat,
-.statAccent {
-  margin: 0;
-  font-size: clamp(2.2rem, 7vw, 3.4rem);
-  font-weight: 600;
+.statCard .stat,
+.statCard .statAccent {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+  font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 0.95;
 }
 
-.statAccent {
+.statCard .statAccent {
   background-image: linear-gradient(100deg, #ffb27a, #ff6b1a 55%, #ff9a4d);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1095,7 +1111,12 @@
   }
 
   .phoneCol .device {
-    width: 320px;
+    width: 300px;
+  }
+
+  .pair .device {
+    width: 270px;
+    max-width: 100%;
   }
 
   .screen {
@@ -1362,7 +1383,7 @@
   box-sizing: border-box;
   flex-direction: column;
   gap: 8px;
-  padding: 22px 12px 12px;
+  padding: 22px 12px 18px;
   border-radius: 15px;
   background: #101113;
 }
@@ -1455,6 +1476,19 @@
 
   .area {
     padding-top: 28px;
+  }
+
+  .areaGrid {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(340px, 1.15fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .area .mapSvg {
+    width: min(100%, 560px);
+    margin-top: 0;
+    justify-self: end;
   }
 }
 
@@ -1577,15 +1611,29 @@
   font-family: var(--font-preview), 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
+.area {
+  overflow: hidden;
+}
+
+.areaGrid {
+  align-items: center;
+}
+
+.whyTitle {
+  max-width: 12em;
+  text-wrap: balance;
+}
+
 .legend {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  margin: 12px 0 0;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
-  color: rgba(245, 245, 245, 0.82);
-  font-size: 0.88rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .legend li {

@@ -490,34 +490,42 @@ export function PreviewHome() {
         <ComparePhones />
 
         <section id="area" className={`${styles.section} ${styles.area}`} aria-labelledby="area-title">
-          <div className={styles.sectionInner}>
-            <p className={styles.eyebrow}>Where we work</p>
-            <h2 id="area-title">Roger works across Texas</h2>
-            <p className={styles.sectionLede}>
-              Anywhere in Texas by phone or Zoom. In person across the DFW area.
-            </p>
+          <div className={`${styles.sectionInner} ${styles.areaGrid}`}>
+            <div>
+              <p className={styles.eyebrow}>Where we work</p>
+              <h2 id="area-title">Roger works across Texas</h2>
+              <p className={styles.sectionLede}>
+                Anywhere in Texas by phone or Zoom. In person across the DFW area.
+              </p>
+              <ul className={styles.legend}>
+                <li>
+                  <span className={styles.swatchState} aria-hidden="true" />
+                  Roger works anywhere in Texas
+                </li>
+                <li>
+                  <span className={styles.swatchCounty} aria-hidden="true" />
+                  Meet in person
+                </li>
+              </ul>
+              <p className={styles.mapNote}>
+                Anywhere else in Texas, we set you up by phone or Zoom. Same setup, same price.
+              </p>
+            </div>
             <TexasServiceMap />
-            <ul className={styles.legend}>
-              <li>
-                <span className={styles.swatchState} aria-hidden="true" />
-                Roger works anywhere in Texas
-              </li>
-              <li>
-                <span className={styles.swatchCounty} aria-hidden="true" />
-                Meet in person
-              </li>
-            </ul>
-            <p className={styles.mapNote}>
-              Anywhere else in Texas, we set you up by phone or Zoom. Same setup, same price.
-            </p>
           </div>
         </section>
 
-        <section id="why" className={styles.section} aria-labelledby="why-title">
+        <section id="why" className={`${styles.section} ${styles.why}`} aria-labelledby="why-title">
           <div className={styles.sectionInner}>
             <Reveal>
               <p className={styles.eyebrow}>{copy.problem.eyebrow}</p>
-              <h2 id="why-title">{copy.problem.title.replace('5 PM', '5\u00a0PM')}</h2>
+              <h2 id="why-title" className={styles.whyTitle}>
+                The phone rings after 5&nbsp;PM.
+                <br />
+                Nobody answers.
+                <br />
+                The job is gone.
+              </h2>
               <p className={styles.sectionLede}>{copy.problem.description}</p>
             </Reveal>
 
