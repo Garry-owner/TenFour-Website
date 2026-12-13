@@ -244,38 +244,21 @@ function LossEstimate() {
 
 function ComparePhones() {
   return (
-    <section id="compare" className={styles.section} aria-labelledby="compare-title">
+    <section id="compare" className={`${styles.section} ${styles.compare}`} aria-labelledby="compare-title">
       <div className={styles.sectionInner}>
         <p className={styles.eyebrow}>The difference</p>
-        <h2 id="compare-title">Without Roger, and with a text back</h2>
+        <h2 id="compare-title">Same missed call. Two different endings.</h2>
         <p className={styles.sectionLede}>
-          Roger never answers the call. On the right, his text shows up in seconds.
+          Without Roger, the lead walks. With Roger, a text shows up in seconds.
         </p>
         <div className={styles.pair}>
           <article className={styles.mini}>
             <p className={styles.pairLabel}>Without Roger</p>
-            <div className={styles.miniScreen}>
-              <div className={styles.missed}>
-                <span className={styles.missedIcon}><PhoneIcon /></span>
-                <div className={styles.missedCopy}>
-                  <span className={styles.kicker}>Missed call</span>
-                  <strong>Not answered</strong>
-                  <span className={styles.sub}>Caller hangs up</span>
-                </div>
-              </div>
-              <div className={styles.missed}>
-                <span className={styles.missedIcon}><PhoneIcon /></span>
-                <div className={styles.missedCopy}>
-                  <span className={styles.kicker}>Next</span>
-                  <strong>Calls a competitor</strong>
-                  <span className={styles.sub}>The lead is gone</span>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article className={styles.mini}>
-            <p className={styles.pairLabel}>With Roger</p>
-            <div className={styles.miniScreen}>
+            <div className={styles.device}>
+              <span className={styles.sideBtn} aria-hidden="true" />
+              <span className={`${styles.sideBtn} ${styles.sidePower}`} aria-hidden="true" />
+              <div className={styles.miniScreen}>
+              <span className={styles.punch} aria-hidden="true" />
               <div className={styles.missed}>
                 <span className={styles.missedIcon}><PhoneIcon /></span>
                 <div className={styles.missedCopy}>
@@ -284,13 +267,39 @@ function ComparePhones() {
                   <span className={styles.sub}>Stays unanswered</span>
                 </div>
               </div>
+              <div className={styles.missed}>
+                <span className={styles.missedIcon}><LeaveIcon /></span>
+                <div className={styles.missedCopy}>
+                  <span className={styles.kicker}>Next</span>
+                  <strong>Calls a competitor</strong>
+                  <span className={styles.sub}>The lead is gone</span>
+                </div>
+              </div>
+            </div>
+            </div>
+          </article>
+          <article className={styles.mini}>
+            <p className={styles.pairLabel}>With Roger</p>
+            <div className={styles.device}>
+              <span className={styles.sideBtn} aria-hidden="true" />
+              <span className={`${styles.sideBtn} ${styles.sidePower}`} aria-hidden="true" />
+              <div className={styles.miniScreen}>
+              <span className={styles.punch} aria-hidden="true" />
+              <div className={styles.missed}>
+                <span className={styles.missedIcon}><PhoneIcon /></span>
+                <div className={styles.missedCopy}>
+                  <span className={styles.kicker}>Missed call</span>
+                  <strong>Caller hangs up</strong>
+                </div>
+              </div>
               <div className={`${styles.bubble} ${styles.bubbleShown}`}>
                 <img src="/roger-avatar.png" alt="Roger, who texts missed callers back" width={32} height={32} className={styles.avatar} loading="lazy" decoding="async" />
                 <div className={styles.bubbleBody}>
-                  <div className={styles.who}><span>Roger</span><span className={styles.when}>seconds</span></div>
-                  <p className={styles.msg}>Hi, this is Roger with your business. We missed your call.</p>
+                  <div className={styles.who}><span>Roger</span><span className={styles.when}>now</span></div>
+                  <p className={styles.msg}>Hi, this is Roger with Lone Star Roofing. Sorry we missed your call. What can we help with?</p>
                 </div>
               </div>
+            </div>
             </div>
           </article>
         </div>
@@ -368,14 +377,16 @@ export function PreviewHome() {
               <div id="hero-phone">
               <div className={styles.deviceFloat}>
                 <div className={styles.device}>
+                  <span className={styles.sideBtn} aria-hidden="true" />
+                  <span className={`${styles.sideBtn} ${styles.sidePower}`} aria-hidden="true" />
                   <div
                     className={styles.screen}
                     role="img"
                     aria-label={`Example on the caller's phone. Missed call, not answered. Then a text from Roger: ${exampleText}`}
                   >
+                    <span className={styles.punch} aria-hidden="true" />
                     <div className={styles.status} aria-hidden="true">
                       <span>9:14</span>
-                      <span className={styles.island} />
                       <span>PM</span>
                     </div>
 
@@ -407,7 +418,6 @@ export function PreviewHome() {
                     <p className={styles.exampleTag} aria-hidden="true">
                       Example · caller&apos;s phone
                     </p>
-                    <span className={styles.homeBar} aria-hidden="true" />
                   </div>
                 </div>
               </div>
@@ -452,7 +462,7 @@ export function PreviewHome() {
 
         <ComparePhones />
 
-        <section id="area" className={styles.section} aria-labelledby="area-title">
+        <section id="area" className={`${styles.section} ${styles.area}`} aria-labelledby="area-title">
           <div className={styles.sectionInner}>
             <p className={styles.eyebrow}>Where we work</p>
             <h2 id="area-title">Roger works across Texas</h2>
@@ -622,6 +632,16 @@ export function PreviewHome() {
         </p>
       </footer>
     </div>
+  )
+}
+
+function LeaveIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="8" cy="5.2" r="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M5.2 19.5v-4.6L7.2 12h2.4l1.2 2.2V19.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M13.2 12.2h6.2M16.6 9.4 19.6 12.2l-3 2.8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   )
 }
 
