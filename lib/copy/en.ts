@@ -400,9 +400,9 @@ export const en = {
     eyebrow: 'Founding offer',
     title: 'Claim 1 of 5 founding spots',
     description:
-      'Lock in founding pricing before Roger launches. Roger is not launched yet. He texts missed callers back. He does not answer calls, and he does not book jobs.',
-    heading: 'Claim 1 of 5 founding spots',
-    intro: 'Tell us about the business. We will reach out when Roger is ready for your trade. Prefer to talk first? Reach us directly below.',
+      "Lock in founding pricing before Roger launches. When you miss a call, Roger texts the caller back so the job doesn't go to the next contractor.",
+    heading: 'Tell us about your business',
+    intro: "We'll reach out when Roger is ready for your trade. Prefer to talk first? Reach us directly below.",
     cards: [
       { label: 'Email', value: 'garry@tenfoursystems.com', href: 'mailto:garry@tenfoursystems.com' },
       { label: 'Phone', value: '(972) 349 5808', href: 'tel:+19723495808' },

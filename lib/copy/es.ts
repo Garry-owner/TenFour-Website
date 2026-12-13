@@ -420,10 +420,10 @@ export const es: typeof en = {
     eyebrow: 'Oferta de fundador',
     title: 'Reclama 1 de 5 lugares de fundador',
     description:
-      'Asegura el precio de fundador antes de que Roger se lance. Roger todavía no está lanzado. Le escribe a quien llamó y no contestaste. No contesta la llamada y no agenda la cita.',
-    heading: 'Reclama 1 de 5 lugares de fundador',
+      'Asegura el precio de fundador antes de que Roger se lance. Cuando se te pasa una llamada, Roger le escribe a quien llamó para que el trabajo no se vaya con el siguiente contratista.',
+    heading: 'Cuéntanos de tu negocio',
     intro:
-      'Cuéntanos del negocio. Te buscamos cuando Roger esté listo para tu oficio. ¿Prefieres hablar primero? Aquí abajo están los datos.',
+      'Te buscamos cuando Roger esté listo para tu oficio. ¿Prefieres hablar primero? Aquí abajo están los datos.',
     cards: [
       { label: 'Correo', value: 'garry@tenfoursystems.com', href: 'mailto:garry@tenfoursystems.com' },
       { label: 'Teléfono', value: '(972) 349 5808', href: 'tel:+19723495808' },
