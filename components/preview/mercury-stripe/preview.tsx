@@ -200,12 +200,14 @@ export function PreviewHome() {
             </ol>
 
             <Reveal>
-              <aside className={styles.roger}>
+              <aside id="roger" className={styles.roger}>
                 <img src="/roger-avatar.png" alt={copy.roger.alt} width={96} height={96} className={styles.rogerPhoto} />
                 <div className={styles.rogerCopy}>
                   <p className={styles.eyebrow}>Roger</p>
                   <p>{copy.roger.paragraphs[1]}</p>
-                  <p className={styles.note}>{copy.roger.paragraphs[2]}</p>
+                  <p className={styles.note}>
+                    Roger doesn&apos;t answer calls, and he doesn&apos;t book jobs for you. He can text callers your booking link so they can grab a time on your calendar themselves.
+                  </p>
                 </div>
               </aside>
             </Reveal>
