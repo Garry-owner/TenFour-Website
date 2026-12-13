@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { getCopy } from '@/lib/copy'
 import { TRADE_SCRIPTS } from '@/lib/admin/templates'
 import styles from './preview.module.css'
@@ -66,7 +66,216 @@ function Logo({ variant }: { variant: 'light' | 'dark' }) {
   )
 }
 
+function useCountUp(target: number) {
+  const [shown, setShown] = useState(target)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setShown(target)
+      return
+    }
+    const start = performance.now()
+    let frame = 0
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / 800)
+      const eased = 1 - (1 - progress) ** 3
+      setShown(Math.round(target * eased))
+      if (progress < 1) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [target])
+  return shown
+}
+
+function LitStep({ index, title, body }: { index: number; title: string; body: string }) {
+  const ref = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      node.dataset.lit = 'true'
+      return
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          node.dataset.lit = 'true'
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.55 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+  return (
+    <li>
+      <article ref={ref} className={styles.step}>
+        <span className={styles.stepNum}>{String(index + 1).padStart(2, '0')}</span>
+        <h3>{title}</h3>
+        <p>{body}</p>
+      </article>
+    </li>
+  )
+}
+
+function LossEstimate() {
+  const [calls, setCalls] = useState(3)
+  const [job, setJob] = useState(1500)
+  const yearly = Math.round(calls * 52 * job)
+  const shown = useCountUp(yearly)
+  return (
+    <section id="estimate" className={styles.section} aria-labelledby="estimate-title">
+      <div className={styles.sectionInner}>
+        <p className={styles.eyebrow}>Estimate</p>
+        <h2 id="estimate-title">What missed calls could cost</h2>
+        <p className={styles.sectionLede}>
+          Move the sliders. This is an estimate from your numbers, not a promise and not a study.
+        </p>
+        <div className={styles.sliderRow}>
+          <div className={styles.sliderHead}>
+            <label htmlFor="missed-calls">Missed calls per week</label>
+            <output htmlFor="missed-calls">{calls}</output>
+          </div>
+          <input
+            id="missed-calls"
+            className={styles.slider}
+            type="range"
+            min={1}
+            max={20}
+            value={calls}
+            onChange={(event) => setCalls(Number(event.target.value))}
+          />
+        </div>
+        <div className={styles.sliderRow}>
+          <div className={styles.sliderHead}>
+            <label htmlFor="job-value">Average job value</label>
+            <output htmlFor="job-value">${job.toLocaleString('en-US')}</output>
+          </div>
+          <input
+            id="job-value"
+            className={styles.slider}
+            type="range"
+            min={200}
+            max={8000}
+            step={50}
+            value={job}
+            onChange={(event) => setJob(Number(event.target.value))}
+          />
+        </div>
+        <p className={styles.bigLoss}>${shown.toLocaleString('en-US')}</p>
+        <p className={styles.estimateNote}>
+          Estimated loss per year if each missed call were one lost job at that value. Your real close rate will be different.
+        </p>
+      </div>
+    </section>
+  )
+}
+
+function ComparePhones() {
+  return (
+    <section id="compare" className={styles.section} aria-labelledby="compare-title">
+      <div className={styles.sectionInner}>
+        <p className={styles.eyebrow}>The difference</p>
+        <h2 id="compare-title">Without Roger, and with a text back</h2>
+        <p className={styles.sectionLede}>
+          Roger never answers the call. On the right, his text shows up in seconds.
+        </p>
+        <div className={styles.pair}>
+          <article className={styles.mini}>
+            <p className={styles.pairLabel}>Without Roger</p>
+            <div className={styles.miniScreen}>
+              <div className={styles.missed}>
+                <span className={styles.missedIcon}><PhoneIcon /></span>
+                <div className={styles.missedCopy}>
+                  <span className={styles.kicker}>Missed call</span>
+                  <strong>Not answered</strong>
+                  <span className={styles.sub}>Caller hangs up</span>
+                </div>
+              </div>
+              <div className={styles.missed}>
+                <span className={styles.missedIcon}><PhoneIcon /></span>
+                <div className={styles.missedCopy}>
+                  <span className={styles.kicker}>Next</span>
+                  <strong>Calls a competitor</strong>
+                  <span className={styles.sub}>The lead is gone</span>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article className={styles.mini}>
+            <p className={styles.pairLabel}>With Roger</p>
+            <div className={styles.miniScreen}>
+              <div className={styles.missed}>
+                <span className={styles.missedIcon}><PhoneIcon /></span>
+                <div className={styles.missedCopy}>
+                  <span className={styles.kicker}>Missed call</span>
+                  <strong>Not answered</strong>
+                  <span className={styles.sub}>Stays unanswered</span>
+                </div>
+              </div>
+              <div className={`${styles.bubble} ${styles.bubbleShown}`}>
+                <img src="/roger-avatar.png" alt="" width={32} height={32} className={styles.avatar} />
+                <div className={styles.bubbleBody}>
+                  <div className={styles.who}><span>Roger</span><span className={styles.when}>seconds</span></div>
+                  <p className={styles.msg}>Hi, this is Roger with your business. We missed your call.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function AreaMap() {
+  return (
+    <section id="area" className={styles.section} aria-labelledby="area-title">
+      <div className={styles.sectionInner}>
+        <p className={styles.eyebrow}>Where we work</p>
+        <h2 id="area-title">North Texas, from Terrell</h2>
+        <p className={styles.sectionLede}>Home service businesses across the DFW metroplex. Based in Terrell, Texas.</p>
+        <svg className={styles.mapSvg} viewBox="0 0 420 250" role="img" aria-label="Simple map of North Texas with a glow over the DFW area and Terrell">
+          <path
+            fill="#17181a"
+            stroke="rgba(245,245,245,0.28)"
+            strokeWidth="1.5"
+            d="M48 78 L128 42 L214 36 L308 52 L372 86 L358 142 L300 186 L214 214 L132 196 L62 154 Z"
+          />
+          <ellipse cx="248" cy="118" rx="92" ry="58" fill="#ff6b1a" opacity="0.28" />
+          <ellipse cx="248" cy="118" rx="54" ry="34" fill="#ff9a4d" opacity="0.35" />
+          <text x="188" y="114" fill="#f5f5f5" fontSize="14" fontWeight="600">DFW</text>
+          <text x="286" y="132" fill="#ff9a4d" fontSize="13" fontWeight="600">Terrell</text>
+        </svg>
+      </div>
+    </section>
+  )
+}
+
 export function PreviewHome() {
+  const tiltRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const node = tiltRef.current
+    if (!node) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let frame = 0
+    const update = () => {
+      const passed = Math.min(Math.max(-node.getBoundingClientRect().top / 520, 0), 1)
+      node.style.transform = `rotateX(${(8 - passed * 14).toFixed(2)}deg) rotateY(${(-8 + passed * 16).toFixed(2)}deg)`
+    }
+    const onScroll = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
   return (
     <div className={styles.page}>
       <a className={styles.skip} href="#content">
@@ -128,6 +337,7 @@ export function PreviewHome() {
             </div>
 
             <div className={styles.phoneCol}>
+              <div id="hero-phone" ref={tiltRef} className={styles.phoneTilt}>
               <div className={styles.deviceFloat}>
                 <div className={styles.device}>
                   <div
@@ -156,7 +366,7 @@ export function PreviewHome() {
                     </div>
 
                     <div className={styles.bubble} aria-hidden="true">
-                      <img src="/roger-avatar.png" alt="" width={36} height={36} className={styles.avatar} />
+                      <img src="/roger-avatar.png" alt="" width={36} height={36} className={`${styles.avatar} ${styles.pulseRing}`} />
                       <div className={styles.bubbleBody}>
                         <div className={styles.who}>
                           <span>Roger</span>
@@ -173,6 +383,7 @@ export function PreviewHome() {
                   </div>
                 </div>
               </div>
+              </div>
             </div>
           </div>
         </section>
@@ -187,15 +398,7 @@ export function PreviewHome() {
 
             <ol className={styles.steps}>
               {copy.steps.items.map((item, index) => (
-                <li key={item.title}>
-                  <Reveal delay={index * 70}>
-                    <article className={styles.step}>
-                      <span className={styles.stepNum}>{String(index + 1).padStart(2, '0')}</span>
-                      <h3>{item.title}</h3>
-                      <p>{item.body}</p>
-                    </article>
-                  </Reveal>
-                </li>
+                <LitStep key={item.title} index={index} title={item.title} body={item.body} />
               ))}
             </ol>
 
@@ -222,6 +425,9 @@ export function PreviewHome() {
             </Reveal>
           </div>
         </section>
+
+        <ComparePhones />
+        <AreaMap />
 
         <section id="why" className={styles.section} aria-labelledby="why-title">
           <div className={styles.sectionInner}>
@@ -253,6 +459,8 @@ export function PreviewHome() {
             </Reveal>
           </div>
         </section>
+
+        <LossEstimate />
 
         <section id="pricing" className={`${styles.section} ${styles.light}`} aria-labelledby="pricing-title">
           <div className={styles.lightOrb} aria-hidden="true" />
