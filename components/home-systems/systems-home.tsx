@@ -194,7 +194,7 @@ export function SystemsHome() {
     calc()
 
     // Waitlist form. Posts to the same /api/contact endpoint, with the same field
-    // names, as the live contact form. The extra questions ride along in Message.
+    // names, as the live contact form, plus its own keys for the extra questions.
     const form = byId<HTMLFormElement>(root, 'wl')
     const trade = byId<HTMLSelectElement>(root, 'trade')
     const otherWrap = byId<HTMLLabelElement>(root, 'otherwrap')
@@ -213,27 +213,21 @@ export function SystemsHome() {
       }
       const fd = new FormData(form)
       const val = (k: string) => String(fd.get(k) ?? '').trim()
-      const tradeName = val('trade') === 'other' ? val('other_trade') || 'Other' : val('trade')
-      const extras = [
-        val('business') && `Business: ${val('business')}`,
-        tradeName && `Trade: ${tradeName}`,
-        val('area') && `City or service area: ${val('area')}`,
-        val('best_time') && `Best time: ${val('best_time')}`,
-      ].filter(Boolean) as string[]
-      const note = val('Message')
-      const message = [...extras, note && (extras.length ? `Message: ${note}` : note)]
-        .filter(Boolean)
-        .join('\n')
-        .slice(0, MESSAGE_LIMIT)
-
+      // Each answer goes in its own key so it can land in its own Zoho field.
+      const tradePick = val('trade')
       const payload: Record<string, string> = {
         company_website: val('company_website'),
         'First name': val('First name'),
         'Last name': val('Last name'),
         Phone: val('Phone'),
         'Email Address': val('Email Address'),
-        Message: message,
+        Message: val('Message').slice(0, MESSAGE_LIMIT),
         Fax: val('Fax'),
+        'Business name': val('business'),
+        Trade: tradePick === 'other' ? 'Other' : tradePick,
+        'Other trade': tradePick === 'other' ? val('other_trade') : '',
+        City: val('area'),
+        'Best time': val('best_time'),
       }
       // Only sent when the box is ticked, same as the contact form.
       if (fd.get('consent_check') === 'on') payload.consent_check = 'on'
