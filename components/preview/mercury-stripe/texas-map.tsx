@@ -45,9 +45,7 @@ export function TexasServiceMap() {
     <svg className={styles.mapSvg} viewBox="0 0 420 420" role="img" aria-label="Texas. Kaufman, Rockwall, Dallas, Tarrant, Collin, Denton, Ellis, and Johnson counties are marked. Terrell is labeled.">
       <path className={styles.stateShape} d={TEXAS_OUTLINE} />
       {SERVICE_COUNTIES.map((county) => (
-        <path key={county.name} className={styles.countyShape} d={county.d}>
-          <title>{county.name} County</title>
-        </path>
+        <path key={county.name} className={styles.countyShape} d={county.d} />
       ))}
       <g className={styles.mapCity}>
         <circle cx="297.8" cy="139" r="3.2" />

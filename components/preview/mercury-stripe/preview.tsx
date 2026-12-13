@@ -141,19 +141,50 @@ function StepTrack({ items }: { items: { title: string; body: string }[] }) {
   )
 }
 
+const TRADE_STARTS = [
+  { id: 'Roofing', job: 10000, max: 30000 },
+  { id: 'HVAC', job: 1500, max: 15000 },
+  { id: 'Plumbing', job: 500, max: 10000 },
+  { id: 'Electrical', job: 600, max: 10000 },
+  { id: 'Other', job: 500, max: 10000 },
+] as const
+
 function LossEstimate() {
-  const [calls, setCalls] = useState(3)
-  const [job, setJob] = useState(1500)
-  const yearly = Math.round(calls * 52 * job)
+  const [tradeId, setTradeId] = useState<(typeof TRADE_STARTS)[number]['id']>('Roofing')
+  const trade = TRADE_STARTS.find((item) => item.id === tradeId) ?? TRADE_STARTS[0]
+  const [calls, setCalls] = useState(5)
+  const [job, setJob] = useState(trade.job)
+  const [close, setClose] = useState(33)
+  const yearly = Math.round(calls * (close / 100) * job * 52)
   const shown = useCountUp(yearly)
+  const oneIn = Math.max(1, Math.round(100 / close))
+
+  function pickTrade(next: (typeof TRADE_STARTS)[number]) {
+    setTradeId(next.id)
+    setJob(next.job)
+  }
+
   return (
     <section id="estimate" className={styles.section} aria-labelledby="estimate-title">
       <div className={styles.sectionInner}>
         <p className={styles.eyebrow}>Estimate</p>
         <h2 id="estimate-title">What missed calls could cost</h2>
         <p className={styles.sectionLede}>
-          Move the sliders. This is an estimate from your numbers, not a promise and not a study.
+          Pick a trade for a starting job value, then adjust the sliders. These are starting points, not stats.
         </p>
+        <div className={styles.chips} role="group" aria-label="Trade">
+          {TRADE_STARTS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={item.id === tradeId ? `${styles.chip} ${styles.chipOn}` : styles.chip}
+              aria-pressed={item.id === tradeId}
+              onClick={() => pickTrade(item)}
+            >
+              {item.id}
+            </button>
+          ))}
+        </div>
         <div className={styles.sliderRow}>
           <div className={styles.sliderHead}>
             <label htmlFor="missed-calls">Missed calls per week</label>
@@ -164,7 +195,7 @@ function LossEstimate() {
             className={styles.slider}
             type="range"
             min={1}
-            max={20}
+            max={30}
             value={calls}
             onChange={(event) => setCalls(Number(event.target.value))}
           />
@@ -178,16 +209,31 @@ function LossEstimate() {
             id="job-value"
             className={styles.slider}
             type="range"
-            min={200}
-            max={8000}
-            step={50}
-            value={job}
+            min={100}
+            max={trade.max}
+            step={100}
+            value={Math.min(job, trade.max)}
             onChange={(event) => setJob(Number(event.target.value))}
+          />
+        </div>
+        <div className={styles.sliderRow}>
+          <div className={styles.sliderHead}>
+            <label htmlFor="close-rate">Jobs you&apos;d close</label>
+            <output htmlFor="close-rate">{close}% · 1 in {oneIn}</output>
+          </div>
+          <input
+            id="close-rate"
+            className={styles.slider}
+            type="range"
+            min={5}
+            max={80}
+            value={close}
+            onChange={(event) => setClose(Number(event.target.value))}
           />
         </div>
         <p className={styles.bigLoss}>${shown.toLocaleString('en-US')}</p>
         <p className={styles.estimateNote}>
-          Estimated loss per year if each missed call were one lost job at that value. Your real close rate will be different.
+          Estimated loss per year from these inputs: missed calls each week, times the share you&apos;d close, times job value, times 52. An estimate, not a promise.
         </p>
       </div>
     </section>
