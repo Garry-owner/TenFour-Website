@@ -358,7 +358,7 @@ export const es: typeof en = {
       'Los mensajes que pasen de la cuota del mes se cobran a 5 centavos cada uno. Se registran solos y se cobran al cierre del mes. Sin sorpresas y sin que se corte el servicio.',
     offerTitle: 'Oferta para los primeros clientes',
     offerBody:
-      'A nuestros primeros 10 clientes no les cobramos la instalación. A cambio, te pedimos una reseña honesta y permiso para compartir cuántos prospectos te salvó Roger. El plan mensual se paga completo desde el primer día.',
+      'A nuestros primeros 5 clientes no les cobramos la instalación. A cambio, te pedimos una reseña honesta y permiso para compartir cuántos prospectos te salvó Roger. El plan mensual se paga completo desde el primer día.',
     contracts: 'Mes a mes. Sin contratos.',
     questions: '¿Dudas? Háblanos',
     ctaTitle: '¿No sabes qué plan te queda?',

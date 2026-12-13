@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import { Instrument_Sans } from 'next/font/google'
-import { PreviewHome } from '@/components/preview/mercury-stripe/preview'
+import { Inter } from 'next/font/google'
+import { SystemsHome } from '@/components/home-systems/systems-home'
 
-const instrument = Instrument_Sans({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-preview',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-t4',
   display: 'swap',
 })
 
@@ -89,9 +89,9 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className={instrument.variable}>
+    <div className={inter.variable}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <PreviewHome />
+      <SystemsHome />
     </div>
   )
 }

@@ -338,7 +338,7 @@ export const en = {
       "Messages beyond your plan's monthly quota are billed at 5 cents per message, logged automatically and billed at month end. No surprise overages, no service gaps.",
     offerTitle: 'Founding client offer',
     offerBody:
-      "We're waiving the setup fee for our first 10 clients. In return, we ask for an honest review and permission to share how many leads Roger saved you. Your monthly plan is full price from day one.",
+      "We're waiving the setup fee for our first 5 clients. In return, we ask for an honest review and permission to share how many leads Roger saved you. Your monthly plan is full price from day one.",
     contracts: 'Month to month. No contracts.',
     questions: 'Questions? Talk to us',
     ctaTitle: 'Not sure which plan fits?',
