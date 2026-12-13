@@ -5,6 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
+      disallow: ['/preview/', '/archive/'],
     },
     sitemap: 'https://www.tenfoursystems.com/sitemap.xml',
   }

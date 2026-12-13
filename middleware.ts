@@ -10,12 +10,25 @@ export function middleware(request: NextRequest) {
   requestHeaders.set('x-pathname', pathname)
   const adminPage = pathname === '/admin' || pathname.startsWith('/admin/')
   const portalPage = pathname === '/portal' || pathname.startsWith('/portal/')
+  const previewPage = pathname === '/preview' || pathname.startsWith('/preview/')
+  const archivePage = pathname === '/archive' || pathname.startsWith('/archive/')
   requestHeaders.set('x-admin', adminPage || portalPage ? '1' : '0')
+  requestHeaders.set('x-preview', previewPage ? '1' : '0')
+  requestHeaders.set('x-bare', pathname === '/' ? '1' : '0')
+
+  if (pathname === '/preview/mercury-stripe' || pathname === '/preview/mercury-stripe/') {
+    const url = request.nextUrl.clone()
+    url.pathname = '/'
+    return NextResponse.redirect(url, 301)
+  }
 
   const response = NextResponse.next({
     request: { headers: requestHeaders },
   })
   response.headers.set('Content-Language', locale)
+  if (previewPage || archivePage) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  }
   if (adminPage || portalPage || pathname.startsWith('/api/admin') || pathname.startsWith('/api/portal')) {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow')
     response.headers.set('Cache-Control', 'private, no-store')
