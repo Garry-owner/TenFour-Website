@@ -288,6 +288,36 @@ html:not(.dark) .t4home .fdp{color:#4A4A4A}
 .t4home .hdr .btn{padding:0 16px}
 .t4home .hide-sm{display:none !important}
 }
+.t4home .townline,.t4home .mbar{display:none}
+/* Phones only: a shorter page built around signing up. Desktop and tablet are unchanged. */
+@media (max-width:640px){
+ .t4home section{padding:48px 0}
+ .t4home .hdr .btn-or{display:none}
+ .t4home .strip,.t4home .endings,.t4home .sec-honest,.t4home .family,.t4home .fine,.t4home .towns{display:none}
+ .t4home #missed .mx .lead,.t4home #how .mx .lead,.t4home #pricing .mx .lead,.t4home .leadcard>div:first-child{display:none}
+ .t4home .numgrid{grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+ .t4home .numgrid .calc{grid-column:1/-1}
+ .t4home .numcard{padding:20px}
+ .t4home .numcard p{font-size:15px}
+ .t4home .big{font-size:44px}
+ .t4home .steps{grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+ .t4home .step{padding:18px}
+ .t4home .step p{display:none}
+ .t4home .step .h3{font-size:17px}
+ .t4home .leadcard{margin-top:24px}
+ .t4home #pricing .wrap{display:flex;flex-direction:column}
+ .t4home #pricing .founding{order:1;margin-top:28px}
+ .t4home #pricing .plans{order:2;margin-top:28px}
+ .t4home .plan.pop{order:-1}
+ .t4home .tx{margin-top:28px}
+ .t4home .townline{display:block;margin:10px 0 0;color:var(--body)}
+ .t4home .cta>div>p:not(.callnow){display:none}
+ .t4home .optf{display:none !important}
+ .t4home .fgrid>div:nth-child(2){display:none}
+ .t4home footer{padding-bottom:100px}
+ .t4home .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--hdr);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+ .t4home .mbar .btn{flex:1;min-height:48px;padding:0 12px}
+}
 @media (max-width:380px){
 .t4home .pwrap{max-width:290px}
 .t4home .phone{height:560px}
