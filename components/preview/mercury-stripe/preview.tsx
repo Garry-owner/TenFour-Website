@@ -229,30 +229,6 @@ function ComparePhones() {
   )
 }
 
-function AreaMap() {
-  return (
-    <section id="area" className={styles.section} aria-labelledby="area-title">
-      <div className={styles.sectionInner}>
-        <p className={styles.eyebrow}>Where we work</p>
-        <h2 id="area-title">North Texas, from Terrell</h2>
-        <p className={styles.sectionLede}>Home service businesses across the DFW metroplex. Based in Terrell, Texas.</p>
-        <svg className={styles.mapSvg} viewBox="0 0 420 250" role="img" aria-label="Simple map of North Texas with a glow over the DFW area and Terrell">
-          <path
-            fill="#17181a"
-            stroke="rgba(245,245,245,0.28)"
-            strokeWidth="1.5"
-            d="M48 78 L128 42 L214 36 L308 52 L372 86 L358 142 L300 186 L214 214 L132 196 L62 154 Z"
-          />
-          <ellipse cx="248" cy="118" rx="92" ry="58" fill="#ff6b1a" opacity="0.28" />
-          <ellipse cx="248" cy="118" rx="54" ry="34" fill="#ff9a4d" opacity="0.35" />
-          <text x="188" y="114" fill="#f5f5f5" fontSize="14" fontWeight="600">DFW</text>
-          <text x="286" y="132" fill="#ff9a4d" fontSize="13" fontWeight="600">Terrell</text>
-        </svg>
-      </div>
-    </section>
-  )
-}
-
 export function PreviewHome() {
   const tiltRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -427,7 +403,6 @@ export function PreviewHome() {
         </section>
 
         <ComparePhones />
-        <AreaMap />
 
         <section id="why" className={styles.section} aria-labelledby="why-title">
           <div className={styles.sectionInner}>
