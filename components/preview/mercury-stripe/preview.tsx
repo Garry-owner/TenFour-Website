@@ -520,11 +520,9 @@ export function PreviewHome() {
             <Reveal>
               <p className={styles.eyebrow}>{copy.problem.eyebrow}</p>
               <h2 id="why-title" className={styles.whyTitle}>
-                The phone rings after 5&nbsp;PM.
-                <br />
-                Nobody answers.
-                <br />
-                The job is gone.
+                <span className={styles.whyLine}>The phone rings after 5&nbsp;PM.</span>{' '}
+                <span className={styles.whyLine}>Nobody answers.</span>{' '}
+                <span className={styles.whyLine}>The job is gone.</span>
               </h2>
               <p className={styles.sectionLede}>{copy.problem.description}</p>
             </Reveal>

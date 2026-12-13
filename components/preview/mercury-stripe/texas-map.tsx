@@ -58,9 +58,9 @@ export function TexasServiceMap() {
         <text x="232" y="210" textAnchor="end">Waxahachie</text>
       </g>
       <g className={styles.mapTown}>
-        <line x1="327" y1="154" x2="368" y2="132" />
+        <line x1="326" y1="150" x2="318" y2="104" />
         <circle cx="323" cy="156.2" r="4.2" />
-        <text x="372" y="128">Terrell</text>
+        <text x="314" y="98" textAnchor="end">Terrell</text>
       </g>
     </svg>
   )

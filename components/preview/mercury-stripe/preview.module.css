@@ -791,10 +791,11 @@
 .statCard .statAccent {
   margin: 0 0 10px;
   color: var(--ink);
-  font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+  font-size: clamp(1.85rem, 2.35vw, 2.65rem);
   font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .statCard .statAccent {
@@ -1619,9 +1620,25 @@
   align-items: center;
 }
 
-.whyTitle {
-  max-width: 12em;
+.why .whyTitle {
+  max-width: 11em;
   text-wrap: balance;
+}
+
+.whyLine {
+  display: inline;
+}
+
+@media (min-width: 880px) {
+  .why .whyTitle {
+    max-width: none;
+    text-wrap: wrap;
+  }
+
+  .whyLine {
+    display: block;
+    white-space: nowrap;
+  }
 }
 
 .legend {
