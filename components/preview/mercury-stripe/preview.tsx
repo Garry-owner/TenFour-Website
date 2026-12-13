@@ -1,0 +1,386 @@
+'use client'
+
+import Link from 'next/link'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { getCopy } from '@/lib/copy'
+import { TRADE_SCRIPTS } from '@/lib/admin/templates'
+import styles from './preview.module.css'
+
+const copy = getCopy('en')
+
+const plumbing = TRADE_SCRIPTS.find((item) => item.trade === 'Plumbing')
+const exampleText = (
+  plumbing?.greeting ?? 'Hi, this is Roger with {business}. We missed your call. What is going on?'
+).replace('{business}', 'your business')
+
+const phoneCard = copy.contact.cards.find((card) => card.label === 'Phone')
+const emailCard = copy.contact.cards.find((card) => card.label === 'Email')
+const placeCard = copy.contact.cards.find((card) => card.label === 'Based in')
+
+function Reveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: ReactNode
+  className?: string
+  delay?: number
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      node.dataset.in = 'true'
+      return
+    }
+    node.dataset.arm = 'true'
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          node.dataset.in = 'true'
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.16 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div ref={ref} className={className ? `${styles.reveal} ${className}` : styles.reveal} style={{ transitionDelay: `${delay}ms` }}>
+      {children}
+    </div>
+  )
+}
+
+function Logo({ variant }: { variant: 'light' | 'dark' }) {
+  const src = variant === 'light' ? '/tenfour-lockup-white.svg' : '/tenfour-lockup.svg'
+  return (
+    <span className={styles.brandLockup}>
+      <img src={src} alt="" className={styles.brandMark} />
+      <img src={src} alt="" className={styles.brandWord} />
+    </span>
+  )
+}
+
+export function PreviewHome() {
+  return (
+    <div className={styles.page}>
+      <a className={styles.skip} href="#content">
+        {copy.chrome.skip}
+      </a>
+
+      <header className={styles.header}>
+        <div className={styles.headerInner}>
+          <Link href="/preview/mercury-stripe" className={styles.brand} aria-label="TenFour Systems preview">
+            <Logo variant="light" />
+            <span className={styles.previewTag}>Preview</span>
+          </Link>
+
+          <nav className={styles.nav} aria-label={copy.chrome.navigate}>
+            <a href="#how">How it works</a>
+            <a href="#why">Missed calls</a>
+            <a href="#pricing">Pricing</a>
+          </nav>
+
+          {phoneCard ? (
+            <a className={styles.headerTalk} href={phoneCard.href}>
+              Talk
+            </a>
+          ) : null}
+        </div>
+      </header>
+
+      <main id="content">
+        <section className={styles.hero} aria-labelledby="promise">
+          <div className={styles.orbs} aria-hidden="true">
+            <span className={styles.orbA} />
+            <span className={styles.orbB} />
+            <span className={styles.orbC} />
+            <span className={styles.shape} />
+          </div>
+
+          <div className={styles.heroGrid}>
+            <div className={styles.copy}>
+              <p className={styles.eyebrow}>TenFour Systems · Terrell, Texas</p>
+              <span className={styles.rule} aria-hidden="true" />
+              <h1 id="promise">
+                Miss the call.
+                <br />
+                <span className={styles.gradient}>Keep the lead.</span>
+              </h1>
+              <p className={styles.lede}>
+                When you miss a call, Roger texts the caller back, asks a few questions, and sends the lead to you.
+              </p>
+              <div className={styles.actions}>
+                <a className={styles.primary} href="#pricing">
+                  See pricing
+                </a>
+                {phoneCard ? (
+                  <a className={styles.secondary} href={phoneCard.href}>
+                    Talk to TenFour
+                  </a>
+                ) : null}
+              </div>
+            </div>
+
+            <div className={styles.phoneCol}>
+              <div className={styles.deviceFloat}>
+                <div className={styles.device}>
+                  <div
+                    className={styles.screen}
+                    role="img"
+                    aria-label={`Example on the caller's phone. Missed call, not answered. Then a text from Roger: ${exampleText}`}
+                  >
+                    <div className={styles.status} aria-hidden="true">
+                      <span>9:14</span>
+                      <span className={styles.island} />
+                      <span>PM</span>
+                    </div>
+
+                    <div className={styles.missed} aria-hidden="true">
+                      <span className={styles.missedIcon}>
+                        <PhoneIcon />
+                      </span>
+                      <div className={styles.missedCopy}>
+                        <span className={styles.kickerRow}>
+                          <span className={styles.kicker}>Missed call</span>
+                          <span className={styles.when}>now</span>
+                        </span>
+                        <strong>Your business</strong>
+                        <span className={styles.sub}>Not answered</span>
+                      </div>
+                    </div>
+
+                    <div className={styles.bubble} aria-hidden="true">
+                      <img src="/roger-avatar.png" alt="" width={36} height={36} className={styles.avatar} />
+                      <div className={styles.bubbleBody}>
+                        <div className={styles.who}>
+                          <span>Roger</span>
+                          <span className={styles.when}>now</span>
+                        </div>
+                        <p className={styles.msg}>{exampleText}</p>
+                      </div>
+                    </div>
+
+                    <p className={styles.exampleTag} aria-hidden="true">
+                      Example · caller&apos;s phone
+                    </p>
+                    <span className={styles.homeBar} aria-hidden="true" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="how" className={styles.section} aria-labelledby="how-title">
+          <div className={styles.sectionInner}>
+            <Reveal>
+              <p className={styles.eyebrow}>{copy.steps.eyebrow}</p>
+              <h2 id="how-title">{copy.steps.title}</h2>
+              <p className={styles.sectionLede}>{copy.steps.description}</p>
+            </Reveal>
+
+            <ol className={styles.steps}>
+              {copy.steps.items.map((item, index) => (
+                <li key={item.title}>
+                  <Reveal delay={index * 70}>
+                    <article className={styles.step}>
+                      <span className={styles.stepNum}>{String(index + 1).padStart(2, '0')}</span>
+                      <h3>{item.title}</h3>
+                      <p>{item.body}</p>
+                    </article>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+
+            <Reveal>
+              <aside className={styles.roger}>
+                <img src="/roger-avatar.png" alt={copy.roger.alt} width={96} height={96} className={styles.rogerPhoto} />
+                <div className={styles.rogerCopy}>
+                  <p className={styles.eyebrow}>Roger</p>
+                  <p>{copy.roger.paragraphs[1]}</p>
+                  <p className={styles.note}>{copy.roger.paragraphs[2]}</p>
+                </div>
+              </aside>
+            </Reveal>
+
+            <Reveal>
+              <p className={styles.tradeLabel}>{copy.industries.eyebrow}</p>
+              <ul className={styles.trades}>
+                {copy.industries.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="why" className={styles.section} aria-labelledby="why-title">
+          <div className={styles.sectionInner}>
+            <Reveal>
+              <p className={styles.eyebrow}>{copy.problem.eyebrow}</p>
+              <h2 id="why-title">{copy.problem.title}</h2>
+              <p className={styles.sectionLede}>{copy.problem.description}</p>
+            </Reveal>
+
+            <div className={styles.whyGrid}>
+              {copy.problem.cards.map((card, index) => (
+                <Reveal key={card.stat} delay={index * 80}>
+                  <article className={styles.statCard}>
+                    <p className={index === 0 ? styles.statAccent : styles.stat}>{card.stat}</p>
+                    <h3>{card.label}</h3>
+                    <p>{card.body}</p>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal>
+              <p className={styles.source}>
+                {copy.problem.note}{' '}
+                <a href={copy.problem.sourceUrl} target="_blank" rel="noreferrer">
+                  {copy.problem.sourceLabel}
+                </a>
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="pricing" className={`${styles.section} ${styles.light}`} aria-labelledby="pricing-title">
+          <div className={styles.lightOrb} aria-hidden="true" />
+          <div className={styles.sectionInner}>
+            <Reveal className={styles.pricingHead}>
+              <img src="/tenfour-lockup.svg" alt="" width={88} height={92} className={styles.pricingLockup} />
+              <p className={styles.eyebrow}>{copy.pricing.eyebrow}</p>
+              <h2 id="pricing-title">{copy.pricing.title}</h2>
+              <p className={styles.sectionLede}>{copy.pricing.description}</p>
+            </Reveal>
+
+            <div className={styles.plans}>
+              {copy.pricing.plans.map((plan, index) => {
+                const featured = index === 1
+                return (
+                  <Reveal key={plan.name} delay={index * 70}>
+                    <article className={featured ? `${styles.plan} ${styles.planFeatured}` : styles.plan}>
+                      <p className={styles.tag}>{plan.tag}</p>
+                      <h3 className={styles.planName}>{plan.name}</h3>
+                      <p className={styles.price}>
+                        <span>{plan.price}</span>
+                        <span className={styles.cadence}>{plan.cadence}</span>
+                      </p>
+                      <p className={styles.setup}>{plan.setup}</p>
+                      <p className={styles.blurb}>{plan.blurb}</p>
+                      <Link className={featured ? styles.primary : styles.ghost} href="/contact">
+                        {plan.cta}
+                      </Link>
+                      <ul className={styles.features}>
+                        {plan.features.map((feature) => (
+                          <li key={feature}>
+                            <CheckIcon />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </Reveal>
+                )
+              })}
+            </div>
+
+            <Reveal>
+              <p className={styles.setupNote}>{copy.pricing.setupNote}</p>
+              <div className={styles.notes}>
+                <article>
+                  <h3>{copy.pricing.overageTitle}</h3>
+                  <p>{copy.pricing.overageBody}</p>
+                </article>
+                <article>
+                  <h3>{copy.pricing.offerTitle}</h3>
+                  <p>{copy.pricing.offerBody}</p>
+                </article>
+              </div>
+              <p className={styles.contracts}>
+                {copy.pricing.contracts}{' '}
+                <Link href="/contact">{copy.pricing.questions}</Link>
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="start" className={styles.cta} aria-labelledby="cta-title">
+          <div className={styles.orbs} aria-hidden="true">
+            <span className={styles.orbA} />
+            <span className={styles.orbB} />
+          </div>
+          <Reveal className={styles.ctaInner}>
+            <p className={styles.eyebrow}>TenFour Systems</p>
+            <h2 id="cta-title">{copy.about.ctaTitle}</h2>
+            <p className={styles.sectionLede}>{copy.about.ctaSubtitle}</p>
+            <div className={styles.actions}>
+              <Link className={styles.primary} href="/contact">
+                {copy.cta.book}
+              </Link>
+              {phoneCard ? (
+                <a className={styles.secondary} href={phoneCard.href}>
+                  Talk to TenFour
+                </a>
+              ) : null}
+            </div>
+            <p className={styles.fine}>
+              {phoneCard ? <a href={phoneCard.href}>{phoneCard.value}</a> : null}
+              {phoneCard && emailCard ? <span aria-hidden="true"> · </span> : null}
+              {emailCard ? <a href={emailCard.href}>{emailCard.value}</a> : null}
+              {placeCard ? (
+                <>
+                  <span aria-hidden="true"> · </span>
+                  {placeCard.value}
+                </>
+              ) : null}
+            </p>
+          </Reveal>
+        </section>
+      </main>
+
+      <footer className={styles.footer}>
+        <img src="/tenfour-lockup-white.svg" alt={copy.chrome.logoAlt} width={120} height={126} className={styles.footerLockup} />
+        <p>
+          Design preview. The live homepage is unchanged.
+          {placeCard ? ` ${placeCard.value}.` : null}
+        </p>
+        <p className={styles.footerLinks}>
+          <Link href="/privacy">{copy.chrome.privacy}</Link>
+          <Link href="/terms">{copy.chrome.terms}</Link>
+        </p>
+      </footer>
+    </div>
+  )
+}
+
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M7 3.8h2.4c.4 0 .7.3.8.7l.7 2.4a1 1 0 0 1-.4 1.1L9.2 9.1a10.4 10.4 0 0 0 5.7 5.7l1.1-1.3a1 1 0 0 1 1.1-.4l2.4.7c.4.1.7.4.7.8V17a2 2 0 0 1-2.2 2A14.2 14.2 0 0 1 5 6a2 2 0 0 1 2-2.2Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path d="M15.2 4.2 19 8M19 4.2l-3.8 3.8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" className={styles.check}>
+      <path d="M3.2 8.2 6.4 11.4 12.8 4.6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
