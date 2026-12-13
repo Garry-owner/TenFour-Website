@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { getCopy } from '@/lib/copy'
 import { ThemeToggle } from '@/components/theme-toggle'
 import styles from './preview.module.css'
+import { SystemsLockup, Tagline } from './systems-lockup'
 import { TexasServiceMap } from './texas-map'
 
 const copy = getCopy('en')
@@ -119,15 +120,6 @@ function Reveal({
     <div ref={ref} className={className ? `${styles.reveal} ${className}` : styles.reveal} style={{ transitionDelay: `${delay}ms` }}>
       {children}
     </div>
-  )
-}
-
-function LogoMark({ src }: { src: string }) {
-  return (
-    <span className={styles.brandLockup}>
-      <img src={src} alt="" className={styles.brandMark} />
-      <img src={src} alt="TenFour Systems logo" className={styles.brandWord} />
-    </span>
   )
 }
 
@@ -371,8 +363,8 @@ export function PreviewHome() {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link href="/" className={styles.brand} aria-label="TenFour Systems home">
-            <span className={styles.logoLight}><LogoMark src="/tenfour-lockup.svg" /></span>
-            <span className={styles.logoDark}><LogoMark src="/tenfour-lockup-white.svg" /></span>
+            <SystemsLockup />
+            <Tagline className={styles.headerTagline} />
           </Link>
 
           <nav className={styles.nav} aria-label={copy.chrome.navigate}>
@@ -650,10 +642,8 @@ export function PreviewHome() {
       </main>
 
       <footer className={styles.footer}>
-        <span className={styles.themeLogo}>
-          <img src="/tenfour-lockup.svg" alt="TenFour Systems logo" width={120} height={126} className={`${styles.footerLockup} ${styles.logoLight}`} loading="lazy" decoding="async" />
-          <img src="/tenfour-lockup-white.svg" alt="" width={120} height={126} className={`${styles.footerLockup} ${styles.logoDark}`} loading="lazy" decoding="async" />
-        </span>
+        <SystemsLockup size="footer" />
+        <Tagline className={styles.footerTagline} />
         <p>{placeCard ? `${placeCard.value}.` : null}</p>
         <p className={styles.footerLinks}>
           <Link href="/privacy">{copy.chrome.privacy}</Link>

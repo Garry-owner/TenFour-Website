@@ -82,8 +82,9 @@
 
 .brand {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   min-width: 0;
   color: inherit;
   text-decoration: none;
@@ -135,6 +136,112 @@
   width: 108px;
   height: 28px;
   object-position: center bottom;
+}
+
+/* TenFour Systems lockup, matched to the TenFour Local lockup (Dec 13, 2026). */
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+
+.lockup svg {
+  display: block;
+  flex: none;
+}
+
+.lockCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+}
+
+.lockMark {
+  width: 53px;
+  height: 40px;
+}
+
+.lockWord {
+  width: 84px;
+  height: 18.2px;
+}
+
+.lockBlock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 17px;
+  padding-left: 0.08em;
+  background: #ff6b1a;
+  clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+  color: #0f1011;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.lockFooter .lockMark {
+  width: 58px;
+  height: 44px;
+}
+
+.lockFooter .lockWord {
+  width: 92px;
+  height: 19.9px;
+}
+
+.lockFooter .lockCol {
+  gap: 5px;
+}
+
+.lockFooter .lockBlock {
+  width: 92px;
+  height: 19px;
+  font-size: 13px;
+}
+
+.tagline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tagLine {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: auto;
+}
+
+.tagLineFlip {
+  transform: scaleX(-1);
+}
+
+.footerTagline {
+  margin: 4px 0 6px;
+  font-size: 13px;
+}
+
+.footerTagline .tagLine {
+  width: 34px;
+}
+
+@media (max-width: 640px) {
+  .headerTagline {
+    display: none;
+  }
 }
 
 .previewTag {
