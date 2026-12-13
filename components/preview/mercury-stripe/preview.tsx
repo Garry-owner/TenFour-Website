@@ -4,21 +4,25 @@ import Link from 'next/link'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { getCopy } from '@/lib/copy'
 import { ThemeToggle } from '@/components/theme-toggle'
-import { TRADE_SCRIPTS } from '@/lib/admin/templates'
 import styles from './preview.module.css'
 import { TexasServiceMap } from './texas-map'
 
 const copy = getCopy('en')
 
-const plumbing = TRADE_SCRIPTS.find((item) => item.trade === 'Plumbing')
-const heroRest = (
-  plumbing?.greeting ?? 'Hi, this is Roger with {business}. We missed your call. What is going on?'
-).split('{business}')
+const ROGER_TRADES = [
+  { name: 'Your Roofing Co.', ask: 'Is it a leak, storm damage, or a new roof?' },
+  { name: 'Your HVAC Co.', ask: 'Is it no AC, no heat, or a tune up?' },
+  { name: 'Your Plumbing Co.', ask: 'Is there a leak, a clog, or no water?' },
+  { name: 'Your Electric Co.', ask: 'Is it a power outage, a breaker, or a new install?' },
+]
 
-const SAMPLE_BUSINESSES = ['Your Roofing Co.', 'Your HVAC Co.', 'Your Plumbing Co.', 'Your Electric Co.']
+function rogerMessage(trade: (typeof ROGER_TRADES)[number]) {
+  return `Hi, this is Roger with ${trade.name}. Sorry we missed your call. ${trade.ask}`
+}
 
-function CyclingBusiness() {
-  const [index, setIndex] = useState(0)
+function useRogerTrade() {
+  const plumbing = ROGER_TRADES.findIndex((trade) => trade.name === 'Your Plumbing Co.')
+  const [index, setIndex] = useState(plumbing)
   const [visible, setVisible] = useState(true)
   const [reduced, setReduced] = useState(false)
 
@@ -36,7 +40,7 @@ function CyclingBusiness() {
     const timer = window.setInterval(() => {
       setVisible(false)
       fade = window.setTimeout(() => {
-        setIndex((current) => (current + 1) % SAMPLE_BUSINESSES.length)
+        setIndex((current) => (current + 1) % ROGER_TRADES.length)
         setVisible(true)
       }, 350)
     }, 3000)
@@ -46,9 +50,31 @@ function CyclingBusiness() {
     }
   }, [reduced])
 
+  const shown = reduced ? plumbing : index
+  const on = reduced || visible
+  return { shown, on }
+}
+
+function TradeName({ shown, on }: { shown: number; on: boolean }) {
   return (
-    <span className={styles.bizName} data-on={reduced || visible ? 'true' : 'false'}>
-      {reduced ? 'Your Business' : SAMPLE_BUSINESSES[index]}
+    <span className={styles.nameStage}>
+      {ROGER_TRADES.map((trade, i) => (
+        <strong key={trade.name} data-on={on && i === shown ? 'true' : 'false'} aria-hidden={i !== shown}>
+          {trade.name}
+        </strong>
+      ))}
+    </span>
+  )
+}
+
+function TradeMessage({ shown, on }: { shown: number; on: boolean }) {
+  return (
+    <span className={styles.msgStage}>
+      {ROGER_TRADES.map((trade, i) => (
+        <p key={trade.name} className={styles.msg} data-on={on && i === shown ? 'true' : 'false'} aria-hidden={i !== shown}>
+          {rogerMessage(trade)}
+        </p>
+      ))}
     </span>
   )
 }
@@ -323,22 +349,7 @@ function ComparePhones() {
               <span className={`${styles.sideBtn} ${styles.sidePower}`} aria-hidden="true" />
               <div className={styles.miniScreen}>
               <span className={styles.punch} aria-hidden="true" />
-              <div className={styles.missed}>
-                <span className={styles.missedIcon}><PhoneIcon /></span>
-                <div className={styles.missedCopy}>
-                  <span className={styles.kicker}>Missed call</span>
-                  <strong>Caller hangs up</strong>
-                </div>
-              </div>
-              <div className={`${styles.bubble} ${styles.bubbleShown}`}>
-                <img src="/roger-avatar.png" alt="Roger, who texts missed callers back" width={32} height={32} className={styles.avatar} loading="lazy" decoding="async" />
-                <div className={styles.bubbleBody}>
-                  <div className={styles.who}><span>Roger</span><span className={styles.when}>now</span></div>
-                  <p className={styles.msg}>
-                    Hi, this is Roger with <CyclingBusiness />. Sorry we missed your call. What can we help with?
-                  </p>
-                </div>
-              </div>
+              <RogerPair hangup="Caller hangs up" />
             </div>
             </div>
           </article>
@@ -422,7 +433,7 @@ export function PreviewHome() {
                   <div
                     className={styles.screen}
                     role="img"
-                    aria-label="Example on the caller's phone. Missed call, not answered. Then a text from Roger: Hi, this is Roger with your business. We missed your call."
+                    aria-label="Example on the caller's phone. A missed call, then a text from Roger for a sample roofing, HVAC, plumbing, or electric company."
                   >
                     <span className={styles.punch} aria-hidden="true" />
                     <div className={styles.status} aria-hidden="true">
@@ -430,34 +441,7 @@ export function PreviewHome() {
                       <span>PM</span>
                     </div>
 
-                    <div className={styles.missed} aria-hidden="true">
-                      <span className={styles.missedIcon}>
-                        <PhoneIcon />
-                      </span>
-                      <div className={styles.missedCopy}>
-                        <span className={styles.kickerRow}>
-                          <span className={styles.kicker}>Missed call</span>
-                          <span className={styles.when}>now</span>
-                        </span>
-                        <strong>Your business</strong>
-                        <span className={styles.sub}>Not answered</span>
-                      </div>
-                    </div>
-
-                    <div className={styles.bubble} aria-hidden="true">
-                      <img src="/roger-avatar.png" alt="" width={36} height={36} className={`${styles.avatar} ${styles.pulseRing}`} />
-                      <div className={styles.bubbleBody}>
-                        <div className={styles.who}>
-                          <span>Roger</span>
-                          <span className={styles.when}>now</span>
-                        </div>
-                        <p className={styles.msg}>
-                          {heroRest[0]}
-                          <CyclingBusiness />
-                          {heroRest[1] ?? '. We missed your call. What is going on?'}
-                        </p>
-                      </div>
-                    </div>
+                    <RogerPair hangup="Not answered" hero />
 
                     <p className={styles.exampleTag} aria-hidden="true">
                       Example · caller&apos;s phone
@@ -676,6 +660,47 @@ export function PreviewHome() {
         </p>
       </footer>
     </div>
+  )
+}
+
+function RogerPair({ hangup, hero = false }: { hangup: string; hero?: boolean }) {
+  const { shown, on } = useRogerTrade()
+  return (
+    <>
+      <div className={styles.missed} aria-hidden={hero ? true : undefined}>
+        <span className={styles.missedIcon}><PhoneIcon /></span>
+        <div className={styles.missedCopy}>
+          {hero ? (
+            <span className={styles.kickerRow}>
+              <span className={styles.kicker}>Missed call</span>
+              <span className={styles.when}>now</span>
+            </span>
+          ) : (
+            <span className={styles.kicker}>Missed call</span>
+          )}
+          <TradeName shown={shown} on={on} />
+          <span className={styles.sub}>{hangup}</span>
+        </div>
+      </div>
+      <div className={`${styles.bubble} ${hero ? '' : styles.bubbleShown}`} aria-hidden={hero ? true : undefined}>
+        <img
+          src="/roger-avatar.png"
+          alt={hero ? '' : 'Roger, who texts missed callers back'}
+          width={hero ? 36 : 32}
+          height={hero ? 36 : 32}
+          className={hero ? `${styles.avatar} ${styles.pulseRing}` : styles.avatar}
+          loading={hero ? undefined : 'lazy'}
+          decoding="async"
+        />
+        <div className={styles.bubbleBody}>
+          <div className={styles.who}>
+            <span>Roger</span>
+            <span className={styles.when}>now</span>
+          </div>
+          <TradeMessage shown={shown} on={on} />
+        </div>
+      </div>
+    </>
   )
 }
 

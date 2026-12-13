@@ -319,8 +319,8 @@
 .device {
   position: relative;
   display: flex;
-  width: min(210px, 56vw);
-  aspect-ratio: 9 / 19.5;
+  width: min(250px, 78vw);
+  height: auto;
   padding: 3px;
   border-radius: 18px;
   background: linear-gradient(165deg, #d5d7d9 0%, #8d9093 28%, #5e6164 62%, #a4a7aa 100%);
@@ -343,7 +343,7 @@
 .screen {
   position: relative;
   display: flex;
-  height: 100%;
+  height: auto;
   min-height: 0;
   flex-direction: column;
   gap: 10px;
@@ -514,14 +514,26 @@
   line-height: 1.4;
 }
 
-.bizName {
-  display: inline-block;
-  min-width: 10.8em;
+.nameStage,
+.msgStage {
+  display: grid;
+}
+
+.nameStage strong,
+.msgStage .msg {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
   transition: opacity 0.35s ease;
 }
 
-.bizName[data-on='false'] {
-  opacity: 0;
+.nameStage strong[data-on='true'],
+.msgStage .msg[data-on='true'] {
+  opacity: 1;
+}
+
+.msgStage {
+  min-height: 7.6em;
 }
 
 .exampleTag {
@@ -1049,7 +1061,7 @@
   .phoneCol {
     align-items: center;
     margin-top: 0;
-    min-height: 560px;
+    min-height: 0;
   }
 
   .shape {
@@ -1296,7 +1308,8 @@
 }
 
 .miniScreen {
-  flex: 1;
+  flex: none;
+  height: auto;
 }
 
 .pairLabel {
@@ -1316,7 +1329,7 @@
 .miniScreen {
   position: relative;
   display: flex;
-  height: 100%;
+  height: auto;
   flex-direction: column;
   gap: 8px;
   padding: 22px 12px 12px;
@@ -1595,9 +1608,9 @@
   .step,
   .pulseRing,
   .trackFill,
-  .bizName {
+  .nameStage strong,
+  .msgStage .msg {
     animation: none;
     transition: none;
-    opacity: 1;
   }
 }
