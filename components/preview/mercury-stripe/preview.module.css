@@ -244,6 +244,16 @@
   }
 }
 
+@media (max-width: 420px) {
+  .footerTagline {
+    font-size: 11px;
+  }
+
+  .footerTagline .tagLine {
+    width: 24px;
+  }
+}
+
 .previewTag {
   flex: none;
   border: 1px solid var(--line);
