@@ -323,6 +323,7 @@ function ComparePhones() {
               <span className={`${styles.sideBtn} ${styles.sidePower}`} aria-hidden="true" />
               <div className={styles.miniScreen}>
               <span className={styles.punch} aria-hidden="true" />
+              <StatusBar />
               <div className={styles.missed}>
                 <span className={styles.missedIcon}><PhoneIcon /></span>
                 <div className={styles.missedCopy}>
@@ -349,6 +350,7 @@ function ComparePhones() {
               <span className={`${styles.sideBtn} ${styles.sidePower}`} aria-hidden="true" />
               <div className={styles.miniScreen}>
               <span className={styles.punch} aria-hidden="true" />
+              <StatusBar />
               <RogerPair hangup="Caller hangs up" />
             </div>
             </div>
@@ -436,10 +438,7 @@ export function PreviewHome() {
                     aria-label="Example on the caller's phone. A missed call, then a text from Roger for a sample roofing, HVAC, plumbing, or electric company."
                   >
                     <span className={styles.punch} aria-hidden="true" />
-                    <div className={styles.status} aria-hidden="true">
-                      <span>9:14</span>
-                      <span>PM</span>
-                    </div>
+                    <StatusBar />
 
                     <RogerPair hangup="Not answered" hero />
 
@@ -701,6 +700,28 @@ function RogerPair({ hangup, hero = false }: { hangup: string; hero?: boolean })
         </div>
       </div>
     </>
+  )
+}
+
+function StatusBar() {
+  return (
+    <div className={styles.status} aria-hidden="true">
+      <span>9:14</span>
+      <span className={styles.statusIcons}>
+        <svg viewBox="0 0 16 12" aria-hidden="true">
+          <rect x="0" y="8" width="2.4" height="4" rx="0.4" fill="currentColor" />
+          <rect x="3.6" y="6" width="2.4" height="6" rx="0.4" fill="currentColor" />
+          <rect x="7.2" y="3.5" width="2.4" height="8.5" rx="0.4" fill="currentColor" />
+          <rect x="10.8" y="1" width="2.4" height="11" rx="0.4" fill="currentColor" />
+        </svg>
+        <span className={styles.fiveG}>5G</span>
+        <svg viewBox="0 0 18 12" aria-hidden="true">
+          <rect x="0.6" y="1.2" width="14" height="9.6" rx="1.4" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <rect x="15" y="3.6" width="1.6" height="4.8" rx="0.4" fill="currentColor" />
+          <rect x="2" y="2.6" width="9.2" height="6.8" rx="0.6" fill="currentColor" />
+        </svg>
+      </span>
+    </div>
   )
 }
 

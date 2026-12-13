@@ -394,8 +394,23 @@
   letter-spacing: 0.04em;
 }
 
-.status span:last-child {
-  justify-self: end;
+.statusIcons {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.statusIcons svg {
+  width: 15px;
+  height: 11px;
+  display: block;
+}
+
+.fiveG {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
 }
 
 .island {
@@ -463,8 +478,12 @@
   letter-spacing: -0.02em;
 }
 
+.missedCopy {
+  min-width: 0;
+}
+
 .missedCopy strong {
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .sub,
@@ -533,7 +552,7 @@
 }
 
 .msgStage {
-  min-height: 7.6em;
+  min-height: 0;
 }
 
 .exampleTag {
@@ -1323,13 +1342,17 @@
 
 .pair .device {
   width: min(100%, 280px);
+  max-width: 100%;
   margin-inline: auto;
 }
 
 .miniScreen {
   position: relative;
   display: flex;
+  width: 100%;
+  min-width: 0;
   height: auto;
+  box-sizing: border-box;
   flex-direction: column;
   gap: 8px;
   padding: 22px 12px 12px;
