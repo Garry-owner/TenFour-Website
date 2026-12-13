@@ -42,7 +42,7 @@ const SERVICE_COUNTIES: { name: string; d: string }[] = [
 
 export function TexasServiceMap() {
   return (
-    <svg className={styles.mapSvg} viewBox="0 0 420 420" role="img" aria-label="Texas. Kaufman, Rockwall, Dallas, Tarrant, Collin, Denton, Ellis, and Johnson counties are marked. Terrell is labeled.">
+    <svg className={styles.mapSvg} viewBox="0 0 420 420" role="img" aria-label="Map of Texas. Light orange means Roger works anywhere in the state. Bright orange marks Kaufman, Rockwall, Dallas, Tarrant, Collin, Denton, Ellis, and Johnson counties, where TenFour can meet in person. Terrell is labeled.">
       <path className={styles.stateShape} d={TEXAS_OUTLINE} />
       {SERVICE_COUNTIES.map((county) => (
         <path key={county.name} className={styles.countyShape} d={county.d} />

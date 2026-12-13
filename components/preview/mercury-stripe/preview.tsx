@@ -62,7 +62,7 @@ function Logo({ variant }: { variant: 'light' | 'dark' }) {
   return (
     <span className={styles.brandLockup}>
       <img src={src} alt="" className={styles.brandMark} />
-      <img src={src} alt="" className={styles.brandWord} />
+      <img src={src} alt="TenFour Systems logo" className={styles.brandWord} />
     </span>
   )
 }
@@ -285,7 +285,7 @@ function ComparePhones() {
                 </div>
               </div>
               <div className={`${styles.bubble} ${styles.bubbleShown}`}>
-                <img src="/roger-avatar.png" alt="" width={32} height={32} className={styles.avatar} />
+                <img src="/roger-avatar.png" alt="Roger, who texts missed callers back" width={32} height={32} className={styles.avatar} loading="lazy" decoding="async" />
                 <div className={styles.bubbleBody}>
                   <div className={styles.who}><span>Roger</span><span className={styles.when}>seconds</span></div>
                   <p className={styles.msg}>Hi, this is Roger with your business. We missed your call.</p>
@@ -424,7 +424,7 @@ export function PreviewHome() {
 
             <Reveal>
               <aside id="roger" className={styles.roger}>
-                <img src="/roger-avatar.png" alt={copy.roger.alt} width={96} height={96} className={styles.rogerPhoto} />
+                <img src="/roger-avatar.png" alt="Roger, who texts missed callers back for TenFour Systems" width={96} height={96} className={styles.rogerPhoto} loading="lazy" decoding="async" />
                 <div className={styles.rogerCopy}>
                   <p className={styles.eyebrow}>Roger</p>
                   <p>{copy.roger.paragraphs[1]}</p>
@@ -451,11 +451,24 @@ export function PreviewHome() {
         <section id="area" className={styles.section} aria-labelledby="area-title">
           <div className={styles.sectionInner}>
             <p className={styles.eyebrow}>Where we work</p>
-            <h2 id="area-title">Eight counties around Terrell</h2>
+            <h2 id="area-title">Roger works across Texas</h2>
             <p className={styles.sectionLede}>
               Kaufman, Rockwall, Dallas, Tarrant, Collin, Denton, Ellis, and Johnson.
             </p>
             <TexasServiceMap />
+            <ul className={styles.legend}>
+              <li>
+                <span className={styles.swatchState} aria-hidden="true" />
+                Roger works anywhere in Texas
+              </li>
+              <li>
+                <span className={styles.swatchCounty} aria-hidden="true" />
+                Meet in person
+              </li>
+            </ul>
+            <p className={styles.mapNote}>
+              Anywhere else in Texas, we set you up by phone or Zoom. Same setup, same price.
+            </p>
           </div>
         </section>
 
@@ -496,7 +509,7 @@ export function PreviewHome() {
           <div className={styles.lightOrb} aria-hidden="true" />
           <div className={styles.sectionInner}>
             <Reveal className={styles.pricingHead}>
-              <img src="/tenfour-lockup.svg" alt="" width={88} height={92} className={styles.pricingLockup} />
+              <img src="/tenfour-lockup.svg" alt="TenFour Systems logo" width={88} height={92} className={styles.pricingLockup} loading="lazy" decoding="async" />
               <p className={styles.eyebrow}>{copy.pricing.eyebrow}</p>
               <h2 id="pricing-title">{copy.pricing.title}</h2>
               <p className={styles.sectionLede}>{copy.pricing.description}</p>
@@ -588,7 +601,7 @@ export function PreviewHome() {
       </main>
 
       <footer className={styles.footer}>
-        <img src="/tenfour-lockup-white.svg" alt={copy.chrome.logoAlt} width={120} height={126} className={styles.footerLockup} />
+        <img src="/tenfour-lockup-white.svg" alt="TenFour Systems logo" width={120} height={126} className={styles.footerLockup} loading="lazy" decoding="async" />
         <p>
           Design preview. The live homepage is unchanged.
           {placeCard ? ` ${placeCard.value}.` : null}
