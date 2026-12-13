@@ -33,7 +33,7 @@ export function Hero({ locale }: { locale: Locale }) {
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row">
-            <CtaButton href={lp(locale, '/contact')} size="lg">
+            <CtaButton href={lp(locale, '/contact')} size="lg" className="max-[759px]:hidden">
               <MessageSquareText className="h-4 w-4" />
               {t.primary}
             </CtaButton>
