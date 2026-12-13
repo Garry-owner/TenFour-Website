@@ -156,7 +156,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`antialiased font-sans flex min-h-screen flex-col${preview ? ' bg-[#0F1011] text-[#F5F5F5]' : ''}`}
+        className="antialiased font-sans flex min-h-screen flex-col"
       >
         {admin || preview ? (
           <div id="main-content" className="flex-1">

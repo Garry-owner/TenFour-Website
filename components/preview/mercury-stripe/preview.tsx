@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { getCopy } from '@/lib/copy'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { TRADE_SCRIPTS } from '@/lib/admin/templates'
 import styles from './preview.module.css'
 import { TexasServiceMap } from './texas-map'
@@ -57,8 +58,7 @@ function Reveal({
   )
 }
 
-function Logo({ variant }: { variant: 'light' | 'dark' }) {
-  const src = variant === 'light' ? '/tenfour-lockup-white.svg' : '/tenfour-lockup.svg'
+function LogoMark({ src }: { src: string }) {
   return (
     <span className={styles.brandLockup}>
       <img src={src} alt="" className={styles.brandMark} />
@@ -309,7 +309,8 @@ export function PreviewHome() {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link href="/preview/mercury-stripe" className={styles.brand} aria-label="TenFour Systems preview">
-            <Logo variant="light" />
+            <span className={styles.logoLight}><LogoMark src="/tenfour-lockup.svg" /></span>
+            <span className={styles.logoDark}><LogoMark src="/tenfour-lockup-white.svg" /></span>
             <span className={styles.previewTag}>Preview</span>
           </Link>
 
@@ -319,11 +320,14 @@ export function PreviewHome() {
             <a href="#pricing">Pricing</a>
           </nav>
 
-          {phoneCard ? (
-            <a className={styles.headerTalk} href={phoneCard.href}>
-              Talk
-            </a>
-          ) : null}
+          <div className={styles.headerTools}>
+            <ThemeToggle />
+            {phoneCard ? (
+              <a className={styles.headerTalk} href={phoneCard.href}>
+                Talk
+              </a>
+            ) : null}
+          </div>
         </div>
       </header>
 
@@ -509,7 +513,10 @@ export function PreviewHome() {
           <div className={styles.lightOrb} aria-hidden="true" />
           <div className={styles.sectionInner}>
             <Reveal className={styles.pricingHead}>
-              <img src="/tenfour-lockup.svg" alt="TenFour Systems logo" width={88} height={92} className={styles.pricingLockup} loading="lazy" decoding="async" />
+              <span className={styles.themeLogo}>
+                <img src="/tenfour-lockup.svg" alt="TenFour Systems logo" width={88} height={92} className={`${styles.pricingLockup} ${styles.logoLight}`} loading="lazy" decoding="async" />
+                <img src="/tenfour-lockup-white.svg" alt="" width={88} height={92} className={`${styles.pricingLockup} ${styles.logoDark}`} loading="lazy" decoding="async" />
+              </span>
               <p className={styles.eyebrow}>{copy.pricing.eyebrow}</p>
               <h2 id="pricing-title">{copy.pricing.title}</h2>
               <p className={styles.sectionLede}>{copy.pricing.description}</p>
@@ -601,7 +608,10 @@ export function PreviewHome() {
       </main>
 
       <footer className={styles.footer}>
-        <img src="/tenfour-lockup-white.svg" alt="TenFour Systems logo" width={120} height={126} className={styles.footerLockup} loading="lazy" decoding="async" />
+        <span className={styles.themeLogo}>
+          <img src="/tenfour-lockup.svg" alt="TenFour Systems logo" width={120} height={126} className={`${styles.footerLockup} ${styles.logoLight}`} loading="lazy" decoding="async" />
+          <img src="/tenfour-lockup-white.svg" alt="" width={120} height={126} className={`${styles.footerLockup} ${styles.logoDark}`} loading="lazy" decoding="async" />
+        </span>
         <p>
           Design preview. The live homepage is unchanged.
           {placeCard ? ` ${placeCard.value}.` : null}
