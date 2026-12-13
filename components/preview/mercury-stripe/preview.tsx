@@ -11,9 +11,47 @@ import { TexasServiceMap } from './texas-map'
 const copy = getCopy('en')
 
 const plumbing = TRADE_SCRIPTS.find((item) => item.trade === 'Plumbing')
-const exampleText = (
+const heroRest = (
   plumbing?.greeting ?? 'Hi, this is Roger with {business}. We missed your call. What is going on?'
-).replace('{business}', 'your business')
+).split('{business}')
+
+const SAMPLE_BUSINESSES = ['Your Roofing Co.', 'Your HVAC Co.', 'Your Plumbing Co.', 'Your Electric Co.']
+
+function CyclingBusiness() {
+  const [index, setIndex] = useState(0)
+  const [visible, setVisible] = useState(true)
+  const [reduced, setReduced] = useState(false)
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const apply = () => setReduced(media.matches)
+    apply()
+    media.addEventListener('change', apply)
+    return () => media.removeEventListener('change', apply)
+  }, [])
+
+  useEffect(() => {
+    if (reduced) return
+    let fade = 0
+    const timer = window.setInterval(() => {
+      setVisible(false)
+      fade = window.setTimeout(() => {
+        setIndex((current) => (current + 1) % SAMPLE_BUSINESSES.length)
+        setVisible(true)
+      }, 350)
+    }, 3000)
+    return () => {
+      window.clearInterval(timer)
+      window.clearTimeout(fade)
+    }
+  }, [reduced])
+
+  return (
+    <span className={styles.bizName} data-on={reduced || visible ? 'true' : 'false'}>
+      {reduced ? 'Your Business' : SAMPLE_BUSINESSES[index]}
+    </span>
+  )
+}
 
 const phoneCard = copy.contact.cards.find((card) => card.label === 'Phone')
 const emailCard = copy.contact.cards.find((card) => card.label === 'Email')
@@ -296,7 +334,9 @@ function ComparePhones() {
                 <img src="/roger-avatar.png" alt="Roger, who texts missed callers back" width={32} height={32} className={styles.avatar} loading="lazy" decoding="async" />
                 <div className={styles.bubbleBody}>
                   <div className={styles.who}><span>Roger</span><span className={styles.when}>now</span></div>
-                  <p className={styles.msg}>Hi, this is Roger with Lone Star Roofing. Sorry we missed your call. What can we help with?</p>
+                  <p className={styles.msg}>
+                    Hi, this is Roger with <CyclingBusiness />. Sorry we missed your call. What can we help with?
+                  </p>
                 </div>
               </div>
             </div>
@@ -382,7 +422,7 @@ export function PreviewHome() {
                   <div
                     className={styles.screen}
                     role="img"
-                    aria-label={`Example on the caller's phone. Missed call, not answered. Then a text from Roger: ${exampleText}`}
+                    aria-label="Example on the caller's phone. Missed call, not answered. Then a text from Roger: Hi, this is Roger with your business. We missed your call."
                   >
                     <span className={styles.punch} aria-hidden="true" />
                     <div className={styles.status} aria-hidden="true">
@@ -411,7 +451,11 @@ export function PreviewHome() {
                           <span>Roger</span>
                           <span className={styles.when}>now</span>
                         </div>
-                        <p className={styles.msg}>{exampleText}</p>
+                        <p className={styles.msg}>
+                          {heroRest[0]}
+                          <CyclingBusiness />
+                          {heroRest[1] ?? '. We missed your call. What is going on?'}
+                        </p>
                       </div>
                     </div>
 
