@@ -314,6 +314,7 @@ html:not(.dark) .t4home .fdp{color:#4A4A4A}
  .t4home .townline{display:block;margin:10px 0 0;color:var(--body)}
  .t4home .cta>div>p:not(.callnow){display:none}
  .t4home .callnow .rtn{display:block}
+ .t4home .callnow span:last-child{white-space:nowrap}
  .t4home .cta p.callnow{font-size:17px}
  .t4home .fgrid>div:nth-child(2){display:none}
  .t4home footer{padding-bottom:100px}
