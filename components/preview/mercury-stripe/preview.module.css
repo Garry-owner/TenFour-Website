@@ -291,6 +291,35 @@
   color: var(--black);
 }
 
+.ctaHint {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.estimateCta {
+  margin-top: 18px;
+  padding: 12px 18px;
+  line-height: 1.3;
+  white-space: normal;
+  text-align: center;
+}
+
+.plan .primary,
+.plan .ghost {
+  width: 100%;
+  padding: 12px 14px;
+  line-height: 1.3;
+  white-space: normal;
+  text-align: center;
+}
+
+.stickyCta {
+  display: none;
+}
+
 .secondary {
   border: 1px solid var(--line);
   background: transparent;
@@ -1710,6 +1739,44 @@
 :global(html:not(.dark)) .gradient,
 :global(html:not(.dark)) .statAccent {
   background-image: linear-gradient(100deg, #c94a08, #9a3806 55%, #c94a08);
+}
+
+@media (max-width: 759px) {
+  .page {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .stickyCta {
+    display: block;
+    position: fixed;
+    z-index: 35;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    background: var(--night);
+  }
+
+  .stickyCta a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--orange);
+    color: var(--black);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+  }
+
+  .stickyCtaHidden {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

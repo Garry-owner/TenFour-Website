@@ -8,7 +8,7 @@ export const en = {
       { path: '/roger', label: 'Meet Roger' },
       { path: '/faq', label: 'FAQ' },
     ],
-    bookDemo: 'Join the Waitlist',
+    bookDemo: 'Claim 1 of 5 founding spots',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     language: 'Language',
@@ -31,7 +31,7 @@ export const en = {
     title: 'Stop losing jobs to voicemail.',
     subtitle:
       'Be one of the first contractors to try Roger.',
-    book: 'Join the Waitlist',
+    book: 'Claim 1 of 5 founding spots',
     pricing: 'View Pricing',
   },
   hero: {
@@ -43,7 +43,7 @@ export const en = {
     rogerAlt: 'Roger',
     roger:
       "The name comes from an old radio callsign, ten-four, message received. That's Roger's whole job. He doesn't sleep, doesn't take lunch, and doesn't let a missed call go cold.",
-    primary: 'Join the Waitlist',
+    primary: 'Claim 1 of 5 founding spots',
     secondary: 'See How It Works',
     stats: [
       { k: 'Noon or midnight', v: 'Covered' },
@@ -239,7 +239,7 @@ export const en = {
     location: 'Proudly based in Terrell, Texas',
     ctaTitle: "Let's stop the next missed call from going cold.",
     ctaSubtitle:
-      'Be one of the first contractors to try Roger. Join the waitlist today.',
+      'Be one of the first contractors to try Roger. Claim 1 of 5 founding spots today.',
   },
   how: {
     eyebrow: 'How It Works',
@@ -338,12 +338,12 @@ export const en = {
       "Messages beyond your plan's monthly quota are billed at 5 cents per message, logged automatically and billed at month end. No surprise overages, no service gaps.",
     offerTitle: 'Founding client offer',
     offerBody:
-      "We're waiving the setup fee for our first 10 clients. In return, we ask for an honest review and permission to share how many leads Roger saved you. Your monthly plan is full price from day one.",
+      "We're waiving the setup fee for our first 5 clients. In return, we ask for an honest review and permission to share how many leads Roger saved you. Your monthly plan is full price from day one.",
     contracts: 'Month to month. No contracts.',
     questions: 'Questions? Talk to us',
     ctaTitle: 'Not sure which plan fits?',
     ctaSubtitle:
-      'Tell us your call volume and trade. We will recommend the right setup and save your spot on the waitlist.',
+      'Tell us your call volume and trade. We will recommend the right setup and lock in founding pricing.',
   },
   roger: {
     eyebrow: 'Meet Roger',
@@ -356,7 +356,7 @@ export const en = {
       "Roger doesn't answer calls and doesn't book appointments. That's honest, and it's by design. What he does is faster than voicemail and cheaper than a full-time dispatcher.",
     ],
     ctaTitle: 'Be one of the first to try Roger',
-    ctaSubtitle: 'Join the waitlist and we will let you know when Roger is ready for your business.',
+    ctaSubtitle: 'Claim 1 of 5 founding spots and we will let you know when Roger is ready for your business.',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -393,10 +393,10 @@ export const en = {
       },
     ],
     ctaTitle: 'Still have questions?',
-    ctaSubtitle: "Join the waitlist and we'll walk through exactly how it would work for your business.",
+    ctaSubtitle: "Claim 1 of 5 founding spots and we'll walk through exactly how it would work for your business.",
   },
   contact: {
-    eyebrow: 'Join the Waitlist',
+    eyebrow: 'Claim 1 of 5 founding spots',
     title: 'Be one of the first to try Roger',
     description:
       "Roger isn't launched yet. Tell us about your business and we'll save your spot and reach out when he's ready for your trade.",
@@ -434,7 +434,7 @@ export const en = {
     consent:
       'By checking this box, I agree to receive automated text messages from TenFour Systems at the number provided, regarding my service inquiry, appointment scheduling, and follow-up updates. Message frequency varies. Consent is not a condition of purchase. Msg and data rates may apply. Reply HELP for help or STOP to opt out. See our {{privacy}} and {{terms}}.',
     sending: 'Sending',
-    submit: 'Join the Waitlist',
+    submit: 'Claim 1 of 5 founding spots',
     error:
       'Something went wrong. Please email garry@tenfoursystems.com or call (972) 349 5808 directly.',
     fine: 'No spam. No obligation. We respond fast.',
@@ -448,10 +448,10 @@ export const en = {
     title: 'Looks like this page went missing.',
     body: 'Kind of like a call nobody caught. Unlike this page, Roger would have texted you back already.',
     home: 'Back to home',
-    demo: 'Join the Waitlist',
+    demo: 'Claim 1 of 5 founding spots',
   },
   serviceArea: {
-    ctaSubtitle: 'Join the waitlist and be one of the first contractors to try Roger.',
+    ctaSubtitle: 'Claim 1 of 5 founding spots and be one of the first contractors to try Roger.',
   },
   privacy: {
     title: 'Privacy Policy',
@@ -542,7 +542,7 @@ export const en = {
       {
         heading: '3. Text messages',
         paragraphs: [
-          'TenFour Systems sends text messages under the program name TenFour Systems / Roger text messages. If you join the waitlist or ask about early access, these messages are responses to that request, regarding your service inquiry, appointment scheduling, and follow-up updates. For client businesses, Roger replies to people who called and missed a connection.',
+          'TenFour Systems sends text messages under the program name TenFour Systems / Roger text messages. If you claim a founding spot or ask about early access, these messages are responses to that request, regarding your service inquiry, appointment scheduling, and follow-up updates. For client businesses, Roger replies to people who called and missed a connection.',
           'Message frequency varies. Message and data rates may apply. Consent is not a condition of purchase. Reply STOP to opt out and HELP for help. For support, email {{email}} or call (972) 349 5808. Carriers are not liable for delayed or undelivered messages. See our {{privacy}}.',
           'Client businesses that use Roger are responsible for having proper consent to text their callers and contacts, including any re-engagement or follow-up messages, and agree to comply with the TCPA and carrier rules.',
         ],

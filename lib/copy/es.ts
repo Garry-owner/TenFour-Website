@@ -10,7 +10,7 @@ export const es: typeof en = {
       { path: '/roger', label: 'Conoce a Roger' },
       { path: '/faq', label: 'Preguntas' },
     ],
-    bookDemo: 'Únete a la lista de espera',
+    bookDemo: 'Reclama 1 de 5 lugares de fundador',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
     language: 'Idioma',
@@ -33,7 +33,7 @@ export const es: typeof en = {
     title: 'Deja de perder trabajos por el buzón.',
     subtitle:
       'Sé de los primeros contratistas en probar a Roger.',
-    book: 'Únete a la lista de espera',
+    book: 'Reclama 1 de 5 lugares de fundador',
     pricing: 'Ver precios',
   },
   hero: {
@@ -45,7 +45,7 @@ export const es: typeof en = {
     rogerAlt: 'Roger',
     roger:
       'El nombre viene de un código viejo de radio, ten-four, mensaje recibido. Ese es todo el trabajo de Roger. No duerme, no sale a comer y no deja que una llamada perdida se enfríe.',
-    primary: 'Únete a la lista de espera',
+    primary: 'Reclama 1 de 5 lugares de fundador',
     secondary: 'Mira cómo funciona',
     stats: [
       { k: 'Mediodía o medianoche', v: 'Cubierto' },
@@ -255,7 +255,7 @@ export const es: typeof en = {
     location: 'Con orgullo desde Terrell, Texas',
     ctaTitle: 'Que la próxima llamada perdida no se enfríe.',
     ctaSubtitle:
-      'Sé de los primeros contratistas en probar a Roger. Únete hoy a la lista de espera.',
+      'Sé de los primeros contratistas en probar a Roger. Reclama hoy 1 de 5 lugares de fundador.',
   },
   how: {
     eyebrow: 'Cómo funciona',
@@ -358,12 +358,12 @@ export const es: typeof en = {
       'Los mensajes que pasen de la cuota del mes se cobran a 5 centavos cada uno. Se registran solos y se cobran al cierre del mes. Sin sorpresas y sin que se corte el servicio.',
     offerTitle: 'Oferta para los primeros clientes',
     offerBody:
-      'A nuestros primeros 10 clientes no les cobramos la instalación. A cambio, te pedimos una reseña honesta y permiso para compartir cuántos prospectos te salvó Roger. El plan mensual se paga completo desde el primer día.',
+      'A nuestros primeros 5 clientes no les cobramos la instalación. A cambio, te pedimos una reseña honesta y permiso para compartir cuántos prospectos te salvó Roger. El plan mensual se paga completo desde el primer día.',
     contracts: 'Mes a mes. Sin contratos.',
     questions: '¿Dudas? Háblanos',
     ctaTitle: '¿No sabes qué plan te queda?',
     ctaSubtitle:
-      'Cuéntanos tu volumen de llamadas y tu oficio. Te recomendamos la configuración correcta y te apartamos un lugar en la lista de espera.',
+      'Cuéntanos tu volumen de llamadas y tu oficio. Te recomendamos la configuración correcta y te apartamos un lugar de fundador.',
   },
   roger: {
     eyebrow: 'Conoce a Roger',
@@ -376,7 +376,7 @@ export const es: typeof en = {
       'Roger no contesta la llamada en vivo y no agenda la cita. Eso es de frente, y así está pensado. Lo que sí hace es escribir más rápido que un buzón de voz, y sale más barato que tener a alguien de tiempo completo en recepción.',
     ],
     ctaTitle: 'Sé de los primeros en probar a Roger',
-    ctaSubtitle: 'Únete a la lista de espera y te avisamos cuando Roger esté listo para tu negocio.',
+    ctaSubtitle: 'Reclama 1 de 5 lugares de fundador y te avisamos cuando Roger esté listo para tu negocio.',
   },
   faq: {
     eyebrow: 'Preguntas',
@@ -413,10 +413,10 @@ export const es: typeof en = {
       },
     ],
     ctaTitle: '¿Sigues con dudas?',
-    ctaSubtitle: 'Únete a la lista de espera y te explicamos, paso a paso, cómo quedaría en tu negocio.',
+    ctaSubtitle: 'Reclama 1 de 5 lugares de fundador y te explicamos, paso a paso, cómo quedaría en tu negocio.',
   },
   contact: {
-    eyebrow: 'Únete a la lista de espera',
+    eyebrow: 'Reclama 1 de 5 lugares de fundador',
     title: 'Sé de los primeros en probar a Roger',
     description:
       'Roger todavía no está lanzado. Cuéntanos de tu negocio, te apartamos un lugar y te buscamos cuando esté listo para tu oficio.',
@@ -455,7 +455,7 @@ export const es: typeof en = {
     consent:
       'Al marcar esta casilla, acepto recibir mensajes de texto automáticos de TenFour Systems en el número que indiqué, sobre mi consulta de servicio, la programación de citas y actualizaciones de seguimiento. La frecuencia de los mensajes varía. El consentimiento no es condición de compra. Pueden aplicar tarifas de mensajes y datos. Responde HELP para ayuda o STOP para cancelar. Consulta nuestra {{privacy}} y los {{terms}}.',
     sending: 'Enviando',
-    submit: 'Únete a la lista de espera',
+    submit: 'Reclama 1 de 5 lugares de fundador',
     error:
       'Algo salió mal. Escríbele a garry@tenfoursystems.com o llama al (972) 349 5808.',
     fine: 'Sin spam. Sin compromiso. Respondemos rápido.',
@@ -469,10 +469,10 @@ export const es: typeof en = {
     title: 'Parece que esta página se perdió.',
     body: 'Algo así como una llamada que nadie alcanzó. A diferencia de esta página, Roger ya te habría mandado un texto.',
     home: 'Volver al inicio',
-    demo: 'Únete a la lista de espera',
+    demo: 'Reclama 1 de 5 lugares de fundador',
   },
   serviceArea: {
-    ctaSubtitle: 'Únete a la lista de espera y sé de los primeros contratistas en probar a Roger.',
+    ctaSubtitle: 'Reclama 1 de 5 lugares de fundador y sé de los primeros contratistas en probar a Roger.',
   },
   privacy: {
     title: 'Política de privacidad',
@@ -563,7 +563,7 @@ export const es: typeof en = {
       {
         heading: '3. Mensajes de texto',
         paragraphs: [
-          'TenFour Systems envía mensajes de texto bajo el nombre de programa TenFour Systems / mensajes de texto de Roger. Si usted se une a la lista de espera o pregunta por el acceso anticipado, estos mensajes son la respuesta a esa solicitud, sobre su consulta de servicio, la programación de citas y actualizaciones de seguimiento. Para los negocios clientes, Roger le escribe a quien llamó y no logró comunicarse.',
+          'TenFour Systems envía mensajes de texto bajo el nombre de programa TenFour Systems / mensajes de texto de Roger. Si usted reclama un lugar de fundador o pregunta por el acceso anticipado, estos mensajes son la respuesta a esa solicitud, sobre su consulta de servicio, la programación de citas y actualizaciones de seguimiento. Para los negocios clientes, Roger le escribe a quien llamó y no logró comunicarse.',
           'La frecuencia de los mensajes varía. Pueden aplicar tarifas de mensajes y datos. El consentimiento no es condición de compra. Responda STOP para cancelar y HELP para pedir ayuda. Para soporte, escriba a {{email}} o llame al (972) 349 5808. Las compañías de teléfono no son responsables de mensajes retrasados o no entregados. Consulte nuestra {{privacy}}.',
           'Los negocios clientes que usan Roger son responsables de tener el consentimiento correcto para escribirle a quien los llamó y a sus contactos, incluyendo mensajes de seguimiento, y aceptan cumplir la TCPA y las reglas de las compañías de teléfono.',
         ],

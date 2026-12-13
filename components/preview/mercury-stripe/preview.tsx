@@ -213,6 +213,36 @@ const TRADE_STARTS = [
   { id: 'Other', calls: 5, close: 33, job: 500, max: 10000 },
 ] as const
 
+function StickyClaim() {
+  const [hide, setHide] = useState(false)
+
+  useEffect(() => {
+    const targets = ['#pricing', '#start']
+      .map((id) => document.querySelector(id))
+      .filter((node): node is Element => Boolean(node))
+    if (!targets.length) return
+    const seen = new Set<Element>()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) seen.add(entry.target)
+          else seen.delete(entry.target)
+        }
+        setHide(seen.size > 0)
+      },
+      { threshold: 0.15 },
+    )
+    for (const target of targets) observer.observe(target)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div className={hide ? `${styles.stickyCta} ${styles.stickyCtaHidden}` : styles.stickyCta}>
+      <Link href="/contact">Claim a founding spot</Link>
+    </div>
+  )
+}
+
 function LossEstimate() {
   const [tradeId, setTradeId] = useState<(typeof TRADE_STARTS)[number]['id']>('Roofing')
   const trade = TRADE_STARTS.find((item) => item.id === tradeId) ?? TRADE_STARTS[0]
@@ -298,6 +328,9 @@ function LossEstimate() {
           />
         </div>
         <p className={styles.bigLoss}>${shown.toLocaleString('en-US')}</p>
+        <Link id="estimate-cta" className={`${styles.primary} ${styles.estimateCta}`} href="/contact">
+          Stop losing that money. Claim your spot.
+        </Link>
         <p className={styles.estimateNote}>
           Estimated loss per year from these inputs: missed calls each week, times the share you&apos;d close, times job value, times 52. An estimate, not a promise.
         </p>
@@ -414,15 +447,16 @@ export function PreviewHome() {
                 When you miss a call, Roger texts the caller back, asks a few questions, and sends the lead to you.
               </p>
               <div className={styles.actions}>
-                <a className={styles.primary} href="#pricing">
-                  See pricing
-                </a>
+                <Link id="claim" className={styles.primary} href="/contact">
+                  Claim 1 of 5 founding spots
+                </Link>
                 {phoneCard ? (
                   <a className={styles.secondary} href={phoneCard.href}>
                     Talk to TenFour
                   </a>
                 ) : null}
               </div>
+              <p className={styles.ctaHint}>Lock in founding pricing before Roger launches.</p>
             </div>
 
             <div className={styles.phoneCol}>
@@ -579,8 +613,11 @@ export function PreviewHome() {
                       <p className={styles.setup}>{plan.setup}</p>
                       <p className={styles.blurb}>{plan.blurb}</p>
                       <Link className={featured ? styles.primary : styles.ghost} href="/contact">
-                        {plan.cta}
+                        Claim 1 of 5 founding spots
                       </Link>
+                      {featured ? (
+                        <p className={styles.ctaHint}>Lock in founding pricing before Roger launches.</p>
+                      ) : null}
                       <ul className={styles.features}>
                         {plan.features.map((feature) => (
                           <li key={feature}>
@@ -625,8 +662,8 @@ export function PreviewHome() {
             <h2 id="cta-title">{copy.about.ctaTitle}</h2>
             <p className={styles.sectionLede}>{copy.about.ctaSubtitle}</p>
             <div className={styles.actions}>
-              <Link className={styles.primary} href="/contact">
-                Join the waitlist
+              <Link id="start-claim" className={styles.primary} href="/contact">
+                Claim 1 of 5 founding spots
               </Link>
               {phoneCard ? (
                 <a className={styles.secondary} href={phoneCard.href}>
@@ -634,6 +671,7 @@ export function PreviewHome() {
                 </a>
               ) : null}
             </div>
+            <p className={styles.ctaHint}>Lock in founding pricing before Roger launches.</p>
             <p className={styles.fine}>
               {phoneCard ? <a href={phoneCard.href}>{phoneCard.value}</a> : null}
               {phoneCard && emailCard ? <span aria-hidden="true"> · </span> : null}
@@ -660,6 +698,7 @@ export function PreviewHome() {
           <Link href="/terms">{copy.chrome.terms}</Link>
         </p>
       </footer>
+      <StickyClaim />
     </div>
   )
 }

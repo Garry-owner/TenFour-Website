@@ -29,9 +29,9 @@ export const esMeta = {
     description: 'Preguntas comunes sobre cómo trabajan TenFour y Roger, en claro.',
   },
   contact: {
-    title: 'Únete a la lista de espera. TenFour Systems',
+    title: 'Reclama 1 de 5 lugares de fundador. TenFour Systems',
     description:
-      'Únete a la lista de espera de TenFour. Roger le manda un texto a tus llamadas perdidas, hace unas preguntas y te pasa el prospecto.',
+      'Reclama 1 de 5 lugares de fundador. Roger le manda un texto a tus llamadas perdidas, hace unas preguntas y te pasa el prospecto.',
   },
   privacy: {
     title: 'Política de privacidad. TenFour Systems',
