@@ -17,7 +17,7 @@ const ROGER_TRADES = [
 ]
 
 function rogerMessage(trade: (typeof ROGER_TRADES)[number]) {
-  return `Hi, this is Roger with ${trade.name}. Sorry we missed your call. ${trade.ask}`
+  return `Hi, this is Roger with ${trade.name} Sorry we missed your call. ${trade.ask}`
 }
 
 function useRogerTrade() {
