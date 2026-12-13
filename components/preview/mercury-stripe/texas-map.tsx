@@ -48,16 +48,19 @@ export function TexasServiceMap() {
         <path key={county.name} className={styles.countyShape} d={county.d} />
       ))}
       <g className={styles.mapCity}>
+        <line x1="297.8" y1="139" x2="236" y2="108" />
         <circle cx="297.8" cy="139" r="3.2" />
-        <text x="290" y="128">Denton</text>
+        <text x="232" y="104" textAnchor="end">Denton</text>
       </g>
       <g className={styles.mapCity}>
+        <line x1="305.9" y1="168.5" x2="236" y2="206" />
         <circle cx="305.9" cy="168.5" r="3.2" />
-        <text x="314" y="184">Waxahachie</text>
+        <text x="232" y="210" textAnchor="end">Waxahachie</text>
       </g>
       <g className={styles.mapTown}>
+        <line x1="327" y1="154" x2="368" y2="132" />
         <circle cx="323" cy="156.2" r="4.2" />
-        <text x="332" y="152">Terrell</text>
+        <text x="372" y="128">Terrell</text>
       </g>
     </svg>
   )

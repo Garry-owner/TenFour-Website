@@ -494,7 +494,7 @@ export function PreviewHome() {
             <p className={styles.eyebrow}>Where we work</p>
             <h2 id="area-title">Roger works across Texas</h2>
             <p className={styles.sectionLede}>
-              Kaufman, Rockwall, Dallas, Tarrant, Collin, Denton, Ellis, and Johnson.
+              Anywhere in Texas by phone or Zoom. In person across the DFW area.
             </p>
             <TexasServiceMap />
             <ul className={styles.legend}>
@@ -517,7 +517,7 @@ export function PreviewHome() {
           <div className={styles.sectionInner}>
             <Reveal>
               <p className={styles.eyebrow}>{copy.problem.eyebrow}</p>
-              <h2 id="why-title">{copy.problem.title}</h2>
+              <h2 id="why-title">{copy.problem.title.replace('5 PM', '5\u00a0PM')}</h2>
               <p className={styles.sectionLede}>{copy.problem.description}</p>
             </Reveal>
 
@@ -621,7 +621,7 @@ export function PreviewHome() {
             <p className={styles.sectionLede}>{copy.about.ctaSubtitle}</p>
             <div className={styles.actions}>
               <Link className={styles.primary} href="/contact">
-                {copy.cta.book}
+                Join the waitlist
               </Link>
               {phoneCard ? (
                 <a className={styles.secondary} href={phoneCard.href}>

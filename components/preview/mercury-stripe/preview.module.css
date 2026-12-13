@@ -192,8 +192,10 @@
 .hero {
   position: relative;
   display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: calc(100svh - 62px);
-  padding: 8px 20px 28px;
+  padding: 12px 20px 20px;
 }
 
 .heroGrid {
@@ -304,11 +306,10 @@
 .phoneCol {
   position: relative;
   display: flex;
-  flex: 1;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  margin-top: auto;
-  padding-top: 8px;
+  margin-top: 20px;
+  padding-top: 0;
 }
 
 .deviceFloat {
@@ -319,7 +320,9 @@
 .device {
   position: relative;
   display: flex;
-  width: min(250px, 78vw);
+  width: min(250px, 100%);
+  max-width: 100%;
+  min-width: 0;
   height: auto;
   padding: 3px;
   border-radius: 18px;
@@ -1062,7 +1065,11 @@
 
   .hero {
     align-items: center;
-    padding: 12px 32px 48px;
+    padding: 16px 32px 20px;
+  }
+
+  .hero + .section {
+    padding-top: 48px;
   }
 
   .heroGrid {
@@ -1087,8 +1094,8 @@
     display: block;
   }
 
-  .device {
-    width: 248px;
+  .phoneCol .device {
+    width: 320px;
   }
 
   .screen {
@@ -1425,8 +1432,14 @@
 
 @media (min-width: 641px) {
   .pair {
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 300px));
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .pair .device {
+    width: 100%;
+    max-width: 300px;
   }
 
   .mini .missed strong,
@@ -1550,6 +1563,13 @@
   fill: #ff6b1a;
   stroke: #0f1011;
   stroke-width: 1;
+}
+
+.mapCity line,
+.mapTown line {
+  stroke: currentColor;
+  stroke-width: 1;
+  fill: none;
 }
 
 .mapCity text,
