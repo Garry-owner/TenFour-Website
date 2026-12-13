@@ -142,25 +142,27 @@ function StepTrack({ items }: { items: { title: string; body: string }[] }) {
 }
 
 const TRADE_STARTS = [
-  { id: 'Roofing', job: 10000, max: 30000 },
-  { id: 'HVAC', job: 1500, max: 15000 },
-  { id: 'Plumbing', job: 500, max: 10000 },
-  { id: 'Electrical', job: 600, max: 10000 },
-  { id: 'Other', job: 500, max: 10000 },
+  { id: 'Roofing', calls: 2, close: 25, job: 10000, max: 30000 },
+  { id: 'HVAC', calls: 5, close: 33, job: 1500, max: 15000 },
+  { id: 'Plumbing', calls: 5, close: 33, job: 500, max: 10000 },
+  { id: 'Electrical', calls: 5, close: 33, job: 600, max: 10000 },
+  { id: 'Other', calls: 5, close: 33, job: 500, max: 10000 },
 ] as const
 
 function LossEstimate() {
   const [tradeId, setTradeId] = useState<(typeof TRADE_STARTS)[number]['id']>('Roofing')
   const trade = TRADE_STARTS.find((item) => item.id === tradeId) ?? TRADE_STARTS[0]
-  const [calls, setCalls] = useState(5)
-  const [job, setJob] = useState(trade.job)
-  const [close, setClose] = useState(33)
+  const [calls, setCalls] = useState<number>(trade.calls)
+  const [job, setJob] = useState<number>(trade.job)
+  const [close, setClose] = useState<number>(trade.close)
   const yearly = Math.round(calls * (close / 100) * job * 52)
   const shown = useCountUp(yearly)
   const oneIn = Math.max(1, Math.round(100 / close))
 
   function pickTrade(next: (typeof TRADE_STARTS)[number]) {
     setTradeId(next.id)
+    setCalls(next.calls)
+    setClose(next.close)
     setJob(next.job)
   }
 
