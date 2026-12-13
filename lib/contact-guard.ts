@@ -18,6 +18,21 @@ export const MAX_BODY_BYTES = 8 * 1024
 
 const ALLOWED_TIMEZONES = ['Eastern', 'Central', 'Mountain', 'Pacific']
 
+export const TRADES = [
+  'Roofing',
+  'HVAC',
+  'Plumbing',
+  'Electrical',
+  'Foundation Repair',
+  'Garage Door',
+  'Landscaping',
+  'Pest Control',
+  'General Contractor',
+  'Other',
+] as const
+
+export const MISSED_CALLS = ['1 to 5', '6 to 15', '16 or more', 'Not sure'] as const
+
 // Hosts allowed to post to the route from a browser.
 const ALLOWED_HOSTS = [
   'tenfoursystems.com',
@@ -40,6 +55,11 @@ export type CleanPayload = {
   company_website: string
   'First name': string
   'Last name': string
+  'Business name': string
+  Trade: string
+  'Other trade': string
+  City: string
+  'Missed calls': string
   Phone: string
   'Email Address': string
   Message: string
@@ -80,6 +100,11 @@ export function validatePayload(raw: unknown): ValidationResult {
 
   const firstName = asTrimmedString(body['First name'], 60)
   const lastName = asTrimmedString(body['Last name'], 60)
+  const business = asTrimmedString(body['Business name'], 80)
+  const tradeChoice = asTrimmedString(body['Trade'], 40)
+  const otherTrade = asTrimmedString(body['Other trade'], 60)
+  const city = asTrimmedString(body['City'], 80)
+  const missed = asTrimmedString(body['Missed calls'], 20)
   const phone = asTrimmedString(body['Phone'], 30)
   const email = asTrimmedString(body['Email Address'], 120)
   const message = asTrimmedString(body['Message'], 1000)
@@ -87,6 +112,15 @@ export function validatePayload(raw: unknown): ValidationResult {
 
   if (!firstName) return { ok: false, reason: 'first_name_missing' }
   if (!lastName) return { ok: false, reason: 'last_name_missing' }
+  if (!business) return { ok: false, reason: 'business_missing' }
+  if (!TRADES.includes(tradeChoice as (typeof TRADES)[number])) {
+    return { ok: false, reason: 'trade_invalid' }
+  }
+  if (tradeChoice === 'Other' && !otherTrade) return { ok: false, reason: 'other_trade_missing' }
+  if (!city) return { ok: false, reason: 'city_missing' }
+  if (missed && !MISSED_CALLS.includes(missed as (typeof MISSED_CALLS)[number])) {
+    return { ok: false, reason: 'missed_calls_invalid' }
+  }
 
   const phoneDigits = phone.replace(/\D/g, '')
   if (phoneDigits.length < 10 || phoneDigits.length > 15) {
@@ -101,13 +135,29 @@ export function validatePayload(raw: unknown): ValidationResult {
     return { ok: false, reason: 'timezone_invalid' }
   }
 
+  const trade = tradeChoice === 'Other' ? otherTrade : tradeChoice
+  const facts = [
+    `Business name: ${business}`,
+    `Trade: ${trade}`,
+    `City: ${city}`,
+    missed ? `Missed calls a week: ${missed}` : '',
+  ].filter(Boolean)
+  // Message already lands on the Zoho deal. The extra lines ride along until
+  // Make maps the separate fields below.
+  const messageWithFacts = [facts.join('\n'), message].filter(Boolean).join('\n\n')
+
   const clean: CleanPayload = {
     company_website: '',
     'First name': firstName,
     'Last name': lastName,
+    'Business name': business,
+    Trade: trade,
+    'Other trade': tradeChoice === 'Other' ? otherTrade : '',
+    City: city,
+    'Missed calls': missed,
     Phone: phone,
     'Email Address': email,
-    Message: message,
+    Message: messageWithFacts,
     Fax: timezone,
   }
 

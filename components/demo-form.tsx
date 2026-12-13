@@ -16,6 +16,7 @@ export function DemoForm() {
   const locale = useLocale()
   const t = getCopy(locale).form
   const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle')
+  const [trade, setTrade] = useState('')
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -37,6 +38,7 @@ export function DemoForm() {
       if (!res.ok) throw new Error('Server error')
       setStatus('done')
       form.reset()
+      setTrade('')
     } catch {
       setStatus('error')
     }
@@ -50,9 +52,12 @@ export function DemoForm() {
         </span>
         <h3 className="text-xl font-bold tracking-tight">{t.doneTitle}</h3>
         <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">{t.doneBody}</p>
-        <button
+          <button
           type="button"
-          onClick={() => setStatus('idle')}
+          onClick={() => {
+            setTrade('')
+            setStatus('idle')
+          }}
           className="mt-2 font-mono text-xs uppercase tracking-widest text-primary hover:underline"
         >
           {t.another}
@@ -123,6 +128,83 @@ export function DemoForm() {
       </div>
 
       <div className="flex flex-col gap-2">
+        <label htmlFor="business" className={labelClass}>
+          {t.business}
+        </label>
+        <input
+          id="business"
+          name="Business name"
+          required
+          placeholder={t.businessPlaceholder}
+          className={inputClass}
+        />
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <label htmlFor="trade" className={labelClass}>
+          {t.trade}
+        </label>
+        <select
+          id="trade"
+          name="Trade"
+          required
+          className={inputClass}
+          value={trade}
+          onChange={(event) => setTrade(event.target.value)}
+        >
+          <option value="">{t.tradePlaceholder}</option>
+          {t.trades.map((item) => (
+            <option key={item.value} value={item.value}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {trade === 'Other' ? (
+        <div className="flex flex-col gap-2">
+          <label htmlFor="other-trade" className={labelClass}>
+            {t.otherTrade}
+          </label>
+          <input
+            id="other-trade"
+            name="Other trade"
+            required
+            placeholder={t.otherTradePlaceholder}
+            className={inputClass}
+          />
+        </div>
+      ) : null}
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="city" className={labelClass}>
+            {t.city}
+          </label>
+          <input
+            id="city"
+            name="City"
+            required
+            placeholder={t.cityPlaceholder}
+            className={inputClass}
+          />
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="missed" className={labelClass}>
+            {t.missed}
+          </label>
+          <select id="missed" name="Missed calls" className={inputClass} defaultValue="">
+            <option value="">{t.missedPlaceholder}</option>
+            {t.volumes.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2">
         <label htmlFor="message" className={labelClass}>
           {t.message}
         </label>
@@ -139,6 +221,7 @@ export function DemoForm() {
         <label htmlFor="timezone" className={labelClass}>
           {t.timezone}
         </label>
+        {/* Name stays Fax. Make writes this value into the Zoho Fax field. */}
         <select id="timezone" name="Fax" required className={inputClass}>
           <option value="">{t.timezonePlaceholder}</option>
           {t.zones.map((zone) => (
@@ -178,6 +261,8 @@ export function DemoForm() {
           </>
         )}
       </button>
+
+      <p className="text-center text-sm leading-relaxed text-muted-foreground">{t.offerNote}</p>
 
       {status === 'error' && (
         <p className="text-center text-xs text-destructive">{t.error}</p>

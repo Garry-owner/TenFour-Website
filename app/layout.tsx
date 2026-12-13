@@ -12,6 +12,7 @@ import {
 } from 'next/font/google'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { MobileSignupBar } from '@/components/mobile-signup-bar'
 import { HtmlLang } from '@/components/html-lang'
 import { SkipLink } from '@/components/skip-link'
 import { StructuredData } from '@/components/structured-data'
@@ -181,6 +182,7 @@ export default async function RootLayout({
               {children}
             </div>
             <SiteFooter />
+            <MobileSignupBar />
             {process.env.NODE_ENV === 'production' && <Analytics />}
           </>
         )}

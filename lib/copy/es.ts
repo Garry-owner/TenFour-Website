@@ -24,6 +24,7 @@ export const es: typeof en = {
     privacy: 'Política de privacidad',
     terms: 'Términos del servicio',
     rights: 'Todos los derechos reservados.',
+    claimSpot: 'Reclama un lugar de fundador',
     homeLabel: 'Inicio de TenFour Systems',
     logoAlt: 'Logotipo de TenFour Systems',
     theme: 'Cambiar tema',
@@ -416,13 +417,13 @@ export const es: typeof en = {
     ctaSubtitle: 'Reclama 1 de 5 lugares de fundador y te explicamos, paso a paso, cómo quedaría en tu negocio.',
   },
   contact: {
-    eyebrow: 'Reclama 1 de 5 lugares de fundador',
-    title: 'Sé de los primeros en probar a Roger',
+    eyebrow: 'Oferta de fundador',
+    title: 'Reclama 1 de 5 lugares de fundador',
     description:
-      'Roger todavía no está lanzado. Cuéntanos de tu negocio, te apartamos un lugar y te buscamos cuando esté listo para tu oficio.',
-    heading: 'Vamos a ponerte en la lista',
+      'Asegura el precio de fundador antes de que Roger se lance. Roger todavía no está lanzado. Le escribe a quien llamó y no contestaste. No contesta la llamada y no agenda la cita.',
+    heading: 'Reclama 1 de 5 lugares de fundador',
     intro:
-      'Llena el formulario y te buscamos para el acceso anticipado. ¿Prefieres hablar primero? Aquí abajo están los datos.',
+      'Cuéntanos del negocio. Te buscamos cuando Roger esté listo para tu oficio. ¿Prefieres hablar primero? Aquí abajo están los datos.',
     cards: [
       { label: 'Correo', value: 'garry@tenfoursystems.com', href: 'mailto:garry@tenfoursystems.com' },
       { label: 'Teléfono', value: '(972) 349 5808', href: 'tel:+19723495808' },
@@ -442,6 +443,34 @@ export const es: typeof en = {
     phonePlaceholder: '(214) 555 0148',
     email: 'Correo',
     emailPlaceholder: 'tu@negocio.com',
+    business: 'Nombre del negocio',
+    businessPlaceholder: 'Tu negocio',
+    trade: 'Oficio',
+    tradePlaceholder: 'Elige tu oficio',
+    trades: [
+      { value: 'Roofing', label: 'Techos' },
+      { value: 'HVAC', label: 'Aire acondicionado y calefacción' },
+      { value: 'Plumbing', label: 'Plomería' },
+      { value: 'Electrical', label: 'Electricidad' },
+      { value: 'Foundation Repair', label: 'Reparación de cimientos' },
+      { value: 'Garage Door', label: 'Puertas de garaje' },
+      { value: 'Landscaping', label: 'Jardinería' },
+      { value: 'Pest Control', label: 'Control de plagas' },
+      { value: 'General Contractor', label: 'Contratista general' },
+      { value: 'Other', label: 'Otro' },
+    ],
+    otherTrade: '¿Cuál oficio?',
+    otherTradePlaceholder: 'Tu oficio',
+    city: 'Ciudad o zona de servicio',
+    cityPlaceholder: 'Terrell o Rockwall',
+    missed: '¿Cuántas llamadas se te van en una semana? (opcional)',
+    missedPlaceholder: 'Elige un rango',
+    volumes: [
+      { value: '1 to 5', label: '1 a 5' },
+      { value: '6 to 15', label: '6 a 15' },
+      { value: '16 or more', label: '16 o más' },
+      { value: 'Not sure', label: 'No estoy seguro' },
+    ],
     message: '¿Qué quieres resolver? (opcional)',
     messagePlaceholder: 'Se nos van muchas llamadas fuera de horario en temporada de tormentas.',
     timezone: '¿En qué zona horaria estás?',
@@ -456,6 +485,7 @@ export const es: typeof en = {
       'Al marcar esta casilla, acepto recibir mensajes de texto automáticos de TenFour Systems en el número que indiqué, sobre mi consulta de servicio, la programación de citas y actualizaciones de seguimiento. La frecuencia de los mensajes varía. El consentimiento no es condición de compra. Pueden aplicar tarifas de mensajes y datos. Responde HELP para ayuda o STOP para cancelar. Consulta nuestra {{privacy}} y los {{terms}}.',
     sending: 'Enviando',
     submit: 'Reclama 1 de 5 lugares de fundador',
+    offerNote: 'Asegura el precio de fundador antes de que Roger se lance.',
     error:
       'Algo salió mal. Escríbele a garry@tenfoursystems.com o llama al (972) 349 5808.',
     fine: 'Sin spam. Sin compromiso. Respondemos rápido.',
@@ -487,7 +517,7 @@ export const es: typeof en = {
       {
         heading: '2. Información que recopilamos',
         paragraphs: [
-          'Cuando envía nuestro formulario de contacto, recopilamos su nombre, correo, teléfono, el mensaje que escribe, si marcó la casilla de consentimiento para mensajes de texto y en qué momento, y la página desde la que envió el formulario. No cobramos pagos directamente en el sitio. La facturación de los clientes que firman se maneja con nuestro procesador de pagos, Stripe.',
+          'Cuando envía nuestro formulario de contacto, recopilamos su nombre, el nombre del negocio, el oficio, la ciudad o zona de servicio, el correo, el teléfono, la zona horaria, cuántas llamadas se le van en una semana si nos lo dice, el mensaje que escribe, si marcó la casilla de consentimiento para mensajes de texto y en qué momento, y la página desde la que envió el formulario. No cobramos pagos directamente en el sitio. La facturación de los clientes que firman se maneja con nuestro procesador de pagos, Stripe.',
         ],
       },
       {

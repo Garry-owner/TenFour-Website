@@ -120,7 +120,7 @@ export function BrandLogo({
           viewBox="526 1828 1937 685"
           width={90}
           height={32}
-          className="hidden h-8 w-[90px] shrink-0 min-[380px]:block"
+          className="hidden h-8 w-[90px] shrink-0 min-[520px]:block"
           aria-hidden="true"
           focusable="false"
         >
