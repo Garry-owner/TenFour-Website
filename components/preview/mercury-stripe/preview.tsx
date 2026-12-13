@@ -370,10 +370,9 @@ export function PreviewHome() {
 
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <Link href="/preview/mercury-stripe" className={styles.brand} aria-label="TenFour Systems preview">
+          <Link href="/" className={styles.brand} aria-label="TenFour Systems home">
             <span className={styles.logoLight}><LogoMark src="/tenfour-lockup.svg" /></span>
             <span className={styles.logoDark}><LogoMark src="/tenfour-lockup-white.svg" /></span>
-            <span className={styles.previewTag}>Preview</span>
           </Link>
 
           <nav className={styles.nav} aria-label={copy.chrome.navigate}>
@@ -655,10 +654,7 @@ export function PreviewHome() {
           <img src="/tenfour-lockup.svg" alt="TenFour Systems logo" width={120} height={126} className={`${styles.footerLockup} ${styles.logoLight}`} loading="lazy" decoding="async" />
           <img src="/tenfour-lockup-white.svg" alt="" width={120} height={126} className={`${styles.footerLockup} ${styles.logoDark}`} loading="lazy" decoding="async" />
         </span>
-        <p>
-          Design preview. The live homepage is unchanged.
-          {placeCard ? ` ${placeCard.value}.` : null}
-        </p>
+        <p>{placeCard ? `${placeCard.value}.` : null}</p>
         <p className={styles.footerLinks}>
           <Link href="/privacy">{copy.chrome.privacy}</Link>
           <Link href="/terms">{copy.chrome.terms}</Link>
