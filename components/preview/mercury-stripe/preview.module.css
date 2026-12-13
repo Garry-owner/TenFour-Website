@@ -266,8 +266,34 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: 10px;
   margin-top: 22px;
+}
+
+.claimStack {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.claimStack .ctaHint {
+  width: 0;
+  min-width: 100%;
+}
+
+.heroActions .secondary {
+  margin-top: 0;
+}
+
+@media (max-width: 759px) {
+  .heroActions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .primary,
@@ -292,8 +318,8 @@
 }
 
 .ctaHint {
-  flex-basis: 100%;
-  margin: 2px 0 0;
+  margin: 0;
+  max-width: 18rem;
   color: var(--muted);
   font-size: 0.88rem;
   line-height: 1.4;

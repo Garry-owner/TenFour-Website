@@ -446,17 +446,19 @@ export function PreviewHome() {
               <p className={styles.lede}>
                 When you miss a call, Roger texts the caller back, asks a few questions, and sends the lead to you.
               </p>
-              <div className={styles.actions}>
-                <Link id="claim" className={styles.primary} href="/contact">
-                  Claim 1 of 5 founding spots
-                </Link>
+              <div className={`${styles.actions} ${styles.heroActions}`}>
+                <div className={styles.claimStack}>
+                  <Link id="claim" className={styles.primary} href="/contact">
+                    Claim 1 of 5 founding spots
+                  </Link>
+                  <p className={styles.ctaHint}>Lock in founding pricing before Roger launches.</p>
+                </div>
                 {phoneCard ? (
                   <a className={styles.secondary} href={phoneCard.href}>
                     Talk to TenFour
                   </a>
                 ) : null}
               </div>
-              <p className={styles.ctaHint}>Lock in founding pricing before Roger launches.</p>
             </div>
 
             <div className={styles.phoneCol}>
@@ -586,13 +588,8 @@ export function PreviewHome() {
         <LossEstimate />
 
         <section id="pricing" className={`${styles.section} ${styles.light}`} aria-labelledby="pricing-title">
-          <div className={styles.lightOrb} aria-hidden="true" />
           <div className={styles.sectionInner}>
             <Reveal className={styles.pricingHead}>
-              <span className={styles.themeLogo}>
-                <img src="/tenfour-lockup.svg" alt="TenFour Systems logo" width={88} height={92} className={`${styles.pricingLockup} ${styles.logoLight}`} loading="lazy" decoding="async" />
-                <img src="/tenfour-lockup-white.svg" alt="" width={88} height={92} className={`${styles.pricingLockup} ${styles.logoDark}`} loading="lazy" decoding="async" />
-              </span>
               <p className={styles.eyebrow}>{copy.pricing.eyebrow}</p>
               <h2 id="pricing-title">{copy.pricing.title}</h2>
               <p className={styles.sectionLede}>{copy.pricing.description}</p>
