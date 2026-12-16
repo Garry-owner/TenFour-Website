@@ -112,7 +112,7 @@ export function testReasons(
   }
   if (name === 'garry rosam' || name === 'gary rosam') reasons.push('Name matches Garry')
   if (/\btest\b/.test(name)) reasons.push('Name says test')
-  if (digits.endsWith('9723495808')) reasons.push('Uses the business line')
+  if (digits.endsWith('4698375820') || digits.endsWith('9723495808')) reasons.push('Uses the business line')
   if (/^\s*test\b/i.test(input.message)) reasons.push('Message starts with test')
   return reasons
 }

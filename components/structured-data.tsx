@@ -26,7 +26,7 @@ export function StructuredData() {
         ? 'TenFour Systems le manda un texto a las llamadas perdidas de los negocios de servicio en el hogar y le pasa el prospecto al dueño.'
         : 'TenFour Systems texts back missed calls for home-service businesses and sends the lead to the owner.',
     url: absoluteUrl(locale, '/'),
-    telephone: '+1-972-349-5808',
+    telephone: '+1-469-837-5820',
     email: 'garry@tenfoursystems.com',
     image: 'https://www.tenfoursystems.com/roger-avatar.png',
     address: {
