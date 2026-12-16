@@ -17,6 +17,7 @@
 export const MAX_BODY_BYTES = 8 * 1024
 
 const ALLOWED_TIMEZONES = ['Eastern', 'Central', 'Mountain', 'Pacific']
+const ALLOWED_BEST_TIMES = ['Any time', 'Morning', 'Afternoon', 'Evening']
 
 // Hosts allowed to post to the route from a browser.
 const ALLOWED_HOSTS = [
@@ -45,6 +46,12 @@ export type CleanPayload = {
   Message: string
   Fax: string
   consent_check?: string
+  // Optional homepage waitlist answers. Each one maps to its own Zoho field.
+  'Business name'?: string
+  Trade?: string
+  'Other trade'?: string
+  City?: string
+  'Best time'?: string
 }
 
 export type ValidationResult =
@@ -110,6 +117,19 @@ export function validatePayload(raw: unknown): ValidationResult {
     Message: message,
     Fax: timezone,
   }
+
+  // Optional extra answers from the homepage waitlist form. Only sent on when
+  // filled in, so the older contact form payload stays exactly the same.
+  const business = asTrimmedString(body['Business name'], 120)
+  const trade = asTrimmedString(body['Trade'], 80)
+  const otherTrade = asTrimmedString(body['Other trade'], 80)
+  const city = asTrimmedString(body['City'], 120)
+  const bestTime = asTrimmedString(body['Best time'], 20)
+  if (business) clean['Business name'] = business
+  if (trade) clean.Trade = trade
+  if (otherTrade) clean['Other trade'] = otherTrade
+  if (city) clean.City = city
+  if (bestTime && ALLOWED_BEST_TIMES.includes(bestTime)) clean['Best time'] = bestTime
 
   // Only present when the box was ticked, exactly like the real form, because
   // the Make.com scenario treats a missing value as no consent.
