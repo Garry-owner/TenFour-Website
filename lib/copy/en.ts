@@ -460,7 +460,7 @@ export const en = {
       {
         heading: '1. Who we are',
         paragraphs: [
-          'TenFour Systems ("TenFour," "we," "us") operates tenfoursystems.com and provides automated SMS dispatch services to contractor businesses. This policy explains what information we collect through our website and how we use it.',
+          'TenFour Systems ("TenFour," "we," "us") operates tenfoursystems.com and provides an automated missed-call text-back service to contractor businesses. This policy explains what information we collect through our website and how we use it.',
         ],
       },
       {
