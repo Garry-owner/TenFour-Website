@@ -1,5 +1,7 @@
 import type { PlanId, ScenarioCard } from '@/lib/admin/types'
 
+// Twilio line used to sort call logs. The public business number is now (469) 837-5820 (Dec 2026).
+// Not known yet whether 469 is on Twilio, so these stay on the Twilio number until that's confirmed.
 export const BUSINESS_LINE = '(972) 349-5808'
 export const BUSINESS_LINE_E164 = '+19723495808'
 

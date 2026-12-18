@@ -20,7 +20,7 @@ const schema = {
       '@type': ['LocalBusiness', 'ProfessionalService'],
       name: 'TenFour Systems',
       url: 'https://tenfoursystems.com/',
-      telephone: '+1-972-349-5808',
+      telephone: '+1-469-837-5820',
       email: 'garry@tenfoursystems.com',
       image: 'https://tenfoursystems.com/roger-avatar.png',
       description,

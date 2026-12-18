@@ -84,11 +84,11 @@ export function SiteFooter() {
             </li>
             <li>
               <a
-                href="tel:+19723495808"
+                href="tel:+14698375820"
                 className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
               >
                 <Phone className="h-4 w-4 text-primary" />
-                (972) 349 5808
+                (469) 837 5820
               </a>
             </li>
             <li className="flex items-center gap-2 text-muted-foreground">

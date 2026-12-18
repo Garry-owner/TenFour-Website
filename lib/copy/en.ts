@@ -406,7 +406,7 @@ export const en = {
     intro: "Fill out the form and we'll reach out about early access. Prefer to talk first? Reach us directly below.",
     cards: [
       { label: 'Email', value: 'garry@tenfoursystems.com', href: 'mailto:garry@tenfoursystems.com' },
-      { label: 'Phone', value: '(972) 349 5808', href: 'tel:+19723495808' },
+      { label: 'Phone', value: '(469) 837 5820', href: 'tel:+14698375820' },
       { label: 'Based in', value: 'Terrell, Texas', href: '' },
       { label: 'Built for', value: 'After-hours missed calls', href: '' },
     ],
@@ -438,7 +438,7 @@ export const en = {
     sending: 'Sending',
     submit: 'Join the Waitlist',
     error:
-      'Something went wrong. Please email garry@tenfoursystems.com or call (972) 349 5808 directly.',
+      'Something went wrong. Please email garry@tenfoursystems.com or call (469) 837 5820 directly.',
     fine: 'No spam. No obligation. We respond fast.',
     doneTitle: 'Message received. Ten four.',
     doneBody:
@@ -471,7 +471,7 @@ export const en = {
       {
         heading: '1. Who we are',
         paragraphs: [
-          'TenFour Systems ("TenFour," "we," "us") operates tenfoursystems.com and provides automated SMS dispatch services to contractor businesses. This policy explains what information we collect through our website and how we use it.',
+          'TenFour Systems ("TenFour," "we," "us") operates tenfoursystems.com and provides an automated missed-call text-back service to contractor businesses. This policy explains what information we collect through our website and how we use it.',
         ],
       },
       {
@@ -554,7 +554,7 @@ export const en = {
         heading: '3. Text messages',
         paragraphs: [
           'TenFour Systems sends text messages under the program name TenFour Systems / Roger text messages. If you join the waitlist or ask about early access, these messages are responses to that request, regarding your service inquiry, appointment scheduling, and follow-up updates. For client businesses, Roger replies to people who called and missed a connection.',
-          'Message frequency varies. Message and data rates may apply. Consent is not a condition of purchase. Reply STOP to opt out and HELP for help. For support, email {{email}} or call (972) 349 5808. Carriers are not liable for delayed or undelivered messages. See our {{privacy}}.',
+          'Message frequency varies. Message and data rates may apply. Consent is not a condition of purchase. Reply STOP to opt out and HELP for help. For support, email {{email}} or call (469) 837 5820. Carriers are not liable for delayed or undelivered messages. See our {{privacy}}.',
           'Client businesses that use Roger are responsible for having proper consent to text their callers and contacts, including any re-engagement or follow-up messages, and agree to comply with the TCPA and carrier rules.',
         ],
       },

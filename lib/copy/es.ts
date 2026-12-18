@@ -427,7 +427,7 @@ export const es: typeof en = {
       'Llena el formulario y te buscamos para el acceso anticipado. ¿Prefieres hablar primero? Aquí abajo están los datos.',
     cards: [
       { label: 'Correo', value: 'garry@tenfoursystems.com', href: 'mailto:garry@tenfoursystems.com' },
-      { label: 'Teléfono', value: '(972) 349 5808', href: 'tel:+19723495808' },
+      { label: 'Teléfono', value: '(469) 837 5820', href: 'tel:+14698375820' },
       { label: 'Ubicación', value: 'Terrell, Texas', href: '' },
       { label: 'Hecho para', value: 'Llamadas perdidas fuera de horario', href: '' },
     ],
@@ -459,7 +459,7 @@ export const es: typeof en = {
     sending: 'Enviando',
     submit: 'Únete a la lista de espera',
     error:
-      'Algo salió mal. Escríbele a garry@tenfoursystems.com o llama al (972) 349 5808.',
+      'Algo salió mal. Escríbele a garry@tenfoursystems.com o llama al (469) 837 5820.',
     fine: 'Sin spam. Sin compromiso. Respondemos rápido.',
     doneTitle: 'Mensaje recibido. Ten four.',
     doneBody:
@@ -575,7 +575,7 @@ export const es: typeof en = {
         heading: '3. Mensajes de texto',
         paragraphs: [
           'TenFour Systems envía mensajes de texto bajo el nombre de programa TenFour Systems / mensajes de texto de Roger. Si usted se une a la lista de espera o pregunta por el acceso anticipado, estos mensajes son la respuesta a esa solicitud, sobre su consulta de servicio, la programación de citas y actualizaciones de seguimiento. Para los negocios clientes, Roger le escribe a quien llamó y no logró comunicarse.',
-          'La frecuencia de los mensajes varía. Pueden aplicar tarifas de mensajes y datos. El consentimiento no es condición de compra. Responda STOP para cancelar y HELP para pedir ayuda. Para soporte, escriba a {{email}} o llame al (972) 349 5808. Las compañías de teléfono no son responsables de mensajes retrasados o no entregados. Consulte nuestra {{privacy}}.',
+          'La frecuencia de los mensajes varía. Pueden aplicar tarifas de mensajes y datos. El consentimiento no es condición de compra. Responda STOP para cancelar y HELP para pedir ayuda. Para soporte, escriba a {{email}} o llame al (469) 837 5820. Las compañías de teléfono no son responsables de mensajes retrasados o no entregados. Consulte nuestra {{privacy}}.',
           'Los negocios clientes que usan Roger son responsables de tener el consentimiento correcto para escribirle a quien los llamó y a sus contactos, incluyendo mensajes de seguimiento, y aceptan cumplir la TCPA y las reglas de las compañías de teléfono.',
         ],
       },
