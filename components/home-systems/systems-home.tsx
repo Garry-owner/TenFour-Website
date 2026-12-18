@@ -50,7 +50,7 @@ const TRADES = [
 ]
 
 // Same wording the live contact form uses.
-const FORM_ERROR = 'Something went wrong. Please email garry@tenfoursystems.com or call (972) 349 5808 directly.'
+const FORM_ERROR = 'Something went wrong. Please email garry@tenfoursystems.com or call (469) 837 5820 directly.'
 const MESSAGE_LIMIT = 1000 // lib/contact-guard.ts drops anything longer
 
 function byId<T extends HTMLElement>(root: HTMLElement, id: string) {
