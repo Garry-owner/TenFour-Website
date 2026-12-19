@@ -10,12 +10,12 @@ export const es: typeof en = {
       { path: '/roger', label: 'Conoce a Roger' },
       { path: '/faq', label: 'Preguntas' },
     ],
-    bookDemo: 'Únete a la lista de espera',
+    bookDemo: 'Aparta un lugar de fundador',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
     language: 'Idioma',
     footerBlurb:
-      'Texto de regreso por llamada perdida para negocios de servicio en el hogar. Cuando no alcanzas a contestar, Roger le escribe a quien llamó, le hace unas preguntas y te pasa el prospecto.',
+      'Texto de regreso por llamada perdida para contratistas de Texas. Hecho en Terrell, TX. Los números de quienes te llaman nunca se venden ni se comparten.',
     footerTagline: 'Nosotros cubrimos el segundo turno para que tú no tengas que hacerlo.',
     navigate: 'Navegación',
     coverage: 'Cobertura destacada',
@@ -33,8 +33,8 @@ export const es: typeof en = {
   cta: {
     title: 'Deja de perder trabajos por el buzón.',
     subtitle:
-      'Sé de los primeros contratistas en probar a Roger.',
-    book: 'Únete a la lista de espera',
+      'TenFour Systems ya está en marcha y ahora estamos integrando a los primeros 5 contratistas fundadores de Texas. La instalación va sin costo.',
+    book: 'Aparta un lugar de fundador',
     pricing: 'Ver precios',
   },
   hero: {
@@ -47,8 +47,8 @@ export const es: typeof en = {
     rogerAlt: 'Roger',
     roger:
       'El nombre viene de un código viejo de radio, ten-four, mensaje recibido. Ese es todo el trabajo de Roger. No duerme, no sale a comer y no deja que una llamada perdida se enfríe.',
-    primary: 'Únete a la lista de espera',
-    secondary: 'Mira cómo funciona',
+    primary: 'Aparta un lugar de fundador',
+    secondary: 'Mira a Roger en acción',
     stats: [
       { k: 'Mediodía o medianoche', v: 'Cubierto' },
       { k: 'Rápido', v: 'Velocidad del texto' },
@@ -89,9 +89,9 @@ export const es: typeof en = {
         body: 'Cada timbre que cae en el buzón es un cliente que puede marcar el siguiente nombre de la lista.',
       },
       {
-        stat: 'Después de las 5',
-        label: 'es cuando empiezan muchos problemas',
-        body: 'Las tormentas, las fugas y los apagones no respetan horario de oficina. La llamada perdida tampoco espera.',
+        stat: '<3%',
+        label: 'de quienes caen en el buzón dejan un mensaje',
+        body: 'La mayoría de quienes llegan al buzón cuelgan y marcan el siguiente nombre de la lista.',
       },
       {
         stat: 'Una llamada',
@@ -159,19 +159,19 @@ export const es: typeof en = {
     items: [
       {
         title: 'Vigilamos tu línea',
-        body: 'Roger se conecta a tu número actual y vigila cualquier llamada que se quede sin contestar. Nosotros nos encargamos de la instalación.',
+        body: 'Desviamos las llamadas perdidas de tu número actual. Conservas tu número, sin instalar ninguna aplicación.',
       },
       {
         title: 'Ajustamos a Roger',
-        body: 'Armamos tu mensaje de texto y las preguntas según tu oficio, tu zona y tu horario, y agregamos tu enlace para agendar si ya tienes uno.',
+        body: 'Escribimos el guion de texto de Roger para tu oficio y definimos las preguntas que hace.',
       },
       {
         title: 'Quien llamó recibe un texto',
-        body: 'Cuando una llamada se queda sin contestar, Roger le escribe rápido a esa persona, para que sea menos probable que marque el siguiente nombre de la lista.',
+        body: 'Quien llamó y no logró comunicarse recibe un texto en menos de 30 segundos preguntando qué necesita (fuga, daño por tormenta, techo nuevo, etc.).',
       },
       {
         title: 'Tú recibes el prospecto',
-        body: 'Si tienes un enlace para agendar, Roger se lo manda para que el cliente aparte por su cuenta. Si no, tu equipo recibe el prospecto, la conversación por texto y los datos para devolver la llamada.',
+        body: 'Recibes el prospecto por texto y correo, con su nombre, su número y lo que necesita.',
       },
     ],
   },
@@ -182,12 +182,12 @@ export const es: typeof en = {
     choose: 'Elige tu oficio',
     calls: 'Llamadas perdidas por semana',
     value: 'Valor promedio del trabajo',
-    rate: 'Cierre estimado',
+    rate: 'Llamadas perdidas que cerrarías',
     month: 'Estimado / mes',
     year: 'Estimado / año',
     formula:
       'fórmula: (llamadas perdidas por semana × 4.33 semanas) × tasa de cierre × valor promedio del trabajo.',
-    estimate: 'Es un cálculo aproximado, no una promesa. Tus números reales van a ser distintos.',
+    estimate: 'Solo un estimado. Ajústalo a tu negocio.',
     sources:
       'Los valores de trabajo son promedios aproximados. Mueve las barras para ajustarlas a tu negocio.',
     trades: [
@@ -257,7 +257,7 @@ export const es: typeof en = {
     location: 'Con orgullo desde Terrell, Texas',
     ctaTitle: 'Que la próxima llamada perdida no se enfríe.',
     ctaSubtitle:
-      'Sé de los primeros contratistas en probar a Roger. Únete hoy a la lista de espera.',
+      'TenFour Systems ya está en marcha y ahora estamos integrando a los primeros 5 contratistas fundadores de Texas. La instalación va sin costo.',
   },
   how: {
     eyebrow: 'Cómo funciona',
@@ -270,20 +270,20 @@ export const es: typeof en = {
       'Este es el camino, de la llamada perdida a tu enlace para agendar, o a un prospecto que tu equipo puede agendar.',
     flow: [
       {
-        title: 'Una llamada se queda sin contestar',
-        body: 'Un dueño de casa llama fuera de horario por una fuga. Nadie contesta y la llamada se pierde.',
+        title: 'Vigilamos tu línea',
+        body: 'Desviamos las llamadas perdidas de tu número actual. Conservas tu número, sin instalar ninguna aplicación.',
       },
       {
-        title: 'Roger escribe rápido',
-        body: 'Roger le manda un texto enseguida, para que sea menos probable que marque el siguiente nombre de la lista.',
+        title: 'Ajustamos a Roger',
+        body: 'Escribimos el guion de texto de Roger para tu oficio y definimos las preguntas que hace.',
       },
       {
-        title: 'El prospecto queda calificado',
-        body: 'Por texto, junta el tipo de servicio, la dirección, la urgencia y señales de presupuesto, con el guion de tu negocio.',
+        title: 'Quien llamó recibe un texto',
+        body: 'Quien llamó y no logró comunicarse recibe un texto en menos de 30 segundos preguntando qué necesita (fuga, daño por tormenta, techo nuevo, etc.).',
       },
       {
-        title: 'El prospecto te llega a ti',
-        body: 'Si tienes un enlace para agendar, Roger se lo manda para que el cliente aparte. Si no, tu equipo recibe el prospecto y la conversación por texto.',
+        title: 'Tú recibes el prospecto',
+        body: 'Recibes el prospecto por texto y correo, con su nombre, su número y lo que necesita.',
       },
     ],
     includedEyebrow: 'Qué incluye',
@@ -303,26 +303,28 @@ export const es: typeof en = {
     title: 'Precio fijo. Sin cuentas raras por llamada perdida.',
     description:
       'Un solo trabajo que se te habría ido puede pagar el mes. Nosotros hacemos la instalación. Roger no duerme, así que cada llamada perdida recibe un texto, de día o de noche.',
+    tradeFrame:
+      'Hecho para contratistas de Texas cuyo trabajo promedio es de $2,000 o más, así que una sola llamada salvada puede cubrir meses de Roger.',
     plans: [
       {
         name: 'Base',
-        tag: 'Para empezar',
+        tag: 'Plan Base',
         price: '$299',
         cadence: '/mes',
         setup: '$299 de instalación, una sola vez',
         blurb:
-          'Texto automático para llamadas perdidas y consultas en la web, con seguimiento completo en el CRM.',
+          'Texto automático para llamadas perdidas, con bandeja de prospectos y seguimiento de estado.',
         features: [
-          'Texto automático para llamadas perdidas y consultas en la web',
-          'Seguimiento completo de prospectos y CRM',
-          'Cuota mensual estándar de mensajes',
-          'Un número de teléfono dedicado',
+          'Texto de regreso para llamadas perdidas',
+          'Bandeja de prospectos y seguimiento de estado',
+          'Incluye una asignación mensual de textos',
+          'Conserva tu número de negocio (Roger usa una línea dedicada detrás de escena)',
         ],
-        cta: 'Empezar con Base',
+        cta: 'Aparta un lugar de fundador',
       },
       {
         name: 'Pro',
-        tag: 'El más pedido',
+        tag: 'Plan Pro',
         price: '$499',
         cadence: '/mes',
         setup: '$499 de instalación, una sola vez',
@@ -331,10 +333,10 @@ export const es: typeof en = {
         features: [
           'Todo lo de Base',
           'Seguimiento después de la tormenta para oficios que dependen del clima',
-          'Cuota de mensajes más alta',
+          'Incluye una asignación mensual de textos más alta',
           'Soporte prioritario',
         ],
-        cta: 'Empezar con Pro',
+        cta: 'Aparta un lugar de fundador',
       },
       {
         name: 'Elite',
@@ -347,10 +349,10 @@ export const es: typeof en = {
         features: [
           'Todo lo de Pro',
           'Aviso por teléfono a tu equipo cuando el prospecto es urgente',
-          'El tope de cuota más alto',
+          'Incluye la asignación mensual de textos más alta',
           'Acompañamiento dedicado al empezar',
         ],
-        cta: 'Empezar con Elite',
+        cta: 'Aparta un lugar de fundador',
       },
     ],
     setupNote:
@@ -360,12 +362,12 @@ export const es: typeof en = {
       'Los mensajes que pasen de la cuota del mes se cobran a 5 centavos cada uno. Se registran solos y se cobran al cierre del mes. Sin sorpresas y sin que se corte el servicio.',
     offerTitle: 'Oferta para los primeros clientes',
     offerBody:
-      'A nuestros primeros 5 clientes no les cobramos la instalación. A cambio, te pedimos una reseña honesta y permiso para compartir cuántos prospectos te salvó Roger. El plan mensual se paga completo desde el primer día.',
+      'Ahora estamos integrando a nuestros primeros 5 contratistas fundadores de Texas. Los clientes fundadores no pagan la instalación. Te pediremos comentarios honestos después de usarlo, sin obligación. Si más adelante te parece bien, nos encantaría tu permiso para compartir resultados. El plan mensual se paga completo desde el primer día.',
     contracts: 'Mes a mes. Sin contratos.',
     questions: '¿Dudas? Háblanos',
     ctaTitle: '¿No sabes qué plan te queda?',
     ctaSubtitle:
-      'Cuéntanos tu volumen de llamadas y tu oficio. Te recomendamos la configuración correcta y te apartamos un lugar en la lista de espera.',
+      'Cuéntanos tu volumen de llamadas y tu oficio. Te recomendamos la configuración correcta. TenFour Systems ya está en marcha y ahora estamos integrando a los primeros 5 contratistas fundadores de Texas. La instalación va sin costo.',
   },
   roger: {
     eyebrow: 'Conoce a Roger',
@@ -376,9 +378,10 @@ export const es: typeof en = {
       'El nombre viene de un código viejo de radio: ten-four, mensaje recibido. Ese es todo el trabajo de Roger. No duerme, no sale a comer y no deja que una llamada perdida se enfríe.',
       'Cuando una llamada a tu negocio se queda sin contestar, Roger le manda un texto rápido a esa persona, para que sea menos probable que marque el siguiente nombre de la lista. Hace unas preguntas de tu oficio, junta los datos que necesitas y te pasa el prospecto.',
       'Roger no contesta la llamada en vivo y no agenda la cita. Eso es de frente, y así está pensado. Lo que sí hace es escribir más rápido que un buzón de voz, y sale más barato que tener a alguien de tiempo completo en recepción.',
+      'Roger es software automatizado, no una persona y no un centro de llamadas.',
     ],
-    ctaTitle: 'Sé de los primeros en probar a Roger',
-    ctaSubtitle: 'Únete a la lista de espera y te avisamos cuando Roger esté listo para tu negocio.',
+    ctaTitle: 'Pon a Roger en tus llamadas perdidas',
+    ctaSubtitle: 'TenFour Systems ya está en marcha y ahora estamos integrando a los primeros 5 contratistas fundadores de Texas. La instalación va sin costo.',
   },
   faq: {
     eyebrow: 'Preguntas',
@@ -415,25 +418,25 @@ export const es: typeof en = {
       },
     ],
     ctaTitle: '¿Sigues con dudas?',
-    ctaSubtitle: 'Únete a la lista de espera y te explicamos, paso a paso, cómo quedaría en tu negocio.',
+    ctaSubtitle: 'TenFour Systems ya está en marcha y ahora estamos integrando a los primeros 5 contratistas fundadores de Texas. La instalación va sin costo.',
   },
   contact: {
-    eyebrow: 'Únete a la lista de espera',
-    title: 'Sé de los primeros en probar a Roger',
+    eyebrow: 'Ahora integrando',
+    title: 'Aparta un lugar de fundador',
     description:
-      'Roger todavía no está lanzado. Cuéntanos de tu negocio, te apartamos un lugar y te buscamos cuando esté listo para tu oficio.',
-    heading: 'Vamos a ponerte en la lista',
+      'TenFour Systems ya está en marcha y ahora estamos integrando a los primeros 5 contratistas fundadores de Texas. La instalación va sin costo. Cuéntanos de tu negocio y te buscamos para dejarte listo.',
+    heading: 'Cuéntanos de tu negocio',
     intro:
-      'Llena el formulario y te buscamos para el acceso anticipado. ¿Prefieres hablar primero? Aquí abajo están los datos.',
+      'Llena el formulario y te buscamos para dejarte listo. ¿Prefieres hablar primero? Aquí abajo están los datos.',
     cards: [
       { label: 'Correo', value: 'garry@tenfoursystems.com', href: 'mailto:garry@tenfoursystems.com' },
       { label: 'Teléfono', value: '(469) 837 5820', href: 'tel:+14698375820' },
       { label: 'Ubicación', value: 'Terrell, Texas', href: '' },
       { label: 'Hecho para', value: 'Llamadas perdidas fuera de horario', href: '' },
     ],
-    online: 'Muy pronto',
+    online: 'Ahora integrando',
     onlineBody:
-      'Roger se está preparando para el lanzamiento. Cuando tu línea quede lista, las llamadas perdidas reciben un texto, entre semana, de noche y en fin de semana.',
+      'Cuando tu línea quede lista, las llamadas perdidas reciben un texto, entre semana, de noche y en fin de semana. Roger le escribe a quien llamó. No contesta la llamada.',
   },
   form: {
     first: 'Nombre',
@@ -456,14 +459,16 @@ export const es: typeof en = {
     ],
     consent:
       'Al marcar esta casilla, acepto recibir mensajes de texto automáticos de TenFour Systems en el número que indiqué, sobre mi consulta de servicio, la programación de citas y actualizaciones de seguimiento. La frecuencia de los mensajes varía. El consentimiento no es condición de compra. Pueden aplicar tarifas de mensajes y datos. Responde HELP para ayuda o STOP para cancelar. Consulta nuestra {{privacy}} y los {{terms}}.',
+    submitConsent:
+      'Al enviar, aceptas recibir llamadas o textos de TenFour Systems. La frecuencia de los mensajes varía. Responde STOP para cancelar. Consulta nuestra {{privacy}}.',
     sending: 'Enviando',
-    submit: 'Únete a la lista de espera',
+    submit: 'Aparta un lugar de fundador',
     error:
       'Algo salió mal. Escríbele a garry@tenfoursystems.com o llama al (469) 837 5820.',
     fine: 'Sin spam. Sin compromiso. Respondemos rápido.',
     doneTitle: 'Mensaje recibido. Ten four.',
     doneBody:
-      'Gracias por escribirnos. Ya estás en la lista, y te contactamos para el acceso anticipado.',
+      'Gracias por escribirnos. Te contactamos para dejar a Roger listo en tu negocio.',
     another: 'Enviar otra solicitud',
     honeypot: 'Sitio web de la empresa',
   },
@@ -471,10 +476,10 @@ export const es: typeof en = {
     title: 'Parece que esta página se perdió.',
     body: 'Algo así como una llamada que nadie alcanzó. A diferencia de esta página, Roger ya te habría mandado un texto.',
     home: 'Volver al inicio',
-    demo: 'Únete a la lista de espera',
+    demo: 'Aparta un lugar de fundador',
   },
   serviceArea: {
-    ctaSubtitle: 'Únete a la lista de espera y sé de los primeros contratistas en probar a Roger.',
+    ctaSubtitle: 'TenFour Systems ya está en marcha y ahora estamos integrando a los primeros 5 contratistas fundadores de Texas. La instalación va sin costo.',
     otherTrades: (city: string) => `Otros oficios en ${city}`,
     nearby: (trade: string) => `${trade} en ciudades cercanas`,
     allAreas: 'Todas las áreas',
@@ -592,7 +597,7 @@ export const es: typeof en = {
       {
         heading: '3. Mensajes de texto',
         paragraphs: [
-          'TenFour Systems envía mensajes de texto bajo el nombre de programa TenFour Systems / mensajes de texto de Roger. Si usted se une a la lista de espera o pregunta por el acceso anticipado, estos mensajes son la respuesta a esa solicitud, sobre su consulta de servicio, la programación de citas y actualizaciones de seguimiento. Para los negocios clientes, Roger le escribe a quien llamó y no logró comunicarse.',
+          'TenFour Systems envía mensajes de texto bajo el nombre de programa TenFour Systems / mensajes de texto de Roger. Si usted nos escribe para empezar, estos mensajes son la respuesta a esa solicitud, sobre su consulta de servicio, la programación de citas y actualizaciones de seguimiento. Para los negocios clientes, Roger le escribe a quien llamó y no logró comunicarse.',
           'La frecuencia de los mensajes varía. Pueden aplicar tarifas de mensajes y datos. El consentimiento no es condición de compra. Responda STOP para cancelar y HELP para pedir ayuda. Para soporte, escriba a {{email}} o llame al (469) 837 5820. Las compañías de teléfono no son responsables de mensajes retrasados o no entregados. Consulte nuestra {{privacy}}.',
           'Los negocios clientes que usan Roger son responsables de tener el consentimiento correcto para escribirle a quien los llamó y a sus contactos, incluyendo mensajes de seguimiento, y aceptan cumplir la TCPA y las reglas de las compañías de teléfono.',
         ],
