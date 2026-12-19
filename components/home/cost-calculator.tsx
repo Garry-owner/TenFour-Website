@@ -32,8 +32,8 @@ export function CostCalculator() {
   const locale = useLocale()
   const copy = getCopy(locale)
   const t = copy.calculator
-  const [calls, setCalls] = useState(7)
-  const [value, setValue] = useState(6000)
+  const [calls, setCalls] = useState(5)
+  const [value, setValue] = useState(3500)
   const [rate, setRate] = useState(25)
 
   const monthly = calls * 4.33 * (rate / 100) * value

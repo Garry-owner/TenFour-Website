@@ -187,7 +187,8 @@ export function SystemsHome() {
       const r = +c3.value
       setText('o1', String(w))
       setText('o2', money(v))
-      setText('o3', '1 in ' + Math.round((100 / r) * 10) / 10)
+      const closeRatio = Math.round((100 / r) * 10) / 10
+      setText('o3', '1 in ' + (Number.isInteger(closeRatio) ? String(closeRatio) : closeRatio.toFixed(1)))
       setText('cout', money(w * (r / 100) * v * 52))
     }
     ;[c1, c2, c3].forEach((x) => on(x, 'input', calc))
