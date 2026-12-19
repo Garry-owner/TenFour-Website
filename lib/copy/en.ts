@@ -8,7 +8,7 @@ export const en = {
       { path: '/roger', label: 'Meet Roger' },
       { path: '/faq', label: 'FAQ' },
     ],
-    bookDemo: 'Join the Waitlist',
+    bookDemo: 'Claim a founding spot',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     language: 'Language',
@@ -31,9 +31,11 @@ export const en = {
   cta: {
     title: 'Stop losing jobs to voicemail.',
     subtitle:
-      'Be one of the first contractors to try Roger.',
-    book: 'Join the Waitlist',
+      'TenFour Systems is live and now onboarding its first 5 founding Texas contractors. Setup fee waived.',
+    book: 'Claim a founding spot',
     pricing: 'View Pricing',
+    trustFounder: 'Built by Garry Rosam in Terrell, TX.',
+    trustPrivacy: "Your callers' numbers are never sold or shared.",
   },
   hero: {
     badge: 'Watching for missed calls',
@@ -45,8 +47,8 @@ export const en = {
     rogerAlt: 'Roger',
     roger:
       "The name comes from an old radio callsign, ten-four, message received. That's Roger's whole job. He doesn't sleep, doesn't take lunch, and doesn't let a missed call go cold.",
-    primary: 'Join the Waitlist',
-    secondary: 'See How It Works',
+    primary: 'Claim a founding spot',
+    secondary: 'See Roger in action',
     stats: [
       { k: 'Noon or midnight', v: 'Covered' },
       { k: 'Fast', v: 'Text-back speed' },
@@ -86,9 +88,9 @@ export const en = {
         body: 'Every ring that rolls to voicemail is a customer who may call the next name on the list.',
       },
       {
-        stat: 'After 5 PM',
-        label: 'is when a lot of trouble starts',
-        body: 'Storms, leaks, and outages do not keep business hours, and neither should your phone.',
+        stat: '<3%',
+        label: 'of callers sent to voicemail leave a message',
+        body: 'Most people who reach voicemail hang up and call the next name on the list.',
       },
       {
         stat: 'One call',
@@ -143,19 +145,19 @@ export const en = {
     items: [
       {
         title: 'We watch your line',
-        body: 'Roger connects to your existing business number and watches for any call that goes unanswered. We handle the setup for you.',
+        body: 'We forward missed calls from your existing number. You keep your number, with no app to install.',
       },
       {
         title: 'We tune Roger',
-        body: 'We script your text-back message and qualifying questions around your trade, service area, and hours, and add your booking link when you have one.',
+        body: "We write Roger's text script for your trade and set the questions he asks.",
       },
       {
         title: 'Missed callers get a text',
-        body: "When a call goes unanswered, Roger texts that caller back fast, so they're less likely to call the next name on their list.",
+        body: 'Missed callers get a text in under 30 seconds asking what they need (leak, storm damage, new roof, etc.).',
       },
       {
         title: 'You get the lead',
-        body: 'If you have a booking link, Roger texts it so the customer can book themselves. Otherwise the lead, the text conversation, and callback details land with your team.',
+        body: 'You get the lead by text and email with their name, number, and what they need.',
       },
     ],
   },
@@ -166,12 +168,12 @@ export const en = {
     choose: 'Choose your trade',
     calls: 'Missed calls per week',
     value: 'Average job value',
-    rate: 'Estimated close rate',
+    rate: "Missed callers you'd close",
     month: 'Estimated / month',
     year: 'Estimated / year',
     formula:
       'formula: (missed calls per week × 4.33 weeks) × close rate × average job value.',
-    estimate: 'This is a rough estimate, not a promise. Your real numbers will be different.',
+    estimate: 'Estimate only. Adjust to your business.',
     sources:
       'Job values are rough averages. Adjust the sliders to match your business.',
     trades: [
@@ -241,7 +243,7 @@ export const en = {
     location: 'Proudly based in Terrell, Texas',
     ctaTitle: "Let's stop the next missed call from going cold.",
     ctaSubtitle:
-      'Be one of the first contractors to try Roger. Join the waitlist today.',
+      'TenFour Systems is live and now onboarding its first 5 founding Texas contractors. Setup fee waived.',
   },
   how: {
     eyebrow: 'How It Works',
@@ -254,20 +256,20 @@ export const en = {
       "Here's the exact path a caller takes from a missed call to your booking link, or a lead your team can book.",
     flow: [
       {
-        title: 'A call goes unanswered',
-        body: 'A homeowner calls after hours with a leak. Nobody picks up, and the call goes unanswered.',
+        title: 'We watch your line',
+        body: 'We forward missed calls from your existing number. You keep your number, with no app to install.',
       },
       {
-        title: 'Roger texts back fast',
-        body: "Roger sends that caller a text right away, so they're less likely to call the next name on their list.",
+        title: 'We tune Roger',
+        body: "We write Roger's text script for your trade and set the questions he asks.",
       },
       {
-        title: 'The lead is qualified',
-        body: 'Over text, it captures service type, address, urgency, and budget signals using your custom script.',
+        title: 'Missed callers get a text',
+        body: 'Missed callers get a text in under 30 seconds asking what they need (leak, storm damage, new roof, etc.).',
       },
       {
-        title: 'The lead is sent to you',
-        body: 'If you have a booking link, Roger texts it so the customer can book. Otherwise the lead and the text conversation land with your team.',
+        title: 'You get the lead',
+        body: 'You get the lead by text and email with their name, number, and what they need.',
       },
     ],
     includedEyebrow: "What's Included",
@@ -286,25 +288,27 @@ export const en = {
     title: 'Flat pricing. No missed-call math.',
     description:
       'One job you would have missed can cover the month. We handle the setup. Roger never sleeps, so every missed call gets a text back, day or night.',
+    tradeFrame:
+      'Built for Texas contractors whose average job is $2,000 or more, so one saved call can cover months of Roger.',
     plans: [
       {
         name: 'Base',
-        tag: 'Get started',
+        tag: 'Base plan',
         price: '$299',
         cadence: '/mo',
         setup: '$299 one time setup fee',
-        blurb: 'Automated text response to missed calls and web inquiries, with full CRM tracking.',
+        blurb: 'Automated text response to missed calls, with lead inbox and status tracking.',
         features: [
-          'Automated text response to missed calls and web inquiries',
-          'Full lead and CRM tracking',
-          'Standard monthly message quota',
-          'One dedicated phone number',
+          'Text back for missed calls',
+          'Lead inbox and status tracking',
+          'Monthly text allowance included',
+          'Keep your business number (Roger uses a dedicated line behind the scenes)',
         ],
-        cta: 'Start with Base',
+        cta: 'Claim a founding spot',
       },
       {
         name: 'Pro',
-        tag: 'Most popular',
+        tag: 'Pro plan',
         price: '$499',
         cadence: '/mo',
         setup: '$499 one time setup fee',
@@ -312,10 +316,10 @@ export const en = {
         features: [
           'Everything in Base',
           'Storm reactive re engagement for weather driven trades',
-          'Higher message quota',
+          'Higher monthly text allowance included',
           'Priority support',
         ],
-        cta: 'Start with Pro',
+        cta: 'Claim a founding spot',
       },
       {
         name: 'Elite',
@@ -327,10 +331,10 @@ export const en = {
         features: [
           'Everything in Pro',
           'Emergency phone call alert for urgent leads',
-          'Highest quota ceiling',
+          'Highest monthly text allowance included',
           'Dedicated onboarding',
         ],
-        cta: 'Start with Elite',
+        cta: 'Claim a founding spot',
       },
     ],
     setupNote:
@@ -340,12 +344,12 @@ export const en = {
       "Messages beyond your plan's monthly quota are billed at 5 cents per message, logged automatically and billed at month end. No surprise overages, no service gaps.",
     offerTitle: 'Founding client offer',
     offerBody:
-      "We're waiving the setup fee for our first 5 clients. In return, we ask for an honest review and permission to share how many leads Roger saved you. Your monthly plan is full price from day one.",
+      'Now onboarding our first 5 founding Texas contractors. Founding clients get setup waived. We\'ll ask for honest feedback after you\'ve used it, with no obligation. If you\'re open to it later, we\'d love your permission to share results. Your monthly plan is full price from day one.',
     contracts: 'Month to month. No contracts.',
     questions: 'Questions? Talk to us',
     ctaTitle: 'Not sure which plan fits?',
     ctaSubtitle:
-      'Tell us your call volume and trade. We will recommend the right setup and save your spot on the waitlist.',
+      'Tell us your call volume and trade. We will recommend the right setup. TenFour Systems is live and now onboarding its first 5 founding Texas contractors. Setup fee waived.',
   },
   roger: {
     eyebrow: 'Meet Roger',
@@ -356,9 +360,10 @@ export const en = {
       "The name comes from an old radio callsign, ten-four, message received. That's Roger's whole job. He doesn't sleep, doesn't take lunch, and doesn't let a missed call go cold.",
       "When a call to your business goes unanswered, Roger texts that caller back fast, so they're less likely to call the next name on their list. He asks a few questions for your trade, gets the details you need, and sends the lead to you.",
       "Roger doesn't answer calls and doesn't book appointments. That's honest, and it's by design. What he does is faster than voicemail and cheaper than a full-time dispatcher.",
+      'Roger is automated software, not a person and not a call center.',
     ],
-    ctaTitle: 'Be one of the first to try Roger',
-    ctaSubtitle: 'Join the waitlist and we will let you know when Roger is ready for your business.',
+    ctaTitle: 'Put Roger on your missed calls',
+    ctaSubtitle: 'TenFour Systems is live and now onboarding its first 5 founding Texas contractors. Setup fee waived.',
   },
   faq: {
     eyebrow: 'FAQ',
@@ -395,24 +400,24 @@ export const en = {
       },
     ],
     ctaTitle: 'Still have questions?',
-    ctaSubtitle: "Join the waitlist and we'll walk through exactly how it would work for your business.",
+    ctaSubtitle: 'TenFour Systems is live and now onboarding its first 5 founding Texas contractors. Setup fee waived.',
   },
   contact: {
-    eyebrow: 'Join the Waitlist',
-    title: 'Be one of the first to try Roger',
+    eyebrow: 'Now onboarding',
+    title: 'Claim a founding spot',
     description:
-      "Roger isn't launched yet. Tell us about your business and we'll save your spot and reach out when he's ready for your trade.",
-    heading: "Let's get you on the list",
-    intro: "Fill out the form and we'll reach out about early access. Prefer to talk first? Reach us directly below.",
+      'TenFour Systems is live and now onboarding its first 5 founding Texas contractors. Setup fee waived. Tell us about your business and we will reach out to set you up.',
+    heading: 'Tell us about your business',
+    intro: 'Fill out the form and we will reach out to set you up. Prefer to talk first? Reach us directly below.',
     cards: [
       { label: 'Email', value: 'garry@tenfoursystems.com', href: 'mailto:garry@tenfoursystems.com' },
       { label: 'Phone', value: '(469) 837 5820', href: 'tel:+14698375820' },
       { label: 'Based in', value: 'Terrell, Texas', href: '' },
       { label: 'Built for', value: 'After-hours missed calls', href: '' },
     ],
-    online: 'Coming soon',
+    online: 'Now onboarding',
     onlineBody:
-      'Roger is getting ready for launch. Once your line is set up, missed calls get a text back, days, nights, and weekends included.',
+      'Once your line is set up, missed calls get a text back, days, nights, and weekends included. Roger texts the caller. He does not answer the call.',
   },
   form: {
     first: 'First name',
@@ -435,14 +440,16 @@ export const en = {
     ],
     consent:
       'By checking this box, I agree to receive automated text messages from TenFour Systems at the number provided, regarding my service inquiry, appointment scheduling, and follow-up updates. Message frequency varies. Consent is not a condition of purchase. Msg and data rates may apply. Reply HELP for help or STOP to opt out. See our {{privacy}} and {{terms}}.',
+    submitConsent:
+      'By submitting, you agree to receive calls or texts from TenFour Systems. Message frequency varies. Reply STOP to opt out. See our {{privacy}}.',
     sending: 'Sending',
-    submit: 'Join the Waitlist',
+    submit: 'Claim a founding spot',
     error:
       'Something went wrong. Please email garry@tenfoursystems.com or call (469) 837 5820 directly.',
     fine: 'No spam. No obligation. We respond fast.',
     doneTitle: 'Message received. Ten four.',
     doneBody:
-      "Thanks for reaching out. You're on the list, and we'll be in touch about early access.",
+      'Thanks for reaching out. We will be in touch to set up Roger for your business.',
     another: 'Submit another request',
     honeypot: 'Company Website',
   },
@@ -450,10 +457,10 @@ export const en = {
     title: 'Looks like this page went missing.',
     body: 'Kind of like a call nobody caught. Unlike this page, Roger would have texted you back already.',
     home: 'Back to home',
-    demo: 'Join the Waitlist',
+    demo: 'Claim a founding spot',
   },
   serviceArea: {
-    ctaSubtitle: 'Join the waitlist and be one of the first contractors to try Roger.',
+    ctaSubtitle: 'TenFour Systems is live and now onboarding its first 5 founding Texas contractors. Setup fee waived.',
     otherTrades: (city: string) => `Other trades in ${city}`,
     nearby: (trade: string) => `${trade} in nearby cities`,
     allAreas: 'All service areas',
@@ -571,7 +578,7 @@ export const en = {
       {
         heading: '3. Text messages',
         paragraphs: [
-          'TenFour Systems sends text messages under the program name TenFour Systems / Roger text messages. If you join the waitlist or ask about early access, these messages are responses to that request, regarding your service inquiry, appointment scheduling, and follow-up updates. For client businesses, Roger replies to people who called and missed a connection.',
+          'TenFour Systems sends text messages under the program name TenFour Systems / Roger text messages. If you contact us to get started, these messages are responses to that request, regarding your service inquiry, appointment scheduling, and follow-up updates. For client businesses, Roger replies to people who called and missed a connection.',
           'Message frequency varies. Message and data rates may apply. Consent is not a condition of purchase. Reply STOP to opt out and HELP for help. For support, email {{email}} or call (469) 837 5820. Carriers are not liable for delayed or undelivered messages. See our {{privacy}}.',
           'Client businesses that use Roger are responsible for having proper consent to text their callers and contacts, including any re-engagement or follow-up messages, and agree to comply with the TCPA and carrier rules.',
         ],

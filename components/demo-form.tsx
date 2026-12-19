@@ -183,6 +183,10 @@ export function DemoForm() {
         <p className="text-center text-xs text-destructive">{t.error}</p>
       )}
 
+      <p className="text-center text-xs leading-relaxed text-muted-foreground">
+        <RichText text={t.submitConsent} locale={locale} linkClassName="underline" />
+      </p>
+
       <p className="text-center font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground">
         {t.fine}
       </p>

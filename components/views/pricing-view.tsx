@@ -5,8 +5,6 @@ import { CtaButton } from '@/components/cta-button'
 import { CtaBand } from '@/components/cta-band'
 import { getCopy } from '@/lib/copy'
 import { lp, type Locale } from '@/lib/locale'
-import { cn } from '@/lib/utils'
-
 export function PricingView({ locale }: { locale: Locale }) {
   const t = getCopy(locale).pricing
 
@@ -16,30 +14,20 @@ export function PricingView({ locale }: { locale: Locale }) {
 
       <section className="border-b border-border py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <p className="mx-auto mb-10 max-w-3xl text-center text-base leading-relaxed text-muted-foreground">
+            {t.tradeFrame}
+          </p>
           <div className="grid items-start gap-6 lg:grid-cols-3">
-            {t.plans.map((plan, index) => {
-              const featured = index === 1
+            {t.plans.map((plan) => {
               return (
                 <div
                   key={plan.name}
-                  className={cn(
-                    'relative flex flex-col gap-6 rounded-xl border bg-card p-8',
-                    featured
-                      ? 'border-primary shadow-[0_0_40px_-12px_var(--primary)]'
-                      : 'border-border',
-                  )}
+                  className="relative flex flex-col gap-6 rounded-xl border border-border bg-card p-8"
                 >
-                  {featured && (
-                    <span className="absolute -top-3 left-8 rounded-full bg-[#ff6b1a] px-3 py-1 font-mono text-[0.65rem] uppercase tracking-widest text-[#0f1011]">
+                  <div className="flex flex-col gap-1">
+                    <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
                       {plan.tag}
                     </span>
-                  )}
-                  <div className="flex flex-col gap-1">
-                    {!featured && (
-                      <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                        {plan.tag}
-                      </span>
-                    )}
                     <h2 className="text-2xl font-bold tracking-tight">{plan.name}</h2>
                   </div>
 
@@ -53,7 +41,7 @@ export function PricingView({ locale }: { locale: Locale }) {
 
                   <CtaButton
                     href={lp(locale, '/contact')}
-                    variant={featured ? 'primary' : 'outline'}
+                    variant="primary"
                     className="w-full"
                   >
                     {plan.cta}

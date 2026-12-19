@@ -6,7 +6,7 @@ import './systems-home.css'
 
 // Homepage for tenfoursystems.com, ported from the approved mock (Dec 13, 2026).
 // The markup is static HTML (markup.ts). This component adds the behavior:
-// theme toggle, the looping text demo, the cost calculator and the waitlist form.
+// theme toggle, the looping text demo, the cost calculator and the onboarding form.
 
 const SUN =
   "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' aria-hidden='true'><circle cx='12' cy='12' r='4.5'></circle><path d='M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8'></path></svg>"
@@ -193,7 +193,7 @@ export function SystemsHome() {
     ;[c1, c2, c3].forEach((x) => on(x, 'input', calc))
     calc()
 
-    // Waitlist form. Posts to the same /api/contact endpoint, with the same field
+    // Onboarding form. Posts to the same /api/contact endpoint, with the same field
     // names, as the live contact form. It only asks what the current Zoho flow
     // logs in its own field. Business name, trade, city and best time come back
     // once Zoho has fields for them (the server check already accepts them).
@@ -249,10 +249,43 @@ export function SystemsHome() {
       } finally {
         if (btn) {
           btn.disabled = false
-          btn.textContent = 'Join the waitlist'
+          btn.textContent = 'Claim a founding spot'
         }
       }
     })
+
+    // Sticky bar: stay hidden until the hero CTA leaves the screen, and hide
+    // again while any form field is focused so it never covers the form.
+    const mbar = byId<HTMLDivElement>(root, 'mbar')
+    const heroCta = byId<HTMLAnchorElement>(root, 'herocta')
+    const setBar = (on: boolean) => {
+      if (!mbar) return
+      mbar.classList.toggle('is-on', on)
+      mbar.hidden = !on
+    }
+    if (mbar && heroCta && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        ([entry]) => setBar(!entry.isIntersecting),
+        { threshold: 0.2 },
+      )
+      io.observe(heroCta)
+      cleanups.push(() => io.disconnect())
+    }
+    const fields = 'input, textarea, select'
+    const onFocusIn = (e: Event) => {
+      const t = e.target as HTMLElement | null
+      if (t && t.matches?.(fields)) root.classList.add('formfocus')
+    }
+    const onFocusOut = () => {
+      window.setTimeout(() => {
+        const active = document.activeElement as HTMLElement | null
+        if (!active || !root.contains(active) || !active.matches?.(fields)) {
+          root.classList.remove('formfocus')
+        }
+      }, 0)
+    }
+    on(root, 'focusin', onFocusIn)
+    on(root, 'focusout', onFocusOut)
 
     return () => cleanups.forEach((fn) => fn())
   }, [])
