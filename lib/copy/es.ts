@@ -511,6 +511,7 @@ export const es: typeof en = {
     ctaLead:
       'TenFour Systems ya está en marcha y ahora estamos integrando a los primeros 5 contratistas fundadores de Texas. La instalación va sin costo.',
     ctaBook: 'Aparta un lugar de fundador',
+    ctaBookShort: 'Aparta un lugar',
     ctaCall: 'Llama o manda un texto al (469) 837-5820',
     navHow: 'Cómo funciona',
     navPricing: 'Precios',

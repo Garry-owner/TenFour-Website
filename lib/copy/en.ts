@@ -490,6 +490,7 @@ export const en = {
     ctaLead:
       'TenFour Systems is live and now onboarding its first 5 founding Texas contractors. Setup fee waived.',
     ctaBook: 'Claim a founding spot',
+    ctaBookShort: 'Claim a founding spot',
     ctaCall: 'Call or text (469) 837-5820',
     navHow: 'How it works',
     navPricing: 'Pricing',

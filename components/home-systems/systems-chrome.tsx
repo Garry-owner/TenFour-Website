@@ -153,7 +153,7 @@ export function SystemsPageShell({
   const items = navItems(locale)
 
   return (
-    <div className="t4page">
+    <div className="t4page" data-locale={locale}>
       <a
         href="#main-content"
         className="btn btn-or"
@@ -189,7 +189,7 @@ export function SystemsPageShell({
           </a>
           <ThemeButton locale={locale} />
           <Link className="btn btn-or" href={lp(locale, '/contact')}>
-            {t.ctaBook}
+            {t.ctaBookShort}
           </Link>
           <button
             className="iconbtn menubtn"
@@ -203,7 +203,7 @@ export function SystemsPageShell({
         </div>
         <div className={open ? 'drawer open' : 'drawer'}>
           <div className="wrap">
-            <nav aria-label={t.navLabel}>
+            <nav className="mainmenu" aria-label={t.navLabel}>
               {items.map((item) => (
                 <Link key={item.path} href={lp(locale, item.path)} onClick={() => setOpen(false)}>
                   {item.label}
