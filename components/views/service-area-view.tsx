@@ -126,10 +126,32 @@ export function ServiceAreaView({ locale, slug }: { locale: Locale; slug: string
 
         {!local && (
           <section className="block">
-            <div className="wrap">
-              <Link className="back" href={lp(locale, '/service-areas')}>
-                {t.backToAreas}
-              </Link>
+            <div className="wrap detail">
+              <div className="card">
+                <p className="howbox">
+                  {locale === 'es'
+                    ? 'La idea es sencilla. Pierdes una llamada, Roger le manda un texto a quien llamó, le hace unas preguntas sobre el trabajo y te pasa el prospecto. Tú regresas la llamada ya con los detalles en la mano.'
+                    : "Here's the idea. You miss a call, Roger texts the caller back, asks a few questions about the job, and sends the lead to you. You call back with the details already in hand."}
+                </p>
+              </div>
+              <div className="card">
+                <h2 className="h3">{t.localTitle}</h2>
+                <ul className="towns">
+                  {SERVICE_AREAS.filter((item) => item.slug !== area.slug && !item.local).map((item) => (
+                    <li key={item.slug}>
+                      <Link href={lp(locale, `/service-areas/${item.slug}`)}>
+                        {getCopy(locale).chrome.tradeIn(
+                          locale === 'es' ? item.tradeEs : item.trade,
+                          item.city,
+                        )}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link className="back" href={lp(locale, '/service-areas')}>
+                  {t.backToAreas}
+                </Link>
+              </div>
             </div>
           </section>
         )}
@@ -183,17 +205,20 @@ export function ServiceAreasIndexView({ locale }: { locale: Locale }) {
                 <p className="muted" style={{ margin: '10px 0 0' }}>
                   {t.dfwBody}
                 </p>
-                <ul className="towns" aria-label={t.citiesLabel}>
-                  {DFW_CITIES.map((city) => {
-                    const slug = cityPageSlug(city)
-                    return (
-                      <li key={city}>
-                        {slug ? <Link href={lp(locale, `/service-areas/${slug}`)}>{city}</Link> : city}
-                      </li>
-                    )
-                  })}
-                </ul>
               </div>
+            </div>
+            <div className="card cityblock">
+              <h3 className="h3">{t.citiesLabel}</h3>
+              <ul className="towns" aria-label={t.citiesLabel}>
+                {DFW_CITIES.map((city) => {
+                  const slug = cityPageSlug(city)
+                  return (
+                    <li key={city}>
+                      {slug ? <Link href={lp(locale, `/service-areas/${slug}`)}>{city}</Link> : city}
+                    </li>
+                  )
+                })}
+              </ul>
             </div>
           </div>
         </section>

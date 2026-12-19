@@ -135,10 +135,8 @@ function navItems(locale: Locale) {
   return [
     { path: '/how-it-works', label: t.navHow },
     { path: '/pricing', label: t.navPricing },
-    { path: '/about', label: t.navAbout },
-    { path: '/roger', label: t.navRoger },
-    { path: '/faq', label: t.navFaq },
     { path: '/service-areas', label: t.navAreas },
+    { path: '/faq', label: t.navFaq },
   ]
 }
 
@@ -237,6 +235,8 @@ export function SystemsPageShell({
                     {item.label}
                   </Link>
                 ))}
+                <Link href={lp(locale, '/about')}>{t.navAbout}</Link>
+                <Link href={lp(locale, '/roger')}>{t.navRoger}</Link>
                 <Link href={lp(locale, '/contact')}>{t.ctaBook}</Link>
               </div>
             </div>

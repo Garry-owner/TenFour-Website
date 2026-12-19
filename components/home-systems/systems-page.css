@@ -29,13 +29,13 @@ html.dark .t4page{--bg:#0F1011;--sec:#151617;--card:#1C1D20;--card2:#25262A;--pi
 .t4page .sysblock{display:flex;align-items:center;justify-content:center;width:84px;height:17px;background:var(--or);clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);color:#0F1011;font-weight:800;font-size:12px;letter-spacing:.08em;padding-left:.08em}
 .t4page .tagline{display:flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;line-height:1;margin-left:6px}
 .t4page .tagline svg{width:22px;height:4px;display:block;flex:none}
-.t4page nav.main{display:flex;gap:2px;font-size:15px;font-weight:500}
-.t4page nav.main a{color:var(--text);text-decoration:none;padding:10px 14px;border-radius:999px}
+.t4page nav.main{display:flex;gap:2px;font-size:15px;font-weight:500;flex:none}
+.t4page nav.main a{color:var(--text);text-decoration:none;padding:10px 12px;border-radius:999px;white-space:nowrap}
 .t4page nav.main a:hover,.t4page nav.main a[aria-current="page"]{background:var(--pill)}
 .t4page .iconbtn{width:48px;height:48px;border-radius:50%;background:var(--pill);color:var(--head);border:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;flex:none}
 .t4page .iconbtn:hover{outline:2px solid var(--or)}
-.t4page .hdr .btn{min-height:48px;padding:0 20px;font-size:15px}
-.t4page .lang{display:inline-flex;align-items:center;gap:6px;background:var(--pill);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600}
+.t4page .hdr .btn{min-height:48px;padding:0 20px;font-size:15px;white-space:nowrap;flex:none}
+.t4page .lang{display:inline-flex;flex-direction:row;align-items:center;gap:6px;background:var(--pill);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:600;white-space:nowrap;flex:none}
 .t4page .lang a,.t4page .lang span{color:var(--muted);text-decoration:none}
 .t4page .lang [aria-current="page"]{color:var(--head)}
 .t4page .menubtn{display:none}
@@ -51,6 +51,7 @@ html.dark .t4page{--bg:#0F1011;--sec:#151617;--card:#1C1D20;--card2:#25262A;--pi
 .t4page .herocopy{position:relative;color:#F3F1EF;max-width:760px}
 .t4page .herocopy .h1{color:#FFFFFF}
 .t4page .herocopy .lead{color:#D6D3D0;margin:22px 0 0}
+.t4page .herocopy .btn-ghost{color:#FFFFFF;border-color:rgba(255,255,255,.45)}
 .t4page .heropill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;color:#FFD2B3;margin-bottom:22px}
 .t4page .dot{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(255,107,26,.25)}
 .t4page section.block{padding:72px 0}
@@ -58,6 +59,7 @@ html.dark .t4page{--bg:#0F1011;--sec:#151617;--card:#1C1D20;--card2:#25262A;--pi
 .t4page .mx{max-width:720px;margin-left:auto;margin-right:auto}
 .t4page .tx{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
 .t4page .tx .card{padding:34px}
+.t4page .cityblock{margin-top:20px;padding:34px}
 .t4page .towns{display:flex;flex-wrap:wrap;gap:8px 10px;margin:18px 0 0;padding:0;list-style:none}
 .t4page .towns li{display:inline-block;background:var(--card2);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;color:var(--head)}
 .t4page .towns a{color:inherit;text-decoration:none}
@@ -106,7 +108,8 @@ html:not(.dark) .t4page .herocopy{color:#333333}
 html:not(.dark) .t4page .herocopy .h1{color:#110F0E}
 html:not(.dark) .t4page .herocopy .lead{color:#4A4A4A}
 html:not(.dark) .t4page .heropill{background:#FFF1E8;border-color:#FFD9C2;color:#9A3A06}
-@media (max-width:1060px){
+html:not(.dark) .t4page .herocopy .btn-ghost{color:#110F0E;border-color:#D2CCC6}
+@media (max-width:1180px){
 .t4page nav.main,.t4page .hdr .lang,.t4page .tagline{display:none}
 .t4page .menubtn{display:inline-flex}
 }
@@ -119,6 +122,7 @@ html:not(.dark) .t4page .heropill{background:#FFF1E8;border-color:#FFD9C2;color:
 .t4page .lead{font-size:18px}
 .t4page .herocard{padding:40px 22px;border-radius:30px}
 .t4page .tx,.t4page .tradegrid,.t4page .localgrid,.t4page .detail,.t4page .fgrid{grid-template-columns:1fr}
+.t4page .cityblock{padding:26px}
 .t4page .fgrid{gap:36px}
 .t4page .fbar{flex-direction:column;align-items:flex-start;margin-top:36px}
 .t4page footer.site{padding:48px 0 28px}

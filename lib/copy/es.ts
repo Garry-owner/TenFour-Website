@@ -517,7 +517,7 @@ export const es: typeof en = {
     navAbout: 'Nosotros',
     navRoger: 'Conoce a Roger',
     navFaq: 'Preguntas',
-    navAreas: 'Áreas de servicio',
+    navAreas: 'Áreas',
     navLabel: 'Principal',
     legalLabel: 'Legal',
     tagline: 'Nunca pierdas una llamada. Nunca pierdas un trabajo.',
