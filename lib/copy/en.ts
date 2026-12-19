@@ -37,7 +37,7 @@ export const en = {
   },
   hero: {
     badge: 'Watching for missed calls',
-    title: 'Missed call text back for home service businesses in DFW',
+    title: 'Missed call text back for home service businesses in Texas',
     taglineBefore: 'We work the ',
     taglineEmphasis: 'second shift',
     taglineAfter: " so you don't have to.",

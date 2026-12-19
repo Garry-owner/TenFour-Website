@@ -39,7 +39,7 @@ export const es: typeof en = {
   },
   hero: {
     badge: 'Pendiente de llamadas perdidas',
-    title: 'Texto de regreso por llamada perdida para negocios de servicio en el hogar en el área de DFW',
+    title: 'Texto de regreso por llamada perdida para negocios de servicio en el hogar en Texas',
     taglineBefore: 'Nosotros cubrimos el ',
     taglineEmphasis: 'segundo turno',
     taglineAfter: ' para que tú no tengas que hacerlo.',

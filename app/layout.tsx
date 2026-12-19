@@ -69,7 +69,7 @@ const overpassMono = Overpass_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'TenFour Systems. Missed Call Text Back for Home Service Businesses in DFW',
+  title: 'TenFour Systems. Missed Call Text Back for Home Service Businesses in Texas',
   description:
     "TenFour Systems texts back your missed calls, asks a few questions, and sends the lead to you. We work the second shift so you don't have to.",
   ...languageAlternates('/'),
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
   openGraph: {
-    title: 'TenFour Systems. Missed Call Text Back for Home Service Businesses in DFW',
+    title: 'TenFour Systems. Missed Call Text Back for Home Service Businesses in Texas',
     description:
       'Missed call text back for home service businesses. Roger texts the caller back, asks a few questions, and sends the lead to you.',
     url: SITE_URL,
@@ -104,7 +104,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TenFour Systems. Missed Call Text Back for Home Service Businesses in DFW',
+    title: 'TenFour Systems. Missed Call Text Back for Home Service Businesses in Texas',
     description:
       'Missed call text back for home service businesses. Roger texts the caller back, asks a few questions, and sends the lead to you.',
     images: ['/og-image.png'],
