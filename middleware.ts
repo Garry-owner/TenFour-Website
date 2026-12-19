@@ -14,7 +14,12 @@ export function middleware(request: NextRequest) {
   const archivePage = pathname === '/archive' || pathname.startsWith('/archive/')
   requestHeaders.set('x-admin', adminPage || portalPage ? '1' : '0')
   requestHeaders.set('x-preview', previewPage ? '1' : '0')
-  requestHeaders.set('x-bare', pathname === '/' ? '1' : '0')
+  const serviceAreasPage =
+    pathname === '/service-areas' ||
+    pathname.startsWith('/service-areas/') ||
+    pathname === '/es/service-areas' ||
+    pathname.startsWith('/es/service-areas/')
+  requestHeaders.set('x-bare', pathname === '/' || serviceAreasPage ? '1' : '0')
 
   if (pathname === '/preview/mercury-stripe' || pathname === '/preview/mercury-stripe/') {
     const url = request.nextUrl.clone()

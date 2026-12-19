@@ -2,7 +2,7 @@ import { CtaButton } from '@/components/cta-button'
 import { getCopy } from '@/lib/copy'
 import { lp, type Locale } from '@/lib/locale'
 
-// Same words and buttons as the shared CtaBand, on a black block with the orange waitlist button.
+// Same words and buttons as the shared CtaBand, on a black block with the orange get-started button.
 export function HomeCta({ locale }: { locale: Locale }) {
   const t = getCopy(locale).cta
 

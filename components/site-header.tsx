@@ -23,7 +23,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b-[3px] border-primary bg-background text-foreground">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
         <BrandLogo />
 
         <nav className={cn('shrink-0 items-center gap-1', desktop)}>
@@ -55,12 +55,12 @@ export function SiteHeader() {
           </CtaButton>
         </div>
 
-        <div className={cn('items-center gap-2', compact)}>
-          <LanguageSwitch />
+        <div className={cn('min-w-0 items-center gap-1.5 sm:gap-2', compact)}>
+          <LanguageSwitch className="max-[420px]:px-1.5 max-[420px]:text-[0.62rem]" />
           <ThemeToggle />
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center bg-[#ff6b1a] text-[#0f1011]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center bg-[#ff6b1a] text-[#0f1011]"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? t.closeMenu : t.openMenu}
             aria-expanded={open}
