@@ -111,7 +111,7 @@ html:not(.dark) .t4page .herocopy .h1{color:#110F0E}
 html:not(.dark) .t4page .herocopy .lead{color:#4A4A4A}
 html:not(.dark) .t4page .heropill{background:#FFF1E8;border-color:#FFD9C2;color:#9A3A06}
 html:not(.dark) .t4page .herocopy .btn-ghost{color:#110F0E;border-color:#D2CCC6}
-@media (max-width:1280px){
+@media (max-width:1500px){
 .t4page .tagline{display:none}
 }
 @media (max-width:1180px){
