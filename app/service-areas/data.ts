@@ -196,6 +196,82 @@ export const LOCAL_AREAS: ServiceArea[] = LOCAL_CITIES.flatMap((city) =>
 
 export const SERVICE_AREAS: ServiceArea[] = [...FEATURED_AREAS, ...LOCAL_AREAS]
 
+/** DFW cities listed on the service areas index. */
+export const DFW_CITIES = [
+  'Terrell',
+  'Forney',
+  'Rockwall',
+  'Mesquite',
+  'Garland',
+  'Dallas',
+  'McKinney',
+  'Plano',
+  'Fort Worth',
+  'Heath',
+  'Royse City',
+  'Arlington',
+  'Frisco',
+  'Irving',
+  'Denton',
+  'Waxahachie',
+] as const
+
+export type CoreTrade = {
+  key: string
+  name: string
+  nameEs: string
+  how: string
+  howEs: string
+}
+
+/** Trades shown once on the index. Same list applies in every city. */
+export const CORE_TRADES: CoreTrade[] = [
+  {
+    key: 'roofing',
+    name: 'Roofing',
+    nameEs: 'Techos',
+    how: 'When a roofing call goes unanswered, Roger texts the caller back, asks if it is a leak, storm damage, or a new roof, and sends the lead to you.',
+    howEs:
+      'Cuando una llamada de techos se queda sin respuesta, Roger le manda un texto a quien llamó, pregunta si es una gotera, daño por tormenta o un techo nuevo, y te pasa el prospecto.',
+  },
+  {
+    key: 'hvac',
+    name: 'HVAC',
+    nameEs: 'Aire acondicionado',
+    how: 'When an HVAC call is missed, Roger texts the caller back, asks if it is no AC, no heat, or a tune up, and sends the lead to you.',
+    howEs:
+      'Cuando se pierde una llamada de aire acondicionado, Roger le manda un texto a quien llamó, pregunta si no hay aire, no hay calefacción o es un mantenimiento, y te pasa el prospecto.',
+  },
+  {
+    key: 'plumbing',
+    name: 'Plumbing',
+    nameEs: 'Plomería',
+    how: 'When a plumbing call goes unanswered, Roger texts the caller back, asks if there is a leak, a clog, or no water, and sends the lead to you.',
+    howEs:
+      'Cuando una llamada de plomería se queda sin respuesta, Roger le manda un texto a quien llamó, pregunta si hay una fuga, un tapón o no hay agua, y te pasa el prospecto.',
+  },
+  {
+    key: 'electrical',
+    name: 'Electrical',
+    nameEs: 'Electricidad',
+    how: 'When an electrical call is missed, Roger texts the caller back, asks if it is a power outage, a breaker, or a new install, and sends the lead to you.',
+    howEs:
+      'Cuando se pierde una llamada de electricidad, Roger le manda un texto a quien llamó, pregunta si se fue la luz, si es un breaker o una instalación nueva, y te pasa el prospecto.',
+  },
+  {
+    key: 'foundation',
+    name: 'Foundation Repair',
+    nameEs: 'Reparación de cimientos',
+    how: 'When a foundation repair call goes unanswered, Roger texts the caller back, asks a few questions about the job, and sends the lead to you.',
+    howEs:
+      'Cuando una llamada de reparación de cimientos se queda sin respuesta, Roger le manda un texto a quien llamó, le hace unas preguntas sobre el trabajo y te pasa el prospecto.',
+  },
+]
+
+export function cityPageSlug(city: string): string | undefined {
+  return SERVICE_AREAS.find((area) => area.city === city)?.slug
+}
+
 /** Cities shown on the service areas page, in order, with every page for each. */
 export function areasByCity(): { city: string; areas: ServiceArea[] }[] {
   const order: string[] = []
