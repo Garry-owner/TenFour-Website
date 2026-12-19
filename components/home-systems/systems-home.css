@@ -188,10 +188,6 @@ html.dark .t4home .alert .ic{background:#2A2B2E}
 .t4home .family{display:flex;gap:28px;align-items:center;justify-content:space-between;padding:30px 36px}
 .t4home .family .lbl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
 .t4home .cta{background:var(--or);color:#0F1011;border-radius:40px;padding:64px 56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.t4home .trustnote{margin-top:28px;padding:22px 26px;border:1px solid var(--line);border-radius:22px;background:var(--card);text-align:center}
-.t4home .trustnote p{margin:0;color:var(--body);font-size:16px;line-height:1.5}
-.t4home .trustnote .trustname{color:var(--head);font-weight:700;margin-bottom:6px}
-.t4home .trustnote a{font-weight:600}
 .t4home .cta .h2{color:#0F1011}
 .t4home .cta p{font-size:19px;margin:16px 0 0;color:#2A1A10}
 .t4home .form{background:#0F1011;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:12px}

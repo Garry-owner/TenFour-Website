@@ -27,9 +27,6 @@ export function HomeCta({ locale }: { locale: Locale }) {
             {t.pricing}
           </CtaButton>
         </div>
-        <p className="max-w-xl text-sm leading-relaxed text-white/70">
-          {t.trustFounder} {t.trustPrivacy}
-        </p>
       </div>
     </section>
   )

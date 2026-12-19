@@ -13,7 +13,7 @@ export const en = {
     closeMenu: 'Close menu',
     language: 'Language',
     footerBlurb:
-      'Missed call text back for home service businesses. When you miss a call, Roger texts the caller back, asks a few questions, and sends the lead to you.',
+      'Missed call text back for Texas contractors. Built in Terrell, TX. Your callers\' numbers are never sold or shared.',
     footerTagline: "We work the second shift so you don't have to.",
     navigate: 'Navigate',
     coverage: 'Featured Coverage',
@@ -34,8 +34,6 @@ export const en = {
       'TenFour Systems is live and now onboarding its first 5 founding Texas contractors. Setup fee waived.',
     book: 'Claim a founding spot',
     pricing: 'View Pricing',
-    trustFounder: 'Built by Garry Rosam in Terrell, TX.',
-    trustPrivacy: "Your callers' numbers are never sold or shared.",
   },
   hero: {
     badge: 'Watching for missed calls',

@@ -15,7 +15,7 @@ export const es: typeof en = {
     closeMenu: 'Cerrar menú',
     language: 'Idioma',
     footerBlurb:
-      'Texto de regreso por llamada perdida para negocios de servicio en el hogar. Cuando no alcanzas a contestar, Roger le escribe a quien llamó, le hace unas preguntas y te pasa el prospecto.',
+      'Texto de regreso por llamada perdida para contratistas de Texas. Hecho en Terrell, TX. Los números de quienes te llaman nunca se venden ni se comparten.',
     footerTagline: 'Nosotros cubrimos el segundo turno para que tú no tengas que hacerlo.',
     navigate: 'Navegación',
     coverage: 'Cobertura destacada',
@@ -36,8 +36,6 @@ export const es: typeof en = {
       'TenFour Systems ya está en marcha y ahora estamos integrando a los primeros 5 contratistas fundadores de Texas. La instalación va sin costo.',
     book: 'Aparta un lugar de fundador',
     pricing: 'Ver precios',
-    trustFounder: 'Hecho por Garry Rosam en Terrell, TX.',
-    trustPrivacy: 'Los números de quienes te llaman nunca se venden ni se comparten.',
   },
   hero: {
     badge: 'Pendiente de llamadas perdidas',
