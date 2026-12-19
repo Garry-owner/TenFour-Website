@@ -1,19 +1,72 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { CtaButton } from '@/components/cta-button'
 import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
+import { Inter } from 'next/font/google'
+import { SystemsPageShell } from '@/components/home-systems/systems-chrome'
 import { useLocale } from '@/components/use-locale'
 import { getCopy } from '@/lib/copy'
 import { lp } from '@/lib/locale'
 
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-t4',
+  display: 'swap',
+})
+
+function isServiceAreasPath(pathname: string) {
+  return (
+    pathname === '/service-areas' ||
+    pathname.startsWith('/service-areas/') ||
+    pathname === '/es/service-areas' ||
+    pathname.startsWith('/es/service-areas/')
+  )
+}
+
 export default function NotFound() {
   const locale = useLocale()
+  const pathname = usePathname() || '/'
   const t = getCopy(locale).notFound
+  const areas = getCopy(locale).serviceArea
 
   useEffect(() => {
     if (locale === 'es') document.title = 'Página no encontrada. TenFour Systems'
   }, [locale])
+
+  if (isServiceAreasPath(pathname)) {
+    return (
+      <div className={inter.variable}>
+        <SystemsPageShell locale={locale}>
+          <main>
+            <div className="wrap hero">
+              <div className="herocard">
+                <div className="herocopy">
+                  <div className="heropill">
+                    <span className="dot" />
+                    404
+                  </div>
+                  <h1 className="h1">{t.title}</h1>
+                  <p className="lead">{t.body}</p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 28 }}>
+                    <Link className="btn btn-or" href={lp(locale, '/service-areas')}>
+                      {areas.allAreas}
+                    </Link>
+                    <Link className="btn btn-ghost" href={lp(locale, '/')}>
+                      {t.home}
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </SystemsPageShell>
+      </div>
+    )
+  }
 
   return (
     <main className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">

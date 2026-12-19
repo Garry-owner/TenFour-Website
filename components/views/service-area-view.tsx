@@ -1,9 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { PageHero } from '@/components/page-hero'
-import { CtaBand } from '@/components/cta-band'
-import { LOCAL_AREAS, SERVICE_AREAS, areasByCity, type ServiceArea } from '@/app/service-areas/data'
+import {
+  CORE_TRADES,
+  DFW_CITIES,
+  SERVICE_AREAS,
+  cityPageSlug,
+  type ServiceArea,
+} from '@/app/service-areas/data'
+import { SystemsCta, SystemsPageShell } from '@/components/home-systems/systems-chrome'
 import { getCopy } from '@/lib/copy'
 import { lp, type Locale } from '@/lib/locale'
 import { englishMetadata, spanishMetadata } from '@/lib/seo'
@@ -31,39 +36,13 @@ export function serviceAreasIndexMetadata(locale: Locale): Metadata {
     : englishMetadata('/service-areas', t.indexMetaTitle, t.indexMetaDescription)
 }
 
-function areaLabel(locale: Locale, area: ServiceArea) {
-  return getCopy(locale).chrome.tradeIn(locale === 'es' ? area.tradeEs : area.trade, area.city)
-}
-
-function LinkList({ locale, title, areas }: { locale: Locale; title: string; areas: ServiceArea[] }) {
-  if (areas.length === 0) return null
-  return (
-    <div className="space-y-3">
-      <h2 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{title}</h2>
-      <ul className="space-y-2">
-        {areas.map((area) => (
-          <li key={area.slug}>
-            <Link
-              href={lp(locale, `/service-areas/${area.slug}`)}
-              className="text-foreground underline decoration-primary underline-offset-4 transition-colors hover:text-primary"
-            >
-              {areaLabel(locale, area)}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 export function ServiceAreaView({ locale, slug }: { locale: Locale; slug: string }) {
   const area = SERVICE_AREAS.find((item) => item.slug === slug)
   if (!area) notFound()
   const t = getCopy(locale).serviceArea
   const local = area.local
 
-  const eyebrow =
-    locale === 'es' ? area.eyebrowEs : `${area.trade} in ${area.city}, TX`
+  const eyebrow = locale === 'es' ? area.eyebrowEs : `${area.trade} in ${area.city}, TX`
   const title =
     locale === 'es'
       ? area.titleEs
@@ -74,76 +53,134 @@ export function ServiceAreaView({ locale, slug }: { locale: Locale; slug: string
   const ctaTitle =
     locale === 'es' ? area.ctaTitleEs : `Ready to stop losing ${area.city} jobs to voicemail?`
 
-  const sameCity = local
-    ? SERVICE_AREAS.filter((item) => item.city === area.city && item.slug !== area.slug)
-    : []
-  const sameTrade = local
-    ? LOCAL_AREAS.filter((item) => item.local?.tradeKey === local.tradeKey && item.slug !== area.slug)
-    : []
-
   return (
-    <main>
-      <PageHero eyebrow={eyebrow} title={title} description={description} />
-      {local && (
-        <section className="border-b border-border py-16 sm:py-20">
-          <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.3fr_1fr]">
-            <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
-              <p>{locale === 'es' ? local.cityLineEs : local.cityLine}</p>
-              <p className="border-l-4 border-primary pl-4 text-foreground">
-                {locale === 'es' ? local.howEs : local.how}
-              </p>
-            </div>
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
-              <LinkList locale={locale} title={t.otherTrades(area.city)} areas={sameCity} />
-              <LinkList
-                locale={locale}
-                title={t.nearby(locale === 'es' ? area.tradeEs : area.trade)}
-                areas={sameTrade}
-              />
-              <Link
-                href={lp(locale, '/service-areas')}
-                className="w-fit font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {t.allAreas}
-              </Link>
+    <SystemsPageShell locale={locale}>
+      <main>
+        <div className="wrap hero">
+          <div className="herocard">
+            <div className="herocopy">
+              <div className="heropill">
+                <span className="dot" />
+                {eyebrow}
+              </div>
+              <h1 className="h1">{title}</h1>
+              <p className="lead">{description}</p>
             </div>
           </div>
+        </div>
+
+        <section className="block">
+          <div className="wrap">
+            {local ? (
+              <div className="card detailcopy">
+                <p>{locale === 'es' ? local.cityLineEs : local.cityLine}</p>
+                <p className="howbox">{locale === 'es' ? local.howEs : local.how}</p>
+              </div>
+            ) : (
+              <div className="card detailcopy">
+                <p className="howbox">
+                  {locale === 'es'
+                    ? 'La idea es sencilla. Pierdes una llamada, Roger le manda un texto a quien llamó, le hace unas preguntas sobre el trabajo y te pasa el prospecto. Tú regresas la llamada ya con los detalles en la mano.'
+                    : "Here's the idea. You miss a call, Roger texts the caller back, asks a few questions about the job, and sends the lead to you. You call back with the details already in hand."}
+                </p>
+              </div>
+            )}
+            <Link className="back" href={lp(locale, '/service-areas')}>
+              {t.backToAreas}
+            </Link>
+          </div>
         </section>
-      )}
-      <CtaBand locale={locale} title={ctaTitle} subtitle={t.ctaSubtitle} />
-    </main>
+
+        <SystemsCta locale={locale} title={ctaTitle} subtitle={t.ctaSubtitle} />
+      </main>
+    </SystemsPageShell>
   )
 }
 
 export function ServiceAreasIndexView({ locale }: { locale: Locale }) {
   const t = getCopy(locale).serviceArea
-  const groups = areasByCity()
 
   return (
-    <main>
-      <PageHero eyebrow={t.indexEyebrow} title={t.indexTitle} description={t.indexDescription} />
-      <section className="border-b border-border py-16 sm:py-20">
-        <div className="mx-auto grid max-w-6xl gap-x-8 gap-y-10 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
-          {groups.map(({ city, areas }) => (
-            <div key={city} className="space-y-3 border-t-2 border-border pt-4">
-              <h2 className="font-stencil text-2xl font-black uppercase">{city}</h2>
-              <ul className="space-y-2">
-                {areas.map((area) => (
-                  <li key={area.slug}>
-                    <Link
-                      href={lp(locale, `/service-areas/${area.slug}`)}
-                      className="text-foreground underline decoration-primary underline-offset-4 transition-colors hover:text-primary"
-                    >
-                      {locale === 'es' ? area.tradeEs : area.trade}
-                    </Link>
-                  </li>
-                ))}
+    <SystemsPageShell locale={locale}>
+      <main>
+        <div className="wrap hero">
+          <div className="herocard">
+            <div className="herocopy">
+              <div className="heropill">
+                <span className="dot" />
+                {t.indexEyebrow}
+              </div>
+              <h1 className="h1">{t.indexTitle}</h1>
+              <p className="lead">{t.indexDescription}</p>
+            </div>
+          </div>
+        </div>
+
+        <section className="block">
+          <div className="wrap">
+            <div className="mx center">
+              <span className="eyebrow">{t.whereEyebrow}</span>
+              <h2 className="h2" style={{ marginTop: 16 }}>
+                {t.whereTitle}
+              </h2>
+              <p className="lead" style={{ marginTop: 16 }}>
+                {t.whereLead}
+              </p>
+            </div>
+            <div className="tx">
+              <div className="card">
+                <h3 className="h3">{t.texasTitle}</h3>
+                <p className="muted" style={{ margin: '10px 0 0' }}>
+                  {t.texasBody}
+                </p>
+              </div>
+              <div className="card">
+                <h3 className="h3">{t.dfwTitle}</h3>
+                <p className="muted" style={{ margin: '10px 0 0' }}>
+                  {t.dfwBody}
+                </p>
+              </div>
+            </div>
+            <div className="card cityblock">
+              <h3 className="h3">{t.citiesLabel}</h3>
+              <ul className="towns" aria-label={t.citiesLabel}>
+                {DFW_CITIES.map((city) => {
+                  const slug = cityPageSlug(city)
+                  return (
+                    <li key={city}>
+                      {slug ? <Link href={lp(locale, `/service-areas/${slug}`)}>{city}</Link> : city}
+                    </li>
+                  )
+                })}
               </ul>
             </div>
-          ))}
-        </div>
-      </section>
-      <CtaBand locale={locale} subtitle={t.ctaSubtitle} />
-    </main>
+          </div>
+        </section>
+
+        <section className="block" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <div className="mx center">
+              <span className="eyebrow">{t.tradesEyebrow}</span>
+              <h2 className="h2" style={{ marginTop: 16 }}>
+                {t.tradesTitle}
+              </h2>
+              <p className="lead" style={{ marginTop: 16 }}>
+                {t.tradesLead}
+              </p>
+            </div>
+            <div className="tradegrid">
+              {CORE_TRADES.map((trade) => (
+                <article key={trade.key} className="card tradecard">
+                  <h3 className="h3">{locale === 'es' ? trade.nameEs : trade.name}</h3>
+                  <p>{locale === 'es' ? trade.howEs : trade.how}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <SystemsCta locale={locale} />
+      </main>
+    </SystemsPageShell>
   )
 }
