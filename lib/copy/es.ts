@@ -487,7 +487,7 @@ export const es: typeof en = {
   },
   privacy: {
     title: 'Política de privacidad',
-    updated: 'Última actualización: 29 de octubre de 2026',
+    updated: 'Última actualización: 19 de diciembre de 2026',
     sections: [
       {
         heading: '1. Quiénes somos',
@@ -498,59 +498,77 @@ export const es: typeof en = {
       {
         heading: '2. Información que recopilamos',
         paragraphs: [
-          'Cuando envía nuestro formulario de contacto, recopilamos su nombre, correo, teléfono, el mensaje que escribe, si marcó la casilla de consentimiento para mensajes de texto y en qué momento, y la página desde la que envió el formulario. No cobramos pagos directamente en el sitio. La facturación de los clientes que firman se maneja con nuestro procesador de pagos, Stripe.',
+          'Cuando envía nuestro formulario de contacto, recopilamos su nombre, correo, teléfono, el mensaje que escribe, si marcó la casilla de consentimiento para mensajes de texto y en qué momento, y la página desde la que envió el formulario. No recopilamos información de pago en el sitio. La facturación de los clientes que firman se maneja con un procesador de pagos de terceros.',
         ],
       },
       {
-        heading: '3. Cómo usamos su información',
+        heading: '3. Personas que llaman a nuestros clientes contratistas',
+        paragraphs: [
+          'Cuando se pierde una llamada a uno de nuestros clientes contratistas, TenFour le escribe a quien llamó, en nombre de ese cliente. Recopilamos el número de teléfono de quien llamó, los mensajes que envía y las respuestas que da. Compartimos esa información solo con ese contratista y con los proveedores de servicio que operan el servicio para nosotros. Quien llama puede responder STOP en cualquier momento para cancelar, o HELP para pedir ayuda. Pueden aplicar tarifas de mensajes y datos. La frecuencia de los mensajes varía. El consentimiento no es condición de compra.',
+        ],
+      },
+      {
+        heading: '4. Cómo usamos su información',
         paragraphs: [
           'Usamos la información que nos da para responder a su consulta, enviarle mensajes de texto automáticos si marcó la casilla de consentimiento, guardar el registro de ese consentimiento como lo pide la ley de protección al consumidor telefónico (TCPA) y mejorar nuestros servicios y el sitio.',
         ],
       },
       {
-        heading: '4. Mensajes de texto (SMS)',
+        heading: '5. Mensajes de texto (SMS)',
         paragraphs: [
           'Si marca la casilla de consentimiento en el formulario, acepta recibir mensajes de texto automáticos de TenFour Systems en el número que indicó. El consentimiento no es condición de compra. Pueden aplicar tarifas de mensajes y datos. La frecuencia de los mensajes varía. Responda STOP en cualquier momento para cancelar, o HELP para pedir ayuda.',
         ],
       },
       {
-        heading: '5. Con quién compartimos su información',
+        heading: '6. Herramientas de inteligencia artificial y traducción',
         paragraphs: [
-          'Usamos estos proveedores para operar el negocio, y ellos pueden procesar su información: Zoho CRM (registros), Make.com (automatización), Twilio (envío de mensajes de texto) y Stripe (cobros, para clientes que ya firmaron). No vendemos su información personal a terceros y no la compartimos fuera de estos proveedores, salvo que la ley lo exija. La información del celular y el consentimiento para recibir mensajes de texto no se comparten con terceros ni con afiliados para marketing o promociones.',
+          'Los mensajes pueden procesarse con herramientas de inteligencia artificial y de traducción para responder en el idioma de quien llamó y para entregar una copia en inglés al contratista.',
         ],
       },
       {
-        heading: '6. Seguridad de los datos',
+        heading: '7. Con quién compartimos su información',
+        paragraphs: [
+          'Usamos estos proveedores para operar el negocio, y ellos pueden procesar su información: Zoho CRM (registros), Make.com (automatización), Twilio (envío de mensajes de texto), un procesador de pagos de terceros (facturación de los clientes que ya firmaron) y herramientas de inteligencia artificial y de traducción (responder a quien llamó y entregar una copia en inglés). No vendemos su información personal a terceros y no la compartimos fuera de estos proveedores, salvo que la ley lo exija. La información del celular y el consentimiento para recibir mensajes de texto no se comparten con terceros ni con afiliados para marketing o promociones.',
+        ],
+      },
+      {
+        heading: '8. Cookies y analítica',
+        paragraphs: [
+          'Este sitio web está alojado en Netlify. No usamos una herramienta de analítica de visitantes ni cookies de publicidad.',
+        ],
+      },
+      {
+        heading: '9. Seguridad de los datos',
         paragraphs: [
           'Tomamos medidas razonables para proteger la información que nos da, incluyendo seguridad a nivel de campo en los datos sensibles dentro de nuestro CRM. Ningún método de almacenamiento o transmisión electrónica es completamente seguro, y no podemos garantizar una seguridad absoluta.',
         ],
       },
       {
-        heading: '7. Conservación de los datos',
+        heading: '10. Conservación de los datos',
         paragraphs: [
           'Conservamos su información el tiempo necesario para prestar el servicio y mantener los registros de cumplimiento que nos piden, incluyendo la prueba de consentimiento de la TCPA, o el tiempo que exija la ley.',
         ],
       },
       {
-        heading: '8. Sus derechos',
+        heading: '11. Sus derechos',
         paragraphs: [
           'Puede responder STOP a cualquier mensaje de texto para no recibir más, responder HELP para pedir ayuda, o escribirnos a {{email}} para preguntar qué información tenemos sobre usted o para pedir que la borremos, salvo los registros que la ley nos obliga a conservar.',
         ],
       },
       {
-        heading: '9. Privacidad de los menores',
+        heading: '12. Privacidad de los menores',
         paragraphs: [
           'El sitio y los servicios están dirigidos a dueños de negocio y no están pensados para menores de 18 años. No recopilamos información de niños a sabiendas.',
         ],
       },
       {
-        heading: '10. Cambios a esta política',
+        heading: '13. Cambios a esta política',
         paragraphs: [
           'Podemos actualizar esta política de vez en cuando. La fecha de «Última actualización» de arriba muestra el cambio más reciente.',
         ],
       },
       {
-        heading: '11. Contáctenos',
+        heading: '14. Contáctenos',
         paragraphs: ['Las preguntas sobre esta política pueden enviarse a {{email}}.'],
       },
     ],
