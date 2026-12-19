@@ -4,9 +4,7 @@ import { notFound } from 'next/navigation'
 import {
   CORE_TRADES,
   DFW_CITIES,
-  LOCAL_AREAS,
   SERVICE_AREAS,
-  areasByCity,
   cityPageSlug,
   type ServiceArea,
 } from '@/app/service-areas/data'
@@ -38,10 +36,6 @@ export function serviceAreasIndexMetadata(locale: Locale): Metadata {
     : englishMetadata('/service-areas', t.indexMetaTitle, t.indexMetaDescription)
 }
 
-function areaLabel(locale: Locale, area: ServiceArea) {
-  return locale === 'es' ? area.tradeEs : area.trade
-}
-
 export function ServiceAreaView({ locale, slug }: { locale: Locale; slug: string }) {
   const area = SERVICE_AREAS.find((item) => item.slug === slug)
   if (!area) notFound()
@@ -59,13 +53,6 @@ export function ServiceAreaView({ locale, slug }: { locale: Locale; slug: string
   const ctaTitle =
     locale === 'es' ? area.ctaTitleEs : `Ready to stop losing ${area.city} jobs to voicemail?`
 
-  const sameCity = local
-    ? SERVICE_AREAS.filter((item) => item.city === area.city && item.slug !== area.slug)
-    : []
-  const sameTrade = local
-    ? LOCAL_AREAS.filter((item) => item.local?.tradeKey === local.tradeKey && item.slug !== area.slug)
-    : []
-
   return (
     <SystemsPageShell locale={locale}>
       <main>
@@ -82,79 +69,27 @@ export function ServiceAreaView({ locale, slug }: { locale: Locale; slug: string
           </div>
         </div>
 
-        {local && (
-          <section className="block">
-            <div className="wrap detail">
-              <div className="card">
+        <section className="block">
+          <div className="wrap">
+            {local ? (
+              <div className="card detailcopy">
                 <p>{locale === 'es' ? local.cityLineEs : local.cityLine}</p>
                 <p className="howbox">{locale === 'es' ? local.howEs : local.how}</p>
               </div>
-              <div className="card">
-                {sameCity.length > 0 && (
-                  <>
-                    <h2 className="h3">{t.otherTrades(area.city)}</h2>
-                    <ul className="towns">
-                      {sameCity.map((item) => (
-                        <li key={item.slug}>
-                          <Link href={lp(locale, `/service-areas/${item.slug}`)}>{areaLabel(locale, item)}</Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                {sameTrade.length > 0 && (
-                  <>
-                    <h2 className="h3" style={{ marginTop: sameCity.length ? 24 : 0 }}>
-                      {t.nearby(locale === 'es' ? area.tradeEs : area.trade)}
-                    </h2>
-                    <ul className="towns">
-                      {sameTrade.map((item) => (
-                        <li key={item.slug}>
-                          <Link href={lp(locale, `/service-areas/${item.slug}`)}>{item.city}</Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                <Link className="back" href={lp(locale, '/service-areas')}>
-                  {t.backToAreas}
-                </Link>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {!local && (
-          <section className="block">
-            <div className="wrap detail">
-              <div className="card">
+            ) : (
+              <div className="card detailcopy">
                 <p className="howbox">
                   {locale === 'es'
                     ? 'La idea es sencilla. Pierdes una llamada, Roger le manda un texto a quien llamó, le hace unas preguntas sobre el trabajo y te pasa el prospecto. Tú regresas la llamada ya con los detalles en la mano.'
                     : "Here's the idea. You miss a call, Roger texts the caller back, asks a few questions about the job, and sends the lead to you. You call back with the details already in hand."}
                 </p>
               </div>
-              <div className="card">
-                <h2 className="h3">{t.localTitle}</h2>
-                <ul className="towns">
-                  {SERVICE_AREAS.filter((item) => item.slug !== area.slug && !item.local).map((item) => (
-                    <li key={item.slug}>
-                      <Link href={lp(locale, `/service-areas/${item.slug}`)}>
-                        {getCopy(locale).chrome.tradeIn(
-                          locale === 'es' ? item.tradeEs : item.trade,
-                          item.city,
-                        )}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link className="back" href={lp(locale, '/service-areas')}>
-                  {t.backToAreas}
-                </Link>
-              </div>
-            </div>
-          </section>
-        )}
+            )}
+            <Link className="back" href={lp(locale, '/service-areas')}>
+              {t.backToAreas}
+            </Link>
+          </div>
+        </section>
 
         <SystemsCta locale={locale} title={ctaTitle} subtitle={t.ctaSubtitle} />
       </main>
@@ -164,7 +99,6 @@ export function ServiceAreaView({ locale, slug }: { locale: Locale; slug: string
 
 export function ServiceAreasIndexView({ locale }: { locale: Locale }) {
   const t = getCopy(locale).serviceArea
-  const groups = areasByCity()
 
   return (
     <SystemsPageShell locale={locale}>
@@ -240,34 +174,6 @@ export function ServiceAreasIndexView({ locale }: { locale: Locale }) {
                   <h3 className="h3">{locale === 'es' ? trade.nameEs : trade.name}</h3>
                   <p>{locale === 'es' ? trade.howEs : trade.how}</p>
                 </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="block" style={{ paddingTop: 0 }}>
-          <div className="wrap">
-            <div className="mx center">
-              <span className="eyebrow">{t.localEyebrow}</span>
-              <h2 className="h2" style={{ marginTop: 16 }}>
-                {t.localTitle}
-              </h2>
-              <p className="lead" style={{ marginTop: 16 }}>
-                {t.localLead}
-              </p>
-            </div>
-            <div className="localgrid">
-              {groups.map(({ city, areas }) => (
-                <div key={city} className="card localcard">
-                  <h3>{city}</h3>
-                  <ul>
-                    {areas.map((area) => (
-                      <li key={area.slug}>
-                        <Link href={lp(locale, `/service-areas/${area.slug}`)}>{areaLabel(locale, area)}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               ))}
             </div>
           </div>

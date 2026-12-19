@@ -480,8 +480,6 @@ export const es: typeof en = {
   },
   serviceArea: {
     ctaSubtitle: 'TenFour Systems ya está en marcha y ahora estamos integrando a los primeros 5 contratistas fundadores de Texas. La instalación va sin costo.',
-    otherTrades: (city: string) => `Otros oficios en ${city}`,
-    nearby: (trade: string) => `${trade} en ciudades cercanas`,
     allAreas: 'Todas las áreas',
     indexEyebrow: 'Áreas de servicio',
     indexTitle: 'Hecho en Terrell. Trabajamos en todo Texas.',
@@ -504,9 +502,6 @@ export const es: typeof en = {
     tradesTitle: 'El mismo texto por llamada perdida, en cada ciudad',
     tradesLead:
       'Roger le manda un texto a las llamadas perdidas de estos oficios, donde sea que trabajes. Hace unas preguntas sobre el trabajo y te pasa el prospecto.',
-    localEyebrow: 'Páginas locales',
-    localTitle: 'Páginas por ciudad y oficio',
-    localLead: 'Estas páginas siguen activas para contratistas que buscan una ciudad y un oficio.',
     ctaTitle: 'Evitemos que la próxima llamada perdida se enfríe.',
     ctaLead:
       'TenFour Systems ya está en marcha y ahora estamos integrando a los primeros 5 contratistas fundadores de Texas. La instalación va sin costo.',

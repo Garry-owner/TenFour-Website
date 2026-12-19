@@ -271,21 +271,3 @@ export const CORE_TRADES: CoreTrade[] = [
 export function cityPageSlug(city: string): string | undefined {
   return SERVICE_AREAS.find((area) => area.city === city)?.slug
 }
-
-/** Cities shown on the service areas page, in order, with every page for each. */
-export function areasByCity(): { city: string; areas: ServiceArea[] }[] {
-  const order: string[] = []
-  for (const area of SERVICE_AREAS) {
-    if (!order.includes(area.city)) order.push(area.city)
-  }
-  const local = LOCAL_CITIES.map((city) => city.name)
-  order.sort((a, b) => {
-    const ia = local.indexOf(a)
-    const ib = local.indexOf(b)
-    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib)
-  })
-  return order.map((city) => ({
-    city,
-    areas: SERVICE_AREAS.filter((area) => area.city === city),
-  }))
-}

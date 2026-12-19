@@ -459,8 +459,6 @@ export const en = {
   },
   serviceArea: {
     ctaSubtitle: 'TenFour Systems is live and now onboarding its first 5 founding Texas contractors. Setup fee waived.',
-    otherTrades: (city: string) => `Other trades in ${city}`,
-    nearby: (trade: string) => `${trade} in nearby cities`,
     allAreas: 'All service areas',
     indexEyebrow: 'Service areas',
     indexTitle: 'Built in Terrell. Working all over Texas.',
@@ -483,9 +481,6 @@ export const en = {
     tradesTitle: 'The same missed call text back, in every city',
     tradesLead:
       'Roger texts missed callers back for these trades wherever you work. He asks a few questions about the job and sends the lead to you.',
-    localEyebrow: 'Local pages',
-    localTitle: 'City and trade pages',
-    localLead: 'These pages stay live for contractors looking up a specific city and trade.',
     ctaTitle: "Let's stop the next missed call from going cold.",
     ctaLead:
       'TenFour Systems is live and now onboarding its first 5 founding Texas contractors. Setup fee waived.',
