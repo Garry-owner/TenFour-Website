@@ -19,10 +19,10 @@ const schema = {
     {
       '@type': ['LocalBusiness', 'ProfessionalService'],
       name: 'TenFour Systems',
-      url: 'https://www.tenfoursystems.com/',
+      url: 'https://tenfoursystems.com/',
       telephone: '+1-469-837-5820',
       email: 'garry@tenfoursystems.com',
-      image: 'https://www.tenfoursystems.com/roger-avatar.png',
+      image: 'https://tenfoursystems.com/roger-avatar.png',
       description,
       address: {
         '@type': 'PostalAddress',
@@ -61,12 +61,12 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: 'https://www.tenfoursystems.com/',
+    canonical: 'https://tenfoursystems.com/',
   },
   openGraph: {
     title,
     description,
-    url: 'https://www.tenfoursystems.com/',
+    url: 'https://tenfoursystems.com/',
     siteName: 'TenFour Systems',
     type: 'website',
     locale: 'en_US',
