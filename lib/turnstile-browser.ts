@@ -5,6 +5,9 @@ export const TURNSTILE_SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile
 const SCRIPT_ID = 'cf-turnstile-script'
 
 export type TurnstileTheme = 'auto' | 'light' | 'dark'
+export type TurnstileSize = 'flexible' | 'compact'
+
+const TURNSTILE_FLEXIBLE_MIN_WIDTH = 300
 
 export type TurnstileWidgetId = string
 
@@ -40,6 +43,14 @@ export function getTurnstileSiteKey(): string {
 export function currentTurnstileTheme(): TurnstileTheme {
   if (typeof document === 'undefined') return 'auto'
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+}
+
+export function turnstileSizeForWidth(width: number): TurnstileSize {
+  return width > 0 && width < TURNSTILE_FLEXIBLE_MIN_WIDTH ? 'compact' : 'flexible'
+}
+
+export function currentTurnstileSize(container: HTMLElement | null): TurnstileSize {
+  return turnstileSizeForWidth(container?.clientWidth ?? 0)
 }
 
 export function loadTurnstileScript(): Promise<TurnstileApi> {
@@ -87,6 +98,7 @@ export function renderTurnstileWidget(
     action: string
     theme?: TurnstileTheme
     language?: string
+    size?: TurnstileSize
     onToken: (token: string) => void
     onError: () => void
   },
@@ -97,7 +109,7 @@ export function renderTurnstileWidget(
     action: options.action,
     theme: options.theme ?? currentTurnstileTheme(),
     language: options.language,
-    size: 'flexible',
+    size: options.size ?? currentTurnstileSize(container),
     callback: options.onToken,
     'error-callback': options.onError,
     'expired-callback': () => options.onToken(''),

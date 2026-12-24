@@ -91,7 +91,7 @@ export function DemoForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-5 rounded-xl border border-border bg-card p-6 sm:p-8"
+      className="flex min-w-0 max-w-full flex-col gap-5 rounded-xl border border-border bg-card p-4 sm:p-8"
     >
       {/* Honeypot field: hidden from real visitors, catches simple bots */}
       <div className="absolute left-[-9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">

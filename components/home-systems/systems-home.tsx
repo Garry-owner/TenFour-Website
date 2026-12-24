@@ -2,12 +2,14 @@
 
 import { useEffect, useRef } from 'react'
 import {
+  currentTurnstileSize,
   currentTurnstileTheme,
   getTurnstileSiteKey,
   loadTurnstileScript,
   removeTurnstileWidget,
   renderTurnstileWidget,
   resetTurnstileWidget,
+  type TurnstileSize,
   type TurnstileWidgetId,
 } from '@/lib/turnstile-browser'
 import { WAITLIST_TURNSTILE_ACTION } from '@/lib/turnstile-actions'
@@ -217,6 +219,7 @@ export function SystemsHome() {
     let turnstileWidgetId: TurnstileWidgetId | null = null
     let turnstileToken = ''
     let turnstileCancelled = false
+    let turnstileSize: TurnstileSize = 'flexible'
     const showTurnstileNote = (text: string) => {
       if (!turnstileNote) return
       turnstileNote.textContent = text
@@ -232,11 +235,13 @@ export function SystemsHome() {
       try {
         const api = await loadTurnstileScript()
         if (turnstileCancelled || turnstileWidgetId !== null) return
+        turnstileSize = currentTurnstileSize(turnstileHost)
         turnstileWidgetId = renderTurnstileWidget(api, turnstileHost, {
           sitekey,
           action: WAITLIST_TURNSTILE_ACTION,
           theme: currentTurnstileTheme(),
           language: 'en',
+          size: turnstileSize,
           onToken: (token) => {
             turnstileToken = token
             if (token) showTurnstileNote('')
@@ -251,18 +256,24 @@ export function SystemsHome() {
       }
     }
     void mountTurnstile()
-    const remountTurnstileForTheme = () => {
+    const remountTurnstile = () => {
       if (!turnstileHost || !window.turnstile) return
       removeTurnstileWidget(turnstileWidgetId, turnstileHost)
       turnstileWidgetId = null
       turnstileToken = ''
       void mountTurnstile()
     }
-    const themeObserver = new MutationObserver(remountTurnstileForTheme)
+    const themeObserver = new MutationObserver(remountTurnstile)
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+    const sizeObserver = new ResizeObserver(() => {
+      if (!turnstileHost) return
+      if (currentTurnstileSize(turnstileHost) !== turnstileSize) remountTurnstile()
+    })
+    if (turnstileHost) sizeObserver.observe(turnstileHost)
     cleanups.push(() => {
       turnstileCancelled = true
       themeObserver.disconnect()
+      sizeObserver.disconnect()
       removeTurnstileWidget(turnstileWidgetId, turnstileHost)
       turnstileWidgetId = null
     })
