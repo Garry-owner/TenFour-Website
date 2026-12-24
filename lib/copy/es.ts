@@ -465,6 +465,9 @@ export const es: typeof en = {
     submit: 'Aparta un lugar de fundador',
     error:
       'Algo salió mal. Escríbele a garry@tenfoursystems.com o llama al (469) 837 5820.',
+    turnstilePending: 'Completa la verificación de seguridad antes de enviar.',
+    turnstileLoad: 'No se pudo cargar la verificación de seguridad. Actualiza la página e inténtalo de nuevo.',
+    turnstileFailed: 'La verificación de seguridad falló. Inténtalo de nuevo.',
     fine: 'Sin spam. Sin compromiso. Respondemos rápido.',
     doneTitle: 'Mensaje recibido. Ten four.',
     doneBody:
