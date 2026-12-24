@@ -3,8 +3,10 @@
 import { useState } from 'react'
 import { CheckCircle2, Loader2, Send } from 'lucide-react'
 import { RichText } from '@/components/rich-text'
+import { TurnstileWidget } from '@/components/turnstile-widget'
 import { useLocale } from '@/components/use-locale'
 import { getCopy } from '@/lib/copy'
+import { CONTACT_TURNSTILE_ACTION } from '@/lib/turnstile-actions'
 import { cn } from '@/lib/utils'
 
 const inputClass =
@@ -16,10 +18,25 @@ export function DemoForm() {
   const locale = useLocale()
   const t = getCopy(locale).form
   const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle')
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [turnstileReset, setTurnstileReset] = useState(0)
+  const [turnstileMessage, setTurnstileMessage] = useState('')
+
+  function resetTurnstile() {
+    setTurnstileToken('')
+    setTurnstileReset((value) => value + 1)
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (!turnstileToken) {
+      setTurnstileMessage(t.turnstilePending)
+      setStatus('error')
+      return
+    }
+
     setStatus('submitting')
+    setTurnstileMessage('')
 
     const form = e.currentTarget
     const formData = new FormData(form)
@@ -27,6 +44,8 @@ export function DemoForm() {
     formData.forEach((value, key) => {
       payload[key] = String(value)
     })
+    payload.turnstileToken = turnstileToken
+    payload['cf-turnstile-response'] = turnstileToken
 
     try {
       const res = await fetch('/api/contact', {
@@ -34,11 +53,16 @@ export function DemoForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       })
-      if (!res.ok) throw new Error('Server error')
+      if (!res.ok) {
+        if (res.status === 403) setTurnstileMessage(t.turnstileFailed)
+        throw new Error('Server error')
+      }
       setStatus('done')
       form.reset()
     } catch {
       setStatus('error')
+    } finally {
+      resetTurnstile()
     }
   }
 
@@ -52,7 +76,10 @@ export function DemoForm() {
         <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">{t.doneBody}</p>
         <button
           type="button"
-          onClick={() => setStatus('idle')}
+          onClick={() => {
+            setStatus('idle')
+            setTurnstileMessage('')
+          }}
           className="mt-2 font-mono text-xs uppercase tracking-widest text-primary hover:underline"
         >
           {t.another}
@@ -161,6 +188,20 @@ export function DemoForm() {
         </span>
       </label>
 
+      <TurnstileWidget
+        action={CONTACT_TURNSTILE_ACTION}
+        language={locale}
+        resetKey={turnstileReset}
+        onToken={setTurnstileToken}
+        onLoadError={() => setTurnstileMessage(t.turnstileLoad)}
+      />
+
+      {turnstileMessage && (
+        <p className="text-center text-xs text-destructive" role="alert">
+          {turnstileMessage}
+        </p>
+      )}
+
       <button
         type="submit"
         disabled={status === 'submitting'}
@@ -179,7 +220,7 @@ export function DemoForm() {
         )}
       </button>
 
-      {status === 'error' && (
+      {status === 'error' && !turnstileMessage && (
         <p className="text-center text-xs text-destructive">{t.error}</p>
       )}
 

@@ -11,8 +11,9 @@
 // 3. No new dependencies.
 //
 // Known limit: the rate limiter keeps its counts in memory, so each serverless
-// instance counts on its own. It stops casual floods but is not airtight. A
-// challenge such as Cloudflare Turnstile is the stronger next step.
+// instance counts on its own. It stops casual floods but is not airtight.
+// Cloudflare Turnstile and the spam checks in lib/contact-spam.ts and
+// lib/turnstile.ts sit in front of Make.com as the stronger gate.
 
 export const MAX_BODY_BYTES = 8 * 1024
 

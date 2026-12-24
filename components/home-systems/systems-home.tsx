@@ -1,6 +1,16 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import {
+  currentTurnstileTheme,
+  getTurnstileSiteKey,
+  loadTurnstileScript,
+  removeTurnstileWidget,
+  renderTurnstileWidget,
+  resetTurnstileWidget,
+  type TurnstileWidgetId,
+} from '@/lib/turnstile-browser'
+import { WAITLIST_TURNSTILE_ACTION } from '@/lib/turnstile-actions'
 import { SYSTEMS_HOME_HTML } from './markup'
 import './systems-home.css'
 
@@ -51,6 +61,9 @@ const TRADES = [
 
 // Same wording the live contact form uses.
 const FORM_ERROR = 'Something went wrong. Please email garry@tenfoursystems.com or call (469) 837 5820 directly.'
+const TURNSTILE_PENDING = 'Please complete the security check before sending.'
+const TURNSTILE_LOAD = 'The security check could not load. Refresh the page and try again.'
+const TURNSTILE_FAILED = 'The security check failed. Please try again.'
 const MESSAGE_LIMIT = 1000 // lib/contact-guard.ts drops anything longer
 
 function byId<T extends HTMLElement>(root: HTMLElement, id: string) {
@@ -199,6 +212,61 @@ export function SystemsHome() {
     // logs in its own field. Business name, trade, city and best time come back
     // once Zoho has fields for them (the server check already accepts them).
     const form = byId<HTMLFormElement>(root, 'wl')
+    const turnstileHost = byId<HTMLDivElement>(root, 'wlturnstile')
+    const turnstileNote = byId<HTMLParagraphElement>(root, 'wlcheck')
+    let turnstileWidgetId: TurnstileWidgetId | null = null
+    let turnstileToken = ''
+    let turnstileCancelled = false
+    const showTurnstileNote = (text: string) => {
+      if (!turnstileNote) return
+      turnstileNote.textContent = text
+      turnstileNote.hidden = !text
+    }
+    const mountTurnstile = async () => {
+      if (!turnstileHost) return
+      const sitekey = getTurnstileSiteKey()
+      if (!sitekey) {
+        showTurnstileNote(TURNSTILE_LOAD)
+        return
+      }
+      try {
+        const api = await loadTurnstileScript()
+        if (turnstileCancelled || turnstileWidgetId !== null) return
+        turnstileWidgetId = renderTurnstileWidget(api, turnstileHost, {
+          sitekey,
+          action: WAITLIST_TURNSTILE_ACTION,
+          theme: currentTurnstileTheme(),
+          language: 'en',
+          onToken: (token) => {
+            turnstileToken = token
+            if (token) showTurnstileNote('')
+          },
+          onError: () => {
+            turnstileToken = ''
+            showTurnstileNote(TURNSTILE_LOAD)
+          },
+        })
+      } catch {
+        if (!turnstileCancelled) showTurnstileNote(TURNSTILE_LOAD)
+      }
+    }
+    void mountTurnstile()
+    const remountTurnstileForTheme = () => {
+      if (!turnstileHost || !window.turnstile) return
+      removeTurnstileWidget(turnstileWidgetId, turnstileHost)
+      turnstileWidgetId = null
+      turnstileToken = ''
+      void mountTurnstile()
+    }
+    const themeObserver = new MutationObserver(remountTurnstileForTheme)
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+    cleanups.push(() => {
+      turnstileCancelled = true
+      themeObserver.disconnect()
+      removeTurnstileWidget(turnstileWidgetId, turnstileHost)
+      turnstileWidgetId = null
+    })
+
     on(form, 'submit', async (e) => {
       e.preventDefault()
       if (!form) return
@@ -207,6 +275,10 @@ export function SystemsHome() {
       if (err) err.hidden = true
       if (!form.checkValidity()) {
         form.reportValidity()
+        return
+      }
+      if (!turnstileToken) {
+        showTurnstileNote(TURNSTILE_PENDING)
         return
       }
       const fd = new FormData(form)
@@ -220,6 +292,8 @@ export function SystemsHome() {
         'Email Address': val('Email Address'),
         Message: val('Message').slice(0, MESSAGE_LIMIT),
         Fax: val('Fax'),
+        turnstileToken,
+        'cf-turnstile-response': turnstileToken,
       }
       // Only sent when the box is ticked, same as the contact form.
       if (fd.get('consent_check') === 'on') payload.consent_check = 'on'
@@ -234,7 +308,10 @@ export function SystemsHome() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
         })
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        if (!res.ok) {
+          if (res.status === 403) showTurnstileNote(TURNSTILE_FAILED)
+          throw new Error(`HTTP ${res.status}`)
+        }
         const fields = byId(root, 'wlfields')
         const done = byId(root, 'wldone')
         if (fields) fields.style.display = 'none'
@@ -243,11 +320,13 @@ export function SystemsHome() {
           done.focus()
         }
       } catch {
-        if (err) {
+        if (err && (!turnstileNote || turnstileNote.hidden)) {
           err.textContent = FORM_ERROR
           err.hidden = false
         }
       } finally {
+        turnstileToken = ''
+        resetTurnstileWidget(turnstileWidgetId)
         if (btn) {
           btn.disabled = false
           btn.textContent = 'Claim a founding spot'

@@ -203,6 +203,7 @@ html.dark .t4home .alert .ic{background:#2A2B2E}
 .t4home .consent input{width:20px !important;height:20px;min-height:0 !important;flex:none;margin-top:2px;accent-color:#FF6B1A;padding:0}
 .t4home .consent a{color:#FF9A4D}
 .t4home .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.t4home .wlturnstile{min-height:65px;width:100%;overflow-x:auto}
 .t4home .form .btn{margin-top:6px}
 .t4home .form .note{font-size:12px;color:#9A9B9E;margin:0}
 .t4home .formdone{display:none;color:#FFF;text-align:center;padding:30px 10px}
