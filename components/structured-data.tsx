@@ -1,6 +1,8 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useLocale } from '@/components/use-locale'
+import { isBareChromePath } from '@/lib/bare-chrome'
 import { absoluteUrl, SITE_URL } from '@/lib/locale'
 
 const AREA = [
@@ -18,7 +20,9 @@ const AREA = [
 ]
 
 export function StructuredData() {
+  const pathname = usePathname()
   const locale = useLocale()
+  if (isBareChromePath(pathname)) return null
   const data = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
