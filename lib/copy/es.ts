@@ -48,7 +48,7 @@ export const es: typeof en = {
     roger:
       'El nombre viene de un código viejo de radio, ten-four, mensaje recibido. Ese es todo el trabajo de Roger. No duerme, no sale a comer y no deja que una llamada perdida se enfríe.',
     primary: 'Aparta un lugar de fundador',
-    secondary: 'Mira a Roger en acción',
+    secondary: 'Ver cómo funciona',
     stats: [
       { k: 'Mediodía o medianoche', v: 'Cubierto' },
       { k: 'Rápido', v: 'Velocidad del texto' },
@@ -460,7 +460,7 @@ export const es: typeof en = {
     consent:
       'Al marcar esta casilla, acepto recibir mensajes de texto automáticos de TenFour Systems en el número que indiqué, sobre mi consulta de servicio, la programación de citas y actualizaciones de seguimiento. La frecuencia de los mensajes varía. El consentimiento no es condición de compra. Pueden aplicar tarifas de mensajes y datos. Responde HELP para ayuda o STOP para cancelar. Consulta nuestra {{privacy}} y los {{terms}}.',
     submitConsent:
-      'Al enviar, aceptas recibir llamadas o textos de TenFour Systems. La frecuencia de los mensajes varía. Responde STOP para cancelar. Consulta nuestra {{privacy}}.',
+      'Los mensajes de texto son opcionales. Puedes enviar este formulario sin marcar la casilla.',
     sending: 'Enviando',
     submit: 'Aparta un lugar de fundador',
     error:

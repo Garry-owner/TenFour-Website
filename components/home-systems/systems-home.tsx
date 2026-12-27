@@ -164,7 +164,7 @@ export function SystemsHome() {
         [7600, () => add('cust', s.zip)],
         [8500, () => typing(true)],
         [9700, () => { typing(false); add('roger', 'Thanks. I sent your info to the team. You can also grab a time here: ', s.link) }],
-        [11000, () => { add('sys', 'Customer picked Tue 8:00 AM'); alertBox?.classList.add('show') }],
+        [11000, () => { add('sys', 'Link shared · No appointment booked'); alertBox?.classList.add('show') }],
       ]
       if (reduce) {
         steps.forEach(([, fn]) => fn())
