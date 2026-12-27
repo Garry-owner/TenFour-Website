@@ -25,6 +25,8 @@ export const en = {
     homeLabel: 'TenFour Systems home',
     logoAlt: 'TenFour Systems logo',
     theme: 'Toggle theme',
+    callLabel: 'Call TenFour at (469) 837-5820',
+    callTitle: '(469) 837-5820',
     tradeIn: (trade: string, city: string) => `${trade} in ${city}`,
     allAreas: 'See all service areas',
   },
