@@ -444,6 +444,9 @@ export const en = {
     submit: 'Claim a founding spot',
     error:
       'Something went wrong. Please email garry@tenfoursystems.com or call (469) 837 5820 directly.',
+    turnstilePending: 'Please complete the security check before sending.',
+    turnstileLoad: 'The security check could not load. Refresh the page and try again.',
+    turnstileFailed: 'The security check failed. Please try again.',
     fine: 'No spam. No obligation. We respond fast.',
     doneTitle: 'Message received. Ten four.',
     doneBody:

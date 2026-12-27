@@ -10,6 +10,8 @@ import {
   isAllowedOrigin,
   validatePayload,
 } from '@/lib/contact-guard'
+import { isHoneypotFilled, leadSpamReasonFromBody } from '@/lib/contact-spam'
+import { readTurnstileToken, verifyTurnstileToken } from '@/lib/turnstile'
 
 // The Make.com webhook address. This address is treated as public: it is
 // visible in the GitHub repo history. What actually protects the webhook is an
@@ -53,36 +55,47 @@ export async function POST(request: NextRequest) {
     }
 
     // 3. Honeypot check: real visitors never see or fill this field.
-    // If it has a value, silently pretend success without forwarding to Make.com.
-    if (
-      parsed &&
-      typeof parsed === 'object' &&
-      (parsed as Record<string, unknown>).company_website
-    ) {
+    // If it has a value after trim, silently pretend success without forwarding to Make.com.
+    if (isHoneypotFilled(parsed)) {
       return NextResponse.json({ success: true })
     }
 
-    // 4. Rate limits. If this step ever throws, let the request continue so a
+    // 4. Lightweight spam checks. Reject without forwarding to Make.com.
+    const spamReason = leadSpamReasonFromBody(parsed)
+    if (spamReason) {
+      return blocked(400, spamReason)
+    }
+
+    // 5. Cloudflare Turnstile. Fail closed and never forward to Make.com.
+    const clientIp = getClientIp(request.headers)
+    const turnstile = await verifyTurnstileToken({
+      token: readTurnstileToken(parsed),
+      remoteip: clientIp || undefined,
+    })
+    if (!turnstile.ok) {
+      return blocked(403, turnstile.reason)
+    }
+
+    // 6. Rate limits. If this step ever throws, let the request continue so a
     // bug here can never drop a real lead.
     try {
       if (!globalLimiter.allow('all')) {
         return blocked(429, 'global_rate_limit', { 'Retry-After': '600' })
       }
-      const ip = getClientIp(request.headers)
-      if (ip && !ipLimiter.allow(ip)) {
+      if (clientIp && !ipLimiter.allow(clientIp)) {
         return blocked(429, 'ip_rate_limit', { 'Retry-After': '600' })
       }
     } catch (limitError) {
       console.error('contact route rate limiter error, continuing', limitError)
     }
 
-    // 5. Keep only the known fields and check each one.
+    // 7. Keep only the known fields and check each one.
     const result = validatePayload(parsed)
     if (!result.ok) {
       return blocked(400, result.reason)
     }
 
-    // 6. Forward the cleaned payload to Make.com.
+    // 8. Forward the cleaned payload to Make.com.
     const webhookUrl = process.env.MAKE_WEBHOOK_URL || FALLBACK_WEBHOOK_URL
     const webhookHeaders: Record<string, string> = { 'Content-Type': 'application/json' }
     const apiKey = process.env.MAKE_WEBHOOK_API_KEY
