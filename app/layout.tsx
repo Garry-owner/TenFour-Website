@@ -1,4 +1,3 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { headers } from 'next/headers'
 import {
@@ -125,7 +124,6 @@ export default async function RootLayout({
   const lang = headerList.get('x-locale') === 'es' ? 'es' : 'en'
   const admin = headerList.get('x-admin') === '1'
   const preview = headerList.get('x-preview') === '1'
-  const bare = headerList.get('x-bare') === '1'
 
   return (
     <html
@@ -164,14 +162,6 @@ export default async function RootLayout({
           <div id="main-content" className="flex-1">
             {children}
           </div>
-        ) : bare ? (
-          <>
-            <HtmlLang />
-            <div id="main-content" className="flex-1">
-              {children}
-            </div>
-            {process.env.NODE_ENV === 'production' && <Analytics />}
-          </>
         ) : (
           <>
             <HtmlLang />
@@ -182,7 +172,6 @@ export default async function RootLayout({
               {children}
             </div>
             <SiteFooter />
-            {process.env.NODE_ENV === 'production' && <Analytics />}
           </>
         )}
       </body>
