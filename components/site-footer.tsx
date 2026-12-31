@@ -1,16 +1,21 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { FEATURED_AREAS } from '@/app/service-areas/data'
 import { BrandLogo } from '@/components/brand-logo'
 import { useLocale } from '@/components/use-locale'
+import { isBareChromePath } from '@/lib/bare-chrome'
 import { getCopy } from '@/lib/copy'
 import { lp } from '@/lib/locale'
 
 export function SiteFooter() {
+  const pathname = usePathname()
   const locale = useLocale()
   const t = getCopy(locale).chrome
+
+  if (isBareChromePath(pathname)) return null
 
   return (
     <footer className="border-t-[3px] border-primary bg-background text-foreground">

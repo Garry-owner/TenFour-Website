@@ -81,7 +81,7 @@ export function BrandLogo({
 }: {
   className?: string
   showWordmark?: boolean
-  variant?: 'inline' | 'stacked'
+  variant?: 'inline' | 'stacked' | 'systems'
 }) {
   const locale = useLocale()
   const t = getCopy(locale).chrome
@@ -94,6 +94,38 @@ export function BrandLogo({
         aria-label={t.homeLabel}
       >
         <LogoStacked className="h-auto w-36" />
+      </Link>
+    )
+  }
+
+  if (variant === 'systems') {
+    return (
+      <Link
+        href={lp(locale, '/')}
+        className={cn('t4sitehdr-logo', className)}
+        aria-label={t.homeLabel}
+      >
+        <svg
+          viewBox="677 441 1647 1252"
+          className="t4sitehdr-mark"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <Mark />
+        </svg>
+        {showWordmark && (
+          <span className="t4sitehdr-stack">
+            <svg
+              viewBox="526 1828 1937 410"
+              className="t4sitehdr-word"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <Tenfour />
+            </svg>
+            <span className="t4sitehdr-sysblock">SYSTEMS</span>
+          </span>
+        )}
       </Link>
     )
   }
