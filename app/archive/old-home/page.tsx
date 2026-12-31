@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     googleBot: { index: false, follow: false },
   },
   alternates: {
-    canonical: 'https://tenfoursystems.com/',
+    canonical: 'https://www.tenfoursystems.com/',
   },
 }
 
