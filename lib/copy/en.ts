@@ -441,7 +441,7 @@ export const en = {
     consent:
       'By checking this box, I agree to receive automated text messages from TenFour Systems at the number provided, regarding my service inquiry, appointment scheduling, and follow-up updates. Message frequency varies. Consent is not a condition of purchase. Msg and data rates may apply. Reply HELP for help or STOP to opt out. See our {{privacy}} and {{terms}}.',
     submitConsent:
-      'By submitting, you agree to receive calls or texts from TenFour Systems. Message frequency varies. Reply STOP to opt out. See our {{privacy}}.',
+      'Text messages are optional. You can submit this form without checking the box.',
     sending: 'Sending',
     submit: 'Claim a founding spot',
     error:
